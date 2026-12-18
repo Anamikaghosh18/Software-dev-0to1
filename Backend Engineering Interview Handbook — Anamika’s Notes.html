@@ -803,12 +803,11 @@
             class="ns" href="#s19-8">19.8 Scenario 8 — Production incident: slow responses and 502/504</a><a class="ns"
             href="#s19-9">19.9 Scenario 9 — Large video upload and processing pipeline</a><a class="ns"
             href="#s19-10">19.10 Practice prompts</a>
-        <div class="np">Revision</div><a class="nc" href="#ch20">20 Interview Revision: Rapid-Fire Q&amp;A</a><a
-            class="ns" href="#s20-1">20.1 One-page cheat sheet</a><a class="nc" href="#ch21">21 Production Readiness,
-            Webhooks &amp; Resilience</a><a class="ns" href="#s21-1">21.1 Designing reliable webhooks</a><a class="ns"
-            href="#s21-2">21.2 Config, secrets &amp; 12-Factor App</a><a class="ns" href="#s21-3">21.3 Resilience
-            patterns in production</a><a class="ns" href="#s21-4">21.4 Backups, RPO/RTO &amp; multi-region</a><a
-            class="ns" href="#s21-5">21.5 API versioning &amp; deprecation</a><a class="ns" href="#s21-6">21.6
+        <div class="np">Production</div><a class="nc" href="#ch20">20 Production Readiness,
+            Webhooks &amp; Resilience</a><a class="ns" href="#s20-1">20.1 Designing reliable webhooks</a><a class="ns"
+            href="#s20-2">20.2 Config, secrets &amp; 12-Factor App</a><a class="ns" href="#s20-3">20.3 Resilience
+            patterns in production</a><a class="ns" href="#s20-4">20.4 Backups, RPO/RTO &amp; multi-region</a><a
+            class="ns" href="#s20-5">20.5 API versioning &amp; deprecation</a><a class="ns" href="#s20-6">20.6
             Pre-launch production checklist</a>
     </nav>
     <main>
@@ -817,7 +816,7 @@
                 <div class="eyebrow">Anamika’s personal notes</div>
                 <h1>Backend Engineering</h1>
                 <p>HTTP, auth, APIs, caching, queues, search, errors, security, shutdown and scaling, plus worked
-                    scenarios and rapid-fire revision.</p>
+                    scenarios and production readiness.</p>
                 <h3>Contents</h3>
                 <ul class="itoc">
                     <li><a href="#ch1">1 HTTP — The Language of the Web</a></li>
@@ -839,8 +838,7 @@
                     <li><a href="#ch17">17 Concurrency, Coordination &amp; Observability</a></li>
                     <li><a href="#ch18">18 Database Design &amp; Data Modeling</a></li>
                     <li><a href="#ch19">19 Complex Backend Scenarios</a></li>
-                    <li><a href="#ch20">20 Interview Revision: Rapid-Fire Q&amp;A</a></li>
-                    <li><a href="#ch21">21 Production Readiness, Webhooks &amp; Resilience</a></li>
+                    <li><a href="#ch20">20 Production Readiness, Webhooks &amp; Resilience</a></li>
                 </ul>
             </section>
             <div class="part" id="part-I"><span>part i</span>
@@ -7396,23 +7394,6 @@ db.query(&quot;SELECT o.*, c.name FROM orders o JOIN customers c ON c.id = o.cus
             <p>The fastest way to ship broken SQL or broken Redis Lua scripts is to mock them away. Use ephemeral
                 containers (e.g. <strong>Testcontainers</strong> / Docker Compose in CI) for your own infrastructure,
                 and mock only external third parties you do not own.</p>
-            <div class="tw">
-                <table>
-                    <caption>Mocking boundary for backend tests</caption>
-                    <colgroup>
-                        <col style="width:24%">
-                        <col style="width:22%">
-                        <col style="width:54%">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th>Dependency</th>
-                            <th>Strategy</th>
-                            <th>Why</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
                             <td class="fc">Domain / pricing / state machine</td>
                             <td>No mocks (unit test)</td>
                             <td>Fast, deterministic, tests pure business rules without I/O</td>
@@ -8699,388 +8680,13 @@ CREATE INDEX ledger_account_time ON ledger_entries (account_id, created_at DESC)
                 <li>An internal admin API was found to return any customer’s data when the id is changed in the URL. Fix
                     it and explain how you would prevent it from recurring.</li>
             </ul>
-            <div class="part" id="part-V"><span>part v</span>
-                <h2>Revision</h2>
-                <p>Rapid-fire questions and a one-page cheat sheet for the night before the interview.</p>
-            </div>
             <header class="chh" id="ch20">
                 <div class="cl">chapter 20</div>
-                <h1>Interview Revision: Rapid-Fire Q&amp;A</h1>
-            </header>
-            <p>Short answers you can say out loud. For each, the chapter number tells you where to revise the details.
-            </p>
-            <button class="xa" onclick="document.querySelectorAll('details.qa').forEach(d=>d.open=!d.open)">expand /
-                collapse all</button>
-            <details class="qa">
-                <summary>Q. What does “HTTP is stateless” mean? (Ch 1)</summary>
-                <p>The server doesn’t remember earlier requests; every request carries everything needed to process it.
-                    State is rebuilt with cookies, sessions or tokens.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. PUT vs PATCH? (Ch 1)</summary>
-                <p>PUT replaces the whole resource and is idempotent; PATCH applies a partial change and is not
-                    guaranteed idempotent.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. 401 vs 403? (Ch 1)</summary>
-                <p>401: not authenticated. 403: authenticated but not permitted.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. What is a CORS preflight? (Ch 1)</summary>
-                <p>An OPTIONS request the browser sends before a non-simple cross-origin request (non-GET/POST/HEAD
-                    method, custom headers like Authorization, or JSON content-type) to ask whether it is allowed.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How do ETag and 304 save bandwidth? (Ch 1)</summary>
-                <p>The client sends If-None-Match with the stored ETag; if unchanged the server returns 304 with no
-                    body.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Session vs JWT? (Ch 3)</summary>
-                <p>Session keeps state on the server (easy to revoke, needs a shared store). JWT keeps state in a signed
-                    token (scales easily, hard to revoke).</p>
-            </details>
-            <details class="qa">
-                <summary>Q. OAuth vs OIDC? (Ch 3)</summary>
-                <p>OAuth 2.0 = delegated authorization (access tokens). OIDC = OAuth 2.0 + ID token (a JWT) for
-                    authentication.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why layers: handler, service, repository? (Ch 4)</summary>
-                <p>Separation of concerns: HTTP details, business rules and DB access can change and be tested
-                    independently.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. What is middleware? Why does order matter? (Ch 4)</summary>
-                <p>Functions (req, res, next) in the request pipeline for cross-cutting concerns. Order matters: CORS
-                    first, logging early, global error handler last.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. What is idempotency and where do you need it? (Ch 1, 5, 7)</summary>
-                <p>Repeating an operation has the same effect as doing it once. Needed for safe retries — PUT/DELETE by
-                    nature, POST via idempotency keys, queue tasks by design.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Offset vs cursor pagination? (Ch 5)</summary>
-                <p>Offset is simple but slow/unstable on big or changing data; cursor is stable and fast but can’t jump
-                    to arbitrary pages.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Cache-aside vs write-through? (Ch 6)</summary>
-                <p>Cache-aside fills the cache on read misses (may be stale). Write-through writes to cache and DB
-                    together (always fresh, slower writes).</p>
-            </details>
-            <details class="qa">
-                <summary>Q. LRU vs LFU? (Ch 6)</summary>
-                <p>LRU evicts the least recently used item; LFU evicts the least frequently used.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why use a task queue? (Ch 7)</summary>
-                <p>To move slow / unreliable work (emails, video, reports) out of the request cycle: faster responses,
-                    retries, scaling workers independently.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. What is a visibility timeout? (Ch 7)</summary>
-                <p>If a worker doesn’t ack in time, the task becomes visible again for another worker — at-least-once
-                    delivery.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why is Elasticsearch fast at text search? (Ch 8)</summary>
-                <p>An inverted index maps each term to the documents containing it; BM25 ranks by term frequency,
-                    rarity, length and field boosts.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Where do you handle errors globally? (Ch 9)</summary>
-                <p>In a final middleware; lower layers let errors bubble up to it.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How do you prevent SQL injection? (Ch 10)</summary>
-                <p>Parameterized queries — keep data separate from code — plus validation and least-privilege DB
-                    accounts.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why not SHA-256 for passwords? (Ch 10)</summary>
-                <p>It’s too fast; use a deliberately slow, salted algorithm (argon2id, bcrypt, scrypt) with a cost
-                    factor.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. What do HttpOnly, Secure and SameSite do? (Ch 10)</summary>
-                <p>HttpOnly: JS can’t read the cookie. Secure: HTTPS only. SameSite: limits cross-site sending
-                    (Strict/Lax) to curb CSRF.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. What is BOLA? (Ch 10)</summary>
-                <p>Broken object-level authorization: an endpoint doesn’t verify the user owns the object they request.
-                    Check ownership at every layer.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. What happens on SIGTERM in a graceful shutdown? (Ch 11)</summary>
-                <p>Stop accepting new connections (fail readiness), finish in-flight requests, close DB/queue resources,
-                    then exit. SIGKILL is instant and cannot be handled.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why use percentiles instead of average latency? (Ch 12)</summary>
-                <p>Averages hide the slow tail. P95 = 2 s means 1 in 20 requests is that slow, which is what users and
-                    timeouts feel.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why does latency explode near 100% utilization? (Ch 12)</summary>
-                <p>Requests queue behind each other; wait time grows non-linearly as utilization approaches saturation,
-                    so keep headroom (about 60–70%).</p>
-            </details>
-            <details class="qa">
-                <summary>Q. N+1 problem and how to fix it? (Ch 12)</summary>
-                <p>One query for a list plus one per item. Fix with a JOIN or batched IN query; verify with query logs
-                    or tracing.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Round robin vs weighted vs least connections? (Ch 12)</summary>
-                <p>Rotation; rotation proportional to server capacity; send to the server with the fewest active
-                    connections (best for uneven request durations).</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Read replicas vs sharding? (Ch 12)</summary>
-                <p>Replicas scale reads (with replication lag) but not writes; sharding splits data by key to scale
-                    writes and size, at the cost of cross-shard complexity.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. What are the serverless pitfalls? (Ch 12)</summary>
-                <p>Cold starts, execution/concurrency limits, statelessness, and connection exhaustion on the database.
-                </p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why not store uploads on the server’s disk? (Ch 13)</summary>
-                <p>Container disks are ephemeral, requests may hit a different instance, disks are size-limited, and a
-                    file plus a DB row cannot be written atomically. Use object storage.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Availability vs durability? (Ch 13)</summary>
-                <p>Availability: can I reach it now. Durability: does it still exist at all. Durability comes from
-                    replication or erasure coding across zones.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why can’t you append to or edit an S3 object? (Ch 13)</summary>
-                <p>Objects are written whole. That removes locks, directory trees and coordination, so any server can
-                    serve any request and capacity never needs provisioning.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How does a large upload work reliably? (Ch 13)</summary>
-                <p>Multipart upload: create, upload parts in parallel with pre-signed URLs (ETag per part, retry failed
-                    ones), then Complete with all parts in order; abort and lifecycle-clean leftovers.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How do you pick the multipart part size? (Ch 13)</summary>
-                <p>max(default, file_size / 10,000), because there is a 10,000-part cap.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How do you serve private files without tying up workers? (Ch 13)</summary>
-                <p>Check permission in the app, return a short-lived pre-signed GET URL, and let the browser download
-                    directly from the bucket; use a CDN for public assets.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. What makes a bad object key? (Ch 13)</summary>
-                <p>A sequential prefix such as a timestamp: key-range partitioning sends all new writes to one hot
-                    partition. Put a hashed prefix first.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How does video seeking or HLS work on object storage? (Ch 13)</summary>
-                <p>HTTP Range requests return 206 with just the requested bytes; HLS/DASH cut transcoded video into
-                    small segments listed in a manifest.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How do you defend against XSS? (Ch 10)</summary>
-                <p>Sanitize/escape output, avoid innerHTML with untrusted data, use CSP and HttpOnly cookies.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Polling vs SSE vs WebSockets? (Ch 14)</summary>
-                <p>Polling repeats HTTP requests (wasteful); SSE keeps one HTTP response open for server-to-client
-                    updates; WebSockets upgrade to a full-duplex TCP socket for two-way messaging.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why must client-to-server WebSocket frames be masked? (Ch 14)</summary>
-                <p>A fresh random 32-bit key per frame scrambles the wire bytes so a malicious page cannot craft payload
-                    bytes shaped like an HTTP GET to poison a caching proxy.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How do WebSockets detect dead connections? (Ch 14)</summary>
-                <p>Send ping frames (opcode 9) and expect pong (opcode 10); if no pong arrives within a timeout (e.g. 30
-                    s), close the socket and free its resources.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why do WebSockets need pub/sub at scale, and what breaks during a deploy? (Ch 14)</summary>
-                <p>Each client is pinned to one instance, so instances publish messages through Redis/NATS/Kafka.
-                    Pub/sub is fire-and-forget, so messages published while a container is restarting are dropped unless
-                    clients catch up on reconnect.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How do you authenticate WebSocket connections from a browser? (Ch 14)</summary>
-                <p>Browser WebSocket APIs cannot send custom Authorization headers. Use HttpOnly cookies (with Origin
-                    checks) or a short-lived single-use ticket fetched over HTTPS—never put long-lived JWTs in query
-                    strings.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why shouldn’t you mock Postgres or Redis in backend integration tests? (Ch 15)</summary>
-                <p>Mocking ORMs hides SQL errors, missing indexes, unique constraint violations, transaction isolation
-                    bugs, and Redis Lua race conditions. Run real ephemeral containers (e.g. Testcontainers) in CI and
-                    only stub external 3rd-party HTTP APIs.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How do you test a database migration for zero-downtime rolling deploys? (Ch 15)</summary>
-                <p>Use expand-and-contract: add the new nullable column first, dual-write and backfill while old and new
-                    pods coexist, then drop the old column only after old pods are retired.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why did HTTP/3 move from TCP to QUIC (UDP)? (Ch 1)</summary>
-                <p>HTTP/2 still suffers from TCP head-of-line blocking: one lost packet stalls all multiplexed streams.
-                    QUIC over UDP gives independent streams, built-in TLS 1.3 (1-RTT), and connection migration.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. What is SSRF and how do you stop it? (Ch 10)</summary>
-                <p>Server-Side Request Forgery tricks your server into fetching internal URLs (like 169.254.169.254
-                    metadata). Resolve DNS first, block private/link-local CIDRs, disable redirects, and route outbound
-                    fetches through an egress proxy.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Pessimistic vs optimistic locking? (Ch 16)</summary>
-                <p>Pessimistic (SELECT FOR UPDATE) locks the row until commit (good for high contention). Optimistic
-                    checks a version column on UPDATE and retries on 0 rows affected (no lock held during think-time).
-                </p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why do distributed locks need fencing tokens? (Ch 16)</summary>
-                <p>A GC-paused worker can wake up after its Redis lock expired and overwrite newer data. A monotonic
-                    fencing token lets storage reject stale writes.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How does Kafka scale consumers while keeping per-key order? (Ch 7)</summary>
-                <p>Events with the same key hash to the same partition (strict order per partition). Each partition is
-                    read by at most one consumer in a consumer group, so max parallelism equals the partition count.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Blue–green vs canary deployments? (Ch 15)</summary>
-                <p>Blue–green runs two full environments and flips 100% of traffic at once (instant rollback, 2× cost).
-                    Canary shifts 5% → 25% → 100% while watching error rates and P99 latency to limit blast radius.</p>
-            </details>
-                        <details class="qa">
-                <summary>Q. Why does an app behind a load balancer get random 502s when idle? (Ch 16)</summary>
-                <p>If the app’s keep-alive timeout is shorter than the LB’s idle timeout, the app closes the socket right as the LB reuses it. Keep the app’s keep-alive timeout slightly longer than the LB’s.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why bind to 0.0.0.0 instead of 127.0.0.1 in Docker? (Ch 16)</summary>
-                <p>127.0.0.1 only accepts loopback traffic from inside the container itself. Binding to 0.0.0.0 listens on all interfaces so the load balancer or port-mapping can reach it.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. UUIDv4 vs UUIDv7 as a database primary key? (Ch 18)</summary>
-                <p>Random UUIDv4 scatters inserts across all B-tree leaf pages, causing page splits and cache misses. Time-ordered UUIDv7/ULID appends sequentially to the rightmost page while staying globally unique.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. Why use an append-only ledger instead of a mutable balance column? (Ch 18)</summary>
-                <p>A single mutable balance leaves no audit trail if a bug or race corrupts it. Immutable credit/debit rows with idempotency keys give a verifiable history.</p>
-            </details>
-            <details class="qa">
-                <summary>Q. How do you avoid breaking UNIQUE(email) with soft deletes? (Ch 18)</summary>
-                <p>Use a partial unique index (CREATE UNIQUE INDEX ... ON users(email) WHERE deleted_at IS NULL) or move deleted rows to an archive table so users can re-register.</p>
-            </details>
-            <h2 id="s20-1"><span class="num">20.1</span>One-page cheat sheet</h2>
-            <div class="tw">
-                <table>
-                    <colgroup>
-                        <col style="width:18%">
-                        <col style="width:82%">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th>Topic</th>
-                            <th>Remember</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="fc">HTTP</td>
-                            <td>Stateless · client-server · methods = intent · status classes 1-5xx</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Idempotent</td>
-                            <td>GET, PUT, DELETE ✓ POST, PATCH ✗</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Auth</td>
-                            <td>Stateful → sessions (web) · Stateless → JWT (API) · OAuth (3rd party) · API key
-                                (server-to-server)</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Layers</td>
-                            <td>Controller → Service → Repository; middleware wraps everything</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">REST</td>
-                            <td>Client-server · uniform interface · layered · cacheable · stateless · (code on demand)
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Cache</td>
-                            <td>CDN · DNS · RAM · Redis; cache-aside vs write-through; LRU / LFU / TTL</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Queues</td>
-                            <td>Producer → broker → worker; ack + visibility timeout; idempotent handlers</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Search</td>
-                            <td>Inverted index + BM25 (TF, DF, length, boosts)</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Errors</td>
-                            <td>Bubble to the global handler middleware</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Object storage</td>
-                            <td>Flat key → bytes; pre-signed URLs; multipart for big files; CDN / signed GET to
-                                download; erasure-coded 14+6</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Real-time</td>
-                            <td>Polling (wasteful) → SSE (1-way HTTP) → WebSockets (2-way, RFC 6455, masked, ping/pong);
-                                scale via pub/sub + catch-up</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Shutdown</td>
-                            <td>SIGTERM → stop accepting · drain in-flight · clean up · exit; SIGKILL = instant</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Testing</td>
-                            <td>Unit (domain) + real-DB/Redis containers (no mocked SQL); parallel race tests; stub 3rd
-                                parties; expand-and-contract migrations</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Networking &amp; Obs.</td>
-                            <td>HTTP/2 &amp; QUIC; connect/read/write timeouts; mTLS; SELECT FOR UPDATE vs version;
-                                Outbox + Sagas + fencing; JSON logs + RED + traces</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Data modeling</td>
-                            <td>UUIDv7 &gt; UUIDv4 for B-trees; Postgres first; snapshot order prices; append-only ledgers; partial unique index for soft deletes</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Scaling</td>
-                            <td>Measure (P50/P90/P95) → profile → fix: indexes, pooling, cache, LB, replicas, shard,
-                                CDN, async</td>
-                        </tr>
-                        <tr>
-                            <td class="fc">Security</td>
-                            <td>Parameterize · hash+salt · cookie flags · rate-limit · default-deny · sanitize + CSP
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <header class="chh" id="ch21">
-                <div class="cl">chapter 21</div>
                 <h1>Production Readiness, Webhooks and Resilience</h1>
             </header>
             <p>The gap between a working prototype and a reliable production backend usually lives in the “boring” operational details: outbound webhooks that survive partner outages, safe config and secret management, layered resilience patterns, verified backups, backwards-compatible API evolution, and a pre-launch checklist.</p>
 
-            <h2 id="s21-1"><span class="num">21.1</span>Designing reliable webhooks (inbound &amp; outbound)</h2>
+            <h2 id="s20-1"><span class="num">20.1</span>Designing reliable webhooks (inbound &amp; outbound)</h2>
             <p>Webhooks are HTTP callbacks triggered by events (e.g. <code>payment.succeeded</code>). Treat both sides as unreliable networks:</p>
             <ul class="">
                 <li><strong>Sign every payload (HMAC-SHA256):</strong> include a header like <code>X-Signature: t=1700000000,v1=&lt;hex&gt;</code> computed over <code>timestamp + "." + rawBody</code>. Receivers verify with a <strong>constant-time comparison</strong> (<code>timingSafeEqual</code>) and reject timestamps older than ~5 minutes to block replay attacks.</li>
@@ -9089,17 +8695,17 @@ CREATE INDEX ledger_account_time ON ledger_entries (account_id, created_at DESC)
                 <li><strong>Prevent SSRF on user-registered URLs:</strong> allow only <code>https://</code>, resolve DNS before connecting, and block private/link-local IP ranges (<code>10.0.0.0/8</code>, <code>127.0.0.0/8</code>, <code>169.254.169.254</code>).</li>
             </ul>
 
-            <h2 id="s21-2"><span class="num">21.2</span>Configuration, secrets and the 12-Factor App</h2>
+            <h2 id="s20-2"><span class="num">20.2</span>Configuration, secrets and the 12-Factor App</h2>
             <ul class="">
                 <li><strong>Fail fast on boot:</strong> parse and validate all required environment variables (DB URL, signing keys, timeouts) at process startup using a schema validator—never discover a missing env var hours later when a rare code path executes.</li>
                 <li><strong>Secrets vs config:</strong> non-sensitive config (<code>LOG_LEVEL</code>, <code>MAX_POOL_SIZE</code>) can live in env/ConfigMaps. Secrets (DB passwords, API keys, JWT private keys) belong in a dedicated secret manager (AWS Secrets Manager, Vault, GCP Secret Manager)—never committed to Git or baked into Docker images.</li>
                 <li><strong>Stateless processes &amp; disposable containers:</strong> keep zero session/file state on local disk; write structured logs to <code>stdout</code>/<code>stderr</code> so the platform ships them; treat every process as replaceable at any second (pair with Chapter 11 graceful shutdown).</li>
             </ul>
 
-            <h2 id="s21-3"><span class="num">21.3</span>Resilience patterns in production</h2>
+            <h2 id="s20-3"><span class="num">20.3</span>Resilience patterns in production</h2>
             <div class="tw"><table><caption>Five patterns that stop one slow dependency from taking down the whole API</caption><colgroup><col style="width:24%"><col style="width:42%"><col style="width:34%"></colgroup><thead><tr><th>Pattern</th><th>How it works</th><th>Key guard / pitfall</th></tr></thead><tbody><tr><td class="fc">Timeouts</td><td>Cap connect, read, and total request deadline on every outbound call</td><td>Propagate remaining deadline across hops; never wait forever</td></tr><tr><td class="fc">Retries + jitter</td><td>Retry transient failures (<code>429</code>, <code>503</code>, resets) with exponential backoff and randomness</td><td>Only retry <strong>idempotent</strong> operations; cap total retry budget (&lt; 10%) to avoid retry storms</td></tr><tr><td class="fc">Circuit breaker</td><td>Open after N consecutive failures; fail fast for a cooldown, then probe with one request</td><td>Return cached/fallback data or clean <code>503</code> instead of piling up blocked threads</td></tr><tr><td class="fc">Bulkhead</td><td>Isolate connection/worker pools per dependency (e.g. Stripe pool ≠ DB pool)</td><td>A slow analytics API cannot exhaust sockets needed for checkout</td></tr><tr><td class="fc">Load shedding</td><td>Reject excess low-priority requests early when queue/CPU crosses a threshold</td><td>Serve critical traffic fast (<code>200</code>) instead of timing out 100% of users</td></tr></tbody></table></div>
 
-            <h2 id="s21-4"><span class="num">21.4</span>Backups, RPO/RTO and disaster recovery</h2>
+            <h2 id="s20-4"><span class="num">20.4</span>Backups, RPO/RTO and disaster recovery</h2>
             <ul class="">
                 <li><strong>RPO (Recovery Point Objective):</strong> maximum acceptable <em>data loss</em> measured in time (e.g. 5 min = continuous WAL archiving / point-in-time recovery; 24 h = nightly snapshot).</li>
                 <li><strong>RTO (Recovery Time Objective):</strong> maximum acceptable <em>downtime</em> to bring the service back online (e.g. 15 min = hot standby failover; 4 h = restore snapshot to new instance).</li>
@@ -9107,14 +8713,14 @@ CREATE INDEX ledger_account_time ON ledger_entries (account_id, created_at DESC)
                 <li><strong>Multi-AZ vs Multi-Region:</strong> Multi-AZ (synchronous standby in another data center within the same region) handles 99% of outages cleanly with low latency. Multi-region active-active adds severe data-replication complexity—only adopt it when compliance or strict global latency demands it.</li>
             </ul>
 
-            <h2 id="s21-5"><span class="num">21.5</span>API versioning, deprecation and backwards compatibility</h2>
+            <h2 id="s20-5"><span class="num">20.5</span>API versioning, deprecation and backwards compatibility</h2>
             <ul class="">
                 <li><strong>Prefer additive changes:</strong> adding a new optional request field or new response field is backwards-compatible—no new API version needed. Renaming/removing fields, changing types, or tightening validation is a <strong>breaking change</strong>.</li>
                 <li><strong>Versioning strategies:</strong> URL prefix (<code>/v1/orders</code>) is explicit, cache-friendly, and easy to route at the load balancer—the default choice for public REST APIs. Header versioning (<code>Accept: application/vnd.api+json;version=2</code>) keeps URLs clean but is harder to test and debug in browsers.</li>
                 <li><strong>Graceful deprecation:</strong> emit <code>Deprecation: true</code> and <code>Sunset: &lt;HTTP-date&gt;</code> response headers, track traffic per client/API key to confirm who still calls the old version, and notify consumers well before removal.</li>
             </ul>
 
-            <h2 id="s21-6"><span class="num">21.6</span>Pre-launch production readiness checklist</h2>
+            <h2 id="s20-6"><span class="num">20.6</span>Pre-launch production readiness checklist</h2>
             <div class="tw"><table><caption>Verify these before flipping production traffic on</caption><colgroup><col style="width:22%"><col style="width:78%"></colgroup><thead><tr><th>Area</th><th>Checklist</th></tr></thead><tbody><tr><td class="fc">Security</td><td>TLS enforced (HSTS), secrets in secret manager, authz checks on every endpoint, rate limits on login/OTP/expensive routes, dependency audit clean, CORS locked down.</td></tr><tr><td class="fc">Reliability</td><td>Explicit timeouts on all DB/HTTP calls, health checks (<code>/healthz</code> liveness vs <code>/readyz</code> readiness), graceful shutdown draining (<code>SIGTERM</code>), retry + DLQ for background jobs.</td></tr><tr><td class="fc">Database</td><td>Connection pooler sized, FKs indexed, automated daily backups + PITR enabled, at least one tested restore, zero-downtime expand-and-contract migration plan.</td></tr><tr><td class="fc">Observability</td><td>Structured JSON logs with <code>trace_id</code>/<code>request_id</code> (PII redacted), RED metrics dashboard, alerts wired to SLO burn rate, error tracking (e.g. Sentry).</td></tr><tr><td class="fc">Operations</td><td>Runbook for top 5 failure modes, rollback tested (previous image + compatible schema), resource limits set (CPU/memory), static assets behind CDN.</td></tr></tbody></table></div>
 
             <section id="index">
