@@ -804,7 +804,12 @@
             href="#s19-9">19.9 Scenario 9 — Large video upload and processing pipeline</a><a class="ns"
             href="#s19-10">19.10 Practice prompts</a>
         <div class="np">Revision</div><a class="nc" href="#ch20">20 Interview Revision: Rapid-Fire Q&amp;A</a><a
-            class="ns" href="#s20-1">20.1 One-page cheat sheet</a>
+            class="ns" href="#s20-1">20.1 One-page cheat sheet</a><a class="nc" href="#ch21">21 Production Readiness,
+            Webhooks &amp; Resilience</a><a class="ns" href="#s21-1">21.1 Designing reliable webhooks</a><a class="ns"
+            href="#s21-2">21.2 Config, secrets &amp; 12-Factor App</a><a class="ns" href="#s21-3">21.3 Resilience
+            patterns in production</a><a class="ns" href="#s21-4">21.4 Backups, RPO/RTO &amp; multi-region</a><a
+            class="ns" href="#s21-5">21.5 API versioning &amp; deprecation</a><a class="ns" href="#s21-6">21.6
+            Pre-launch production checklist</a>
     </nav>
     <main>
         <div class="wrap" id="top">
@@ -835,6 +840,7 @@
                     <li><a href="#ch18">18 Database Design &amp; Data Modeling</a></li>
                     <li><a href="#ch19">19 Complex Backend Scenarios</a></li>
                     <li><a href="#ch20">20 Interview Revision: Rapid-Fire Q&amp;A</a></li>
+                    <li><a href="#ch21">21 Production Readiness, Webhooks &amp; Resilience</a></li>
                 </ul>
             </section>
             <div class="part" id="part-I"><span>part i</span>
@@ -7409,6 +7415,33 @@ db.query(&quot;SELECT o.*, c.name FROM orders o JOIN customers c ON c.id = o.cus
                         <tr>
                             <td class="fc">Domain / pricing / state machine</td>
                             <td>No mocks (unit test)</td>
+                            <td>Fast, deterministic, tests pure business rules without I/O</td>
+                        </tr>
+                        <tr>
+                            <td class="fc">SQL queries, constraints &amp; migrations</td>
+                            <td>Real DB (Testcontainers / ephemeral Postgres)</td>
+                            <td>Mocks never catch bad SQL, missing indexes, unique violations, or lock behavior</td>
+                        </tr>
+                        <tr>
+                            <td class="fc">Redis locks, rate limits &amp; queues</td>
+                            <td>Real Redis / broker in CI</td>
+                            <td>Lua scripts, TTL expiry, and eviction semantics differ in fake maps</td>
+                        </tr>
+                        <tr>
+                            <td class="fc">External APIs (Stripe, email, LLM)</td>
+                            <td>HTTP stub / sandbox (e.g. WireMock / MSW)</td>
+                            <td>Unreliable, slow, and billable; lets you simulate <code>429</code>, <code>503</code>, and timeouts</td>
+                        </tr>
+                        <tr>
+                            <td class="fc">System clock &amp; randomness</td>
+                            <td>Injected fake clock / seeded RNG</td>
+                            <td>Makes JWT expiry, cron jobs, and backoff tests deterministic</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="s15-3"><span class="num">15.3</span>Testing concurrency, idempotency and async jobs</h2>
             <p>Unit tests run sequentially, so they never catch race conditions. To prove an endpoint is safe under
                 load:</p>
             <ul class="">
@@ -7572,6 +7605,9 @@ db.query(&quot;SELECT o.*, c.name FROM orders o JOIN customers c ON c.id = o.cus
                 <li><strong>NAT Gateway:</strong> lets private-subnet app servers make outbound HTTPS calls (Stripe, OpenAI, webhooks) using a single static outbound IP that third-party partners can allowlist.</li>
             </ul>
 
+            <h2 id="s16-6"><span class="num">16.6</span>Essential networking debugging commands</h2>
+            <div class="tw"><table><caption>Quick CLI toolbox for backend incidents</caption><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>Command</th><th>What it tells you</th></tr></thead><tbody><tr><td class="fc"><code>curl -svo /dev/null URL</code></td><td>DNS, TLS handshake, HTTP status, headers, and exact response timing breakdown</td></tr><tr><td class="fc"><code>dig +short example.com</code></td><td>Resolved IP, CNAME chain, and remaining DNS TTL</td></tr><tr><td class="fc"><code>ss -tulpn</code></td><td>Which process is listening on which IP/port (<code>127.0.0.1</code> vs <code>0.0.0.0</code>)</td></tr><tr><td class="fc"><code>ss -s</code></td><td>Aggregate TCP socket counts (<code>ESTAB</code>, <code>TIME_WAIT</code>, <code>CLOSE_WAIT</code>)</td></tr><tr><td class="fc"><code>openssl s_client -connect host:443 -servername host</code></td><td>Inspect leaf + intermediate cert chain, SNI selection, and expiration date</td></tr><tr><td class="fc"><code>nc -zv host 5432</code></td><td>Verify raw TCP connectivity and firewall/security-group rules without an HTTP client</td></tr></tbody></table></div>
+
             <header class="chh" id="ch17">
                 <div class="cl">chapter 17</div>
                 <h1>Concurrency, Distributed Coordination and Observability</h1>
@@ -7637,6 +7673,9 @@ db.query(&quot;SELECT o.*, c.name FROM orders o JOIN customers c ON c.id = o.cus
                 </svg>
                 <figcaption>Pessimistic row locks vs optimistic version checks</figcaption>
             </figure>
+            <div class="tw"><table><caption>SQL isolation anomalies at a glance</caption><colgroup><col style="width:24%"><col style="width:20%"><col style="width:20%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th>Isolation level</th><th>Dirty read</th><th>Non-repeatable read</th><th>Phantom read</th><th>Write skew</th></tr></thead><tbody><tr><td class="fc">Read Uncommitted</td><td>Possible</td><td>Possible</td><td>Possible</td><td>Possible</td></tr><tr><td class="fc">Read Committed</td><td>Prevented</td><td>Possible</td><td>Possible</td><td>Possible</td></tr><tr><td class="fc">Repeatable Read (PG)</td><td>Prevented</td><td>Prevented</td><td>Prevented*</td><td>Possible</td></tr><tr><td class="fc">Serializable</td><td>Prevented</td><td>Prevented</td><td>Prevented</td><td>Prevented</td></tr></tbody></table></div>
+            <p class="small"><strong>*Note:</strong> PostgreSQL implements Repeatable Read using snapshot isolation (MVCC), which prevents phantom reads too—but can still allow <em>write skew</em> (two transactions read overlapping rows and update different rows, violating a shared invariant). Always retry <code>40001</code> serialization failures in a loop.</p>
+            <p><strong>Advisory locks &amp; deadlock avoidance:</strong> for coordinating non-row work (e.g. “only one instance runs this migration or cron”), Postgres <strong>advisory locks</strong> (<code>pg_try_advisory_lock(key)</code>) avoid introducing Redis. To prevent deadlocks across multiple row locks, always acquire locks in a deterministic ascending ID order (<code>ORDER BY id</code>) and keep transactions short—never hold a DB transaction open while calling an external HTTP API.</p>
 
             <h2 id="s17-2"><span class="num">17.2</span>Distributed coordination: Outbox, Sagas and Fencing</h2>
             <ul class="">
@@ -7673,6 +7712,9 @@ db.query(&quot;SELECT o.*, c.name FROM orders o JOIN customers c ON c.id = o.cus
                 </svg>
                 <figcaption>Fencing tokens prevent a paused lock holder from corrupting data</figcaption>
             </figure>
+            <h3>CAP &amp; PACELC in practice</h3>
+            <p>Network partitions happen in every distributed system, so <strong>P</strong> is not optional—when a partition occurs, a store must choose between <strong>C</strong> (consistency: reject or stall writes rather than serve stale data) and <strong>A</strong> (availability: keep serving, risking divergence). <strong>PACELC</strong> adds the day-to-day tradeoff when there is <em>no</em> partition: <strong>L</strong> (latency) vs <strong>C</strong> (consistency).</p>
+            <div class="tw"><table><caption>Common systems mapped to PACELC</caption><colgroup><col style="width:24%"><col style="width:32%"><col style="width:44%"></colgroup><thead><tr><th>System</th><th>During partition (P)</th><th>Normal operation (E)</th></tr></thead><tbody><tr><td class="fc">Postgres (sync replica) / etcd</td><td>Consistency (CP)</td><td>Consistency (strong reads, higher write latency)</td></tr><tr><td class="fc">DynamoDB (default read) / Cassandra</td><td>Availability (AP)</td><td>Latency (eventual reads; tunable quorum)</td></tr><tr><td class="fc">MongoDB (majority write)</td><td>Consistency (CP)</td><td>Tunable via read/write concern</td></tr></tbody></table></div>
 
             <h2 id="s17-3"><span class="num">17.3</span>Observability: logs, metrics and traces</h2>
             <p>You cannot debug production with <code>console.log</code> alone. Combine the three pillars:</p>
@@ -7685,6 +7727,21 @@ db.query(&quot;SELECT o.*, c.name FROM orders o JOIN customers c ON c.id = o.cus
                 <li><strong>Distributed tracing (OpenTelemetry):</strong> propagate <code>traceparent</code> across
                     HTTP, queues, and DB calls to pinpoint which hop caused a P99 spike.</li>
             </ul>
+            <pre><code><span class="cm">// Example structured production log (JSON, single line per event)</span>
+{
+  "ts": "2026-12-19T01:20:04.112Z",
+  "level": "info",
+  "service": "orders-api",
+  "env": "prod",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "request_id": "req_01J9Z8K2",
+  "method": "POST",
+  "route": "/v1/orders",
+  "status": 201,
+  "duration_ms": 42,
+  "tenant_id": "tnt_18"
+}</code></pre>
+            <aside class="note tip"><b class="lab">alerting rule</b><div><strong>Alert on symptoms (SLO burn rate), not causes:</strong> page someone when the error rate or P99 latency threatens your error budget (e.g. 99.9% SLO gives 43 min of downtime per month). High CPU at 3 AM with fast responses and zero errors should be a daytime ticket, not a wakeup page.</div></aside>
 
             <header class="chh" id="ch18">
                 <div class="cl">chapter 18</div>
@@ -9017,6 +9074,49 @@ CREATE INDEX ledger_account_time ON ledger_entries (account_id, created_at DESC)
                     </tbody>
                 </table>
             </div>
+            <header class="chh" id="ch21">
+                <div class="cl">chapter 21</div>
+                <h1>Production Readiness, Webhooks and Resilience</h1>
+            </header>
+            <p>The gap between a working prototype and a reliable production backend usually lives in the “boring” operational details: outbound webhooks that survive partner outages, safe config and secret management, layered resilience patterns, verified backups, backwards-compatible API evolution, and a pre-launch checklist.</p>
+
+            <h2 id="s21-1"><span class="num">21.1</span>Designing reliable webhooks (inbound &amp; outbound)</h2>
+            <p>Webhooks are HTTP callbacks triggered by events (e.g. <code>payment.succeeded</code>). Treat both sides as unreliable networks:</p>
+            <ul class="">
+                <li><strong>Sign every payload (HMAC-SHA256):</strong> include a header like <code>X-Signature: t=1700000000,v1=&lt;hex&gt;</code> computed over <code>timestamp + "." + rawBody</code>. Receivers verify with a <strong>constant-time comparison</strong> (<code>timingSafeEqual</code>) and reject timestamps older than ~5 minutes to block replay attacks.</li>
+                <li><strong>Respond fast, process async (inbound):</strong> verify the signature, persist the raw event row (with <code>UNIQUE(provider_event_id)</code> for idempotency), enqueue a background job, and return <code>200 OK</code> immediately. Never do heavy DB/email work inside the webhook HTTP handler.</li>
+                <li><strong>Retry with backoff + jitter (outbound):</strong> treat anything outside <code>2xx</code> (or timeout &gt; 5 s) as failure. Retry on an exponential schedule (e.g. 10 s, 1 m, 5 m, 30 m, 2 h, 6 h, 24 h) with random jitter, record every attempt in a <code>webhook_deliveries</code> table, and expose a manual “redeliver” button in your dashboard.</li>
+                <li><strong>Prevent SSRF on user-registered URLs:</strong> allow only <code>https://</code>, resolve DNS before connecting, and block private/link-local IP ranges (<code>10.0.0.0/8</code>, <code>127.0.0.0/8</code>, <code>169.254.169.254</code>).</li>
+            </ul>
+
+            <h2 id="s21-2"><span class="num">21.2</span>Configuration, secrets and the 12-Factor App</h2>
+            <ul class="">
+                <li><strong>Fail fast on boot:</strong> parse and validate all required environment variables (DB URL, signing keys, timeouts) at process startup using a schema validator—never discover a missing env var hours later when a rare code path executes.</li>
+                <li><strong>Secrets vs config:</strong> non-sensitive config (<code>LOG_LEVEL</code>, <code>MAX_POOL_SIZE</code>) can live in env/ConfigMaps. Secrets (DB passwords, API keys, JWT private keys) belong in a dedicated secret manager (AWS Secrets Manager, Vault, GCP Secret Manager)—never committed to Git or baked into Docker images.</li>
+                <li><strong>Stateless processes &amp; disposable containers:</strong> keep zero session/file state on local disk; write structured logs to <code>stdout</code>/<code>stderr</code> so the platform ships them; treat every process as replaceable at any second (pair with Chapter 11 graceful shutdown).</li>
+            </ul>
+
+            <h2 id="s21-3"><span class="num">21.3</span>Resilience patterns in production</h2>
+            <div class="tw"><table><caption>Five patterns that stop one slow dependency from taking down the whole API</caption><colgroup><col style="width:24%"><col style="width:42%"><col style="width:34%"></colgroup><thead><tr><th>Pattern</th><th>How it works</th><th>Key guard / pitfall</th></tr></thead><tbody><tr><td class="fc">Timeouts</td><td>Cap connect, read, and total request deadline on every outbound call</td><td>Propagate remaining deadline across hops; never wait forever</td></tr><tr><td class="fc">Retries + jitter</td><td>Retry transient failures (<code>429</code>, <code>503</code>, resets) with exponential backoff and randomness</td><td>Only retry <strong>idempotent</strong> operations; cap total retry budget (&lt; 10%) to avoid retry storms</td></tr><tr><td class="fc">Circuit breaker</td><td>Open after N consecutive failures; fail fast for a cooldown, then probe with one request</td><td>Return cached/fallback data or clean <code>503</code> instead of piling up blocked threads</td></tr><tr><td class="fc">Bulkhead</td><td>Isolate connection/worker pools per dependency (e.g. Stripe pool ≠ DB pool)</td><td>A slow analytics API cannot exhaust sockets needed for checkout</td></tr><tr><td class="fc">Load shedding</td><td>Reject excess low-priority requests early when queue/CPU crosses a threshold</td><td>Serve critical traffic fast (<code>200</code>) instead of timing out 100% of users</td></tr></tbody></table></div>
+
+            <h2 id="s21-4"><span class="num">21.4</span>Backups, RPO/RTO and disaster recovery</h2>
+            <ul class="">
+                <li><strong>RPO (Recovery Point Objective):</strong> maximum acceptable <em>data loss</em> measured in time (e.g. 5 min = continuous WAL archiving / point-in-time recovery; 24 h = nightly snapshot).</li>
+                <li><strong>RTO (Recovery Time Objective):</strong> maximum acceptable <em>downtime</em> to bring the service back online (e.g. 15 min = hot standby failover; 4 h = restore snapshot to new instance).</li>
+                <li><strong>Untested backups are not backups:</strong> automate periodic restore drills into an isolated staging DB and verify row counts + app startup. Store backups in a separate account/region with immutable retention against accidental <code>DROP TABLE</code> or ransomware.</li>
+                <li><strong>Multi-AZ vs Multi-Region:</strong> Multi-AZ (synchronous standby in another data center within the same region) handles 99% of outages cleanly with low latency. Multi-region active-active adds severe data-replication complexity—only adopt it when compliance or strict global latency demands it.</li>
+            </ul>
+
+            <h2 id="s21-5"><span class="num">21.5</span>API versioning, deprecation and backwards compatibility</h2>
+            <ul class="">
+                <li><strong>Prefer additive changes:</strong> adding a new optional request field or new response field is backwards-compatible—no new API version needed. Renaming/removing fields, changing types, or tightening validation is a <strong>breaking change</strong>.</li>
+                <li><strong>Versioning strategies:</strong> URL prefix (<code>/v1/orders</code>) is explicit, cache-friendly, and easy to route at the load balancer—the default choice for public REST APIs. Header versioning (<code>Accept: application/vnd.api+json;version=2</code>) keeps URLs clean but is harder to test and debug in browsers.</li>
+                <li><strong>Graceful deprecation:</strong> emit <code>Deprecation: true</code> and <code>Sunset: &lt;HTTP-date&gt;</code> response headers, track traffic per client/API key to confirm who still calls the old version, and notify consumers well before removal.</li>
+            </ul>
+
+            <h2 id="s21-6"><span class="num">21.6</span>Pre-launch production readiness checklist</h2>
+            <div class="tw"><table><caption>Verify these before flipping production traffic on</caption><colgroup><col style="width:22%"><col style="width:78%"></colgroup><thead><tr><th>Area</th><th>Checklist</th></tr></thead><tbody><tr><td class="fc">Security</td><td>TLS enforced (HSTS), secrets in secret manager, authz checks on every endpoint, rate limits on login/OTP/expensive routes, dependency audit clean, CORS locked down.</td></tr><tr><td class="fc">Reliability</td><td>Explicit timeouts on all DB/HTTP calls, health checks (<code>/healthz</code> liveness vs <code>/readyz</code> readiness), graceful shutdown draining (<code>SIGTERM</code>), retry + DLQ for background jobs.</td></tr><tr><td class="fc">Database</td><td>Connection pooler sized, FKs indexed, automated daily backups + PITR enabled, at least one tested restore, zero-downtime expand-and-contract migration plan.</td></tr><tr><td class="fc">Observability</td><td>Structured JSON logs with <code>trace_id</code>/<code>request_id</code> (PII redacted), RED metrics dashboard, alerts wired to SLO burn rate, error tracking (e.g. Sentry).</td></tr><tr><td class="fc">Operations</td><td>Runbook for top 5 failure modes, rollback tested (previous image + compatible schema), resource limits set (CPU/memory), static assets behind CDN.</td></tr></tbody></table></div>
+
             <section id="index">
                 <header class="chh">
                     <div class="cl">back of the book</div>
