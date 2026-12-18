@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Anamika’s Engineering Notes — Software Dev 0→1</title>
+    <title>Software Engineering Notes — Documentation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -13,27 +13,22 @@
     <style>
         :root {
             --bg: #0d1117;
-            --surface: #161b22;
-            --surface-hover: #1c222b;
+            --panel: #0d1117;
             --ink: #e6edf3;
             --mute: #8b949e;
             --dim: #6e7681;
             --rule: #21262d;
             --rule2: #30363d;
             --accent: #58a6ff;
-            --accent-soft: rgba(88, 166, 255, 0.12);
             --live: #3fb950;
-            --live-soft: rgba(63, 185, 80, 0.12);
-            --planned: #8b949e;
-            --planned-soft: rgba(139, 148, 158, 0.12);
-            --rose: #a8908d;
-            --sage: #8d9f96;
-            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --code: #161b22;
             --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
         }
 
         html {
             color-scheme: dark;
+            scroll-padding-top: 28px;
             scroll-behavior: smooth;
         }
 
@@ -43,711 +38,724 @@
 
         body {
             margin: 0;
-            min-height: 100vh;
             background: var(--bg);
             color: var(--ink);
-            font: 15px/1.65 var(--sans);
+            font: 15.5px/1.7 var(--sans);
             -webkit-font-smoothing: antialiased;
-            display: flex;
-            flex-direction: column;
         }
 
         a {
-            color: inherit;
+            color: var(--accent);
             text-decoration: none;
         }
 
-        /* Subtle top border glow */
-        .topbar {
-            border-bottom: 1px solid var(--rule);
-            background: rgba(13, 17, 23, 0.85);
-            backdrop-filter: blur(8px);
-            position: sticky;
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sidebar — matches the Backend handbook exactly */
+        #side {
+            position: fixed;
+            left: 0;
             top: 0;
-            z-index: 20;
+            bottom: 0;
+            width: 280px;
+            overflow-y: auto;
+            padding: 24px 16px 60px;
+            background: var(--panel);
+            border-right: 1px solid var(--rule);
+            font-size: 13px;
+            line-height: 1.45;
+            z-index: 30;
         }
 
-        .topbar-inner {
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 14px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 600;
-            font-size: 14.5px;
+        #side .brand {
+            display: block;
+            font: 600 15px var(--sans);
+            color: var(--ink);
+            padding: 0 8px;
+            margin-bottom: 2px;
             letter-spacing: -0.01em;
-            color: var(--ink);
         }
 
-        .brand-mark {
-            display: inline-grid;
-            place-items: center;
-            width: 26px;
-            height: 26px;
-            border-radius: 6px;
-            background: var(--surface);
-            border: 1px solid var(--rule2);
-            color: var(--accent);
-            font: 600 12px var(--mono);
+        #side .brand:hover {
+            text-decoration: none;
         }
 
-        .top-meta {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            font: 12.5px var(--mono);
-            color: var(--mute);
-        }
-
-        .top-meta span strong {
-            color: var(--ink);
-            font-weight: 500;
-        }
-
-        /* Main container */
-        main {
-            flex: 1;
-            width: 100%;
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 56px 24px 80px;
-        }
-
-        /* Hero */
-        .hero {
-            padding-bottom: 36px;
-            border-bottom: 1px solid var(--rule);
-            margin-bottom: 32px;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font: 500 12px var(--mono);
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 14px;
-        }
-
-        .eyebrow::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-
-        h1 {
-            margin: 0 0 12px;
-            font-size: clamp(30px, 4.5vw, 42px);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.15;
-            color: var(--ink);
-        }
-
-        .hero p {
-            margin: 0;
-            max-width: 640px;
-            color: var(--mute);
-            font-size: 16px;
-            line-height: 1.65;
-        }
-
-        /* Controls bar */
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            margin-bottom: 24px;
-        }
-
-        .filters {
-            display: inline-flex;
-            gap: 6px;
-            padding: 3px;
-            background: var(--surface);
-            border: 1px solid var(--rule2);
-            border-radius: 8px;
-        }
-
-        .filter-btn {
-            appearance: none;
-            background: transparent;
-            border: 0;
-            color: var(--mute);
-            font: 500 13px var(--sans);
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background 0.15s ease, color 0.15s ease;
-        }
-
-        .filter-btn:hover {
-            color: var(--ink);
-        }
-
-        .filter-btn.active {
-            background: rgba(88, 166, 255, 0.14);
-            color: var(--accent);
-        }
-
-        .search-wrap {
-            position: relative;
-            flex: 1;
-            max-width: 300px;
-            min-width: 210px;
-        }
-
-        .search-wrap svg {
-            position: absolute;
-            left: 11px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 15px;
-            height: 15px;
+        #side .subbrand {
+            display: block;
+            padding: 0 8px;
+            margin-bottom: 16px;
+            font: 400 11.5px var(--mono);
             color: var(--dim);
-            pointer-events: none;
         }
 
-        #search {
+        #nav-filter {
             width: 100%;
-            background: var(--surface);
+            margin-bottom: 8px;
+            padding: 6px 9px;
+            background: var(--code);
             border: 1px solid var(--rule2);
-            border-radius: 8px;
-            padding: 8px 12px 8px 34px;
+            border-radius: 6px;
             color: var(--ink);
-            font: 13.5px var(--sans);
+            font: 12.5px var(--sans);
             outline: none;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
-        #search::placeholder {
+        #nav-filter::placeholder {
             color: var(--dim);
         }
 
-        #search:focus {
+        #nav-filter:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
         }
 
-        /* Section heading */
-        .section-label {
-            font: 600 11.5px var(--mono);
-            text-transform: uppercase;
+        #side .np {
+            font: 600 10.5px var(--sans);
+            color: var(--mute);
+            margin: 22px 0 6px 8px;
             letter-spacing: 0.09em;
-            color: var(--mute);
-            margin: 34px 0 14px;
+            text-transform: uppercase;
+        }
+
+        #side a.nl {
             display: flex;
             align-items: center;
-            gap: 10px;
-        }
-
-        .section-label::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: var(--rule);
-        }
-
-        /* Card Grid */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 16px;
-        }
-
-        .card {
-            display: flex;
-            flex-direction: column;
             justify-content: space-between;
-            gap: 16px;
-            padding: 20px 22px;
-            background: var(--surface);
-            border: 1px solid var(--rule2);
-            border-radius: 10px;
-            transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
-            position: relative;
+            gap: 8px;
+            color: var(--mute);
+            padding: 5px 8px;
+            border-radius: 6px;
         }
 
-        a.card {
-            cursor: pointer;
+        #side a.nl:hover {
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.04);
+            text-decoration: none;
         }
 
-        a.card:hover {
-            border-color: var(--accent);
-            background: var(--surface-hover);
-            transform: translateY(-2px);
-        }
-
-        a.card:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-        }
-
-        .card.planned {
-            background: rgba(22, 27, 34, 0.55);
-            border-style: dashed;
-            border-color: var(--rule2);
-        }
-
-        .card.planned .card-title {
-            color: #c9d1d9;
-        }
-
-        .card-head {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .icon-box {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            display: grid;
-            place-items: center;
-            border: 1px solid var(--rule2);
-            background: var(--bg);
+        #side a.nl.on {
             color: var(--accent);
-            flex-shrink: 0;
+            background: rgba(88, 166, 255, 0.08);
         }
 
-        .card.planned .icon-box {
-            color: var(--mute);
+        #side a.nl.sub {
+            padding-left: 18px;
+            font-size: 12.5px;
         }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font: 500 11px var(--mono);
-            letter-spacing: 0.02em;
-            white-space: nowrap;
-        }
-
-        .badge.live {
-            color: var(--live);
-            background: var(--live-soft);
-            border: 1px solid rgba(63, 185, 80, 0.28);
-        }
-
-        .badge.live::before {
-            content: "";
+        .dot-live {
             width: 6px;
             height: 6px;
             border-radius: 50%;
             background: var(--live);
+            flex-shrink: 0;
         }
 
-        .badge.planned {
-            color: var(--planned);
-            background: var(--planned-soft);
+        .soon-mark {
+            font: 10px var(--mono);
+            color: var(--dim);
+            flex-shrink: 0;
+        }
+
+        /* Mobile top bar */
+        .top {
+            display: none;
+            position: sticky;
+            top: 0;
+            z-index: 35;
+            background: var(--bg);
+            border-bottom: 1px solid var(--rule);
+            padding: 10px 16px;
+            align-items: center;
+            gap: 14px;
+            font: 600 14px var(--sans);
+        }
+
+        .top button {
+            font: 500 13px var(--sans);
+            color: var(--ink);
+            background: var(--code);
             border: 1px solid var(--rule2);
+            border-radius: 6px;
+            padding: 4px 10px;
+            cursor: pointer;
         }
 
-        .card-title {
-            margin: 14px 0 6px;
-            font-size: 17px;
-            font-weight: 600;
-            letter-spacing: -0.015em;
+        /* Main reading column */
+        main {
+            margin-left: 280px;
+            padding: 56px 40px 120px;
+        }
+
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            font: 500 11.5px var(--mono);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--mute);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font: 700 34px/1.2 var(--sans);
+            letter-spacing: -0.025em;
+            margin: 0 0 14px;
             color: var(--ink);
         }
 
-        .card-desc {
-            margin: 0;
-            font-size: 13.5px;
-            line-height: 1.55;
+        .lead {
+            font-size: 16.5px;
+            line-height: 1.65;
             color: var(--mute);
+            margin: 0 0 28px;
         }
 
-        .tags {
+        .doc-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 14px;
+            gap: 12px 24px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 40px;
+            font-size: 14px;
         }
 
-        .tag {
-            font: 11.5px var(--mono);
+        .doc-actions a.primary {
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        h2 {
+            font: 600 22px/1.3 var(--sans);
+            letter-spacing: -0.015em;
+            margin: 48px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--rule);
+            color: var(--ink);
+            scroll-margin-top: 24px;
+        }
+
+        h2 .num {
+            color: var(--dim);
+            font-weight: 500;
+            margin-right: 10px;
+            font-family: var(--mono);
+            font-size: 17px;
+        }
+
+        h2 .status-text {
+            font: 500 11px var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        h2 .status-text.live {
+            color: var(--live);
+        }
+
+        h2 .status-text.planned {
+            color: var(--dim);
+        }
+
+        h3 {
+            font: 600 14px var(--sans);
+            color: var(--ink);
+            margin: 22px 0 10px;
+        }
+
+        p {
+            margin: 0 0 14px;
+            color: #c9d1d9;
+        }
+
+        p.muted {
             color: var(--mute);
-            background: var(--bg);
-            border: 1px solid var(--rule);
-            border-radius: 5px;
-            padding: 2px 7px;
+            font-size: 14.5px;
         }
 
-        .card-foot {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding-top: 12px;
-            border-top: 1px solid var(--rule);
+        /* Documentation tables */
+        .tbl-wrap {
+            overflow-x: auto;
+            margin: 18px 0 28px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--rule);
+            vertical-align: top;
+        }
+
+        th {
+            font: 600 11.5px var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--mute);
+            border-bottom: 1px solid var(--rule2);
+            white-space: nowrap;
+        }
+
+        td {
+            color: #c9d1d9;
+        }
+
+        td code,
+        p code,
+        li code {
+            font: 13px var(--mono);
+            background: var(--code);
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+            padding: 1px 5px;
+            color: var(--ink);
+        }
+
+        .st-live {
+            color: var(--live);
+            font: 500 12.5px var(--mono);
+            white-space: nowrap;
+        }
+
+        .st-planned {
+            color: var(--dim);
+            font: 400 12.5px var(--mono);
+            white-space: nowrap;
+        }
+
+        /* Two-column chapter index (just like a real handbook TOC) */
+        .itoc {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0 22px;
+            columns: 2;
+            column-gap: 32px;
+            font-size: 13.5px;
+            line-height: 1.75;
+        }
+
+        .itoc li {
+            break-inside: avoid;
+            margin-bottom: 3px;
+        }
+
+        .itoc a {
+            color: #c9d1d9;
+        }
+
+        .itoc a:hover {
+            color: var(--accent);
+        }
+
+        .itoc .ch-num {
+            display: inline-block;
+            width: 24px;
             font: 12px var(--mono);
             color: var(--dim);
         }
 
-        a.card .cta {
-            color: var(--accent);
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            transition: gap 0.15s ease;
+        ul.plain {
+            margin: 8px 0 18px;
+            padding-left: 20px;
+            color: #c9d1d9;
+            font-size: 14.5px;
         }
 
-        a.card:hover .cta {
-            gap: 7px;
+        ul.plain li {
+            margin-bottom: 5px;
         }
 
-        /* Empty state */
-        .empty {
-            display: none;
-            text-align: center;
-            padding: 48px 24px;
-            border: 1px dashed var(--rule2);
-            border-radius: 10px;
+        ul.plain li span.mute {
             color: var(--mute);
-            font-size: 14px;
         }
 
-        /* Quick add tip */
-        .tip-box {
-            margin-top: 44px;
-            padding: 18px 20px;
-            background: var(--surface);
+        /* Code block / directory tree */
+        pre {
+            margin: 14px 0 22px;
+            padding: 16px 18px;
+            background: var(--code);
             border: 1px solid var(--rule);
-            border-left: 3px solid var(--accent);
-            border-radius: 8px;
-            font-size: 13.5px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font: 13px/1.6 var(--mono);
+            color: #c9d1d9;
+        }
+
+        pre .c {
+            color: var(--dim);
+        }
+
+        /* Callout note */
+        .note {
+            margin: 18px 0 24px;
+            padding: 12px 16px;
+            border-left: 3px solid var(--rule2);
+            background: rgba(22, 27, 34, 0.5);
+            font-size: 14px;
             color: var(--mute);
         }
 
-        .tip-box strong {
+        .note strong {
             color: var(--ink);
             font-weight: 600;
         }
 
-        .tip-box code {
-            font: 12.5px var(--mono);
-            background: var(--bg);
-            border: 1px solid var(--rule);
-            padding: 1px 6px;
-            border-radius: 4px;
-            color: var(--ink);
-        }
-
-        /* Footer */
-        footer {
+        .doc-footer {
+            margin-top: 64px;
+            padding-top: 20px;
             border-top: 1px solid var(--rule);
-            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
             font: 12.5px var(--mono);
             color: var(--dim);
         }
 
-        .footer-inner {
-            max-width: 1040px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
+        @media (max-width: 900px) {
+            .top {
+                display: flex;
+            }
 
-        @media (max-width: 600px) {
+            #side {
+                transform: translateX(-100%);
+                transition: transform 0.2s ease;
+                top: 47px;
+            }
+
+            #side.open {
+                transform: translateX(0);
+                box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55);
+            }
+
             main {
-                padding: 36px 16px 60px;
+                margin-left: 0;
+                padding: 32px 20px 90px;
             }
 
-            .topbar-inner {
-                padding: 12px 16px;
-            }
-
-            .top-meta {
-                display: none;
-            }
-
-            .search-wrap {
-                max-width: 100%;
-                width: 100%;
+            .itoc {
+                columns: 1;
             }
         }
     </style>
 </head>
 
 <body>
-    <header class="topbar">
-        <div class="topbar-inner">
-            <a class="brand" href="index.html">
-                <span class="brand-mark">0→1</span>
-                <span>Anamika’s Notes</span>
-            </a>
-            <div class="top-meta" id="stats">
-                <span><strong id="live-count">1</strong> live</span>
-                <span>·</span>
-                <span><strong id="planned-count">5</strong> planned</span>
-            </div>
-        </div>
-    </header>
+    <div class="top">
+        <button id="mb" aria-label="Toggle navigation">☰ Menu</button>
+        <span>Anamika’s Notes</span>
+    </div>
+
+    <nav id="side" aria-label="Documentation navigation">
+        <a class="brand" href="#top">Anamika’s Notes</a>
+        <span class="subbrand">software-dev-0to1</span>
+        <input id="nav-filter" type="search" placeholder="Filter contents…" aria-label="Filter navigation">
+
+        <div class="np">Overview</div>
+        <a class="nl on" href="#overview">Introduction</a>
+        <a class="nl" href="#index">Handbook index</a>
+        <a class="nl" href="#repo-map">Repository layout</a>
+
+        <div class="np">Handbooks</div>
+        <a class="nl" href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html">
+            <span>Backend Engineering</span>
+            <span class="dot-live" title="Available"></span>
+        </a>
+        <a class="nl sub" href="#backend">Chapter overview</a>
+        <a class="nl" href="#devops">
+            <span>DevOps &amp; Infrastructure</span>
+            <span class="soon-mark">soon</span>
+        </a>
+        <a class="nl" href="#ai-ml">
+            <span>AI &amp; Machine Learning</span>
+            <span class="soon-mark">soon</span>
+        </a>
+        <a class="nl" href="#llms-rag">
+            <span>LLMs, RAG &amp; GenAI</span>
+            <span class="soon-mark">soon</span>
+        </a>
+        <a class="nl" href="#automation">
+            <span>Automation &amp; Workflows</span>
+            <span class="soon-mark">soon</span>
+        </a>
+        <a class="nl" href="#databases">
+            <span>Databases &amp; System Design</span>
+            <span class="soon-mark">soon</span>
+        </a>
+
+        <div class="np">Reference</div>
+        <a class="nl" href="#contributing">Adding a new page</a>
+        <a class="nl" href="https://github.com/Anamikaghosh18/Software-dev-0to1" target="_blank" rel="noopener">GitHub repository ↗</a>
+    </nav>
 
     <main>
-        <section class="hero">
-            <div class="eyebrow">Software dev 0to1</div>
-            <h1>Engineering Notes &amp; Handbooks</h1>
-            <p>A personal collection of deep-dive study guides, architecture notes, and interview handbooks across
-                Backend, DevOps, AI/ML, LLMs, and Automation. New HTML handbooks are added here as they’re written.</p>
-        </section>
+        <div class="wrap" id="top">
+            <section id="overview">
+                <div class="eyebrow">Personal engineering documentation</div>
+                <h1>Software Engineering Notes</h1>
+                <p class="lead">
+                    A structured collection of technical study guides, architecture notes, and interview handbooks
+                    covering Backend Engineering, DevOps, AI/ML, LLMs, and Automation. Each track is published as a
+                    standalone HTML handbook served from this index.
+                </p>
+                <div class="doc-actions">
+                    <a class="primary" href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html">Open Backend Engineering handbook →</a>
+                    <a href="#index">Browse index</a>
+                    <a href="#repo-map">Repository layout</a>
+                </div>
+            </section>
 
-        <div class="controls">
-            <div class="filters" role="tablist" aria-label="Filter handbooks">
-                <button class="filter-btn active" data-filter="all" type="button">All</button>
-                <button class="filter-btn" data-filter="live" type="button">Available</button>
-                <button class="filter-btn" data-filter="planned" type="button">Coming soon</button>
-            </div>
-            <div class="search-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input id="search" type="search" placeholder="Search topics, tracks, tags..." aria-label="Search notes">
-            </div>
+            <section id="index">
+                <h2>Handbook Index</h2>
+                <p>
+                    Only completed handbooks link to an HTML page. Tracks marked <code>planned</code> correspond to
+                    topics currently organized as code, notebooks, or reading material in the repository and will be
+                    converted into standalone handbooks over time.
+                </p>
+                <div class="tbl-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Handbook</th>
+                                <th>Status</th>
+                                <th>Scope</th>
+                                <th>Directory</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html"><strong>Backend Engineering</strong></a></td>
+                                <td><span class="st-live">available</span></td>
+                                <td>20 chapters, scenarios, rapid-fire Q&amp;A</td>
+                                <td><code>django/</code>, <code>django-drf/</code></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#devops">DevOps &amp; Infrastructure</a></td>
+                                <td><span class="st-planned">planned</span></td>
+                                <td>Linux, Git, Docker, Compose, Actions, K8s, Nginx</td>
+                                <td><code>devops/</code></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#ai-ml">AI &amp; Machine Learning</a></td>
+                                <td><span class="st-planned">planned</span></td>
+                                <td>Supervised ML, ensembles, NLP, computer vision</td>
+                                <td><code>ML/</code>, <code>NLP/</code>, <code>CVision/</code></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#llms-rag">LLMs, RAG &amp; GenAI</a></td>
+                                <td><span class="st-planned">planned</span></td>
+                                <td>LangChain, embeddings, chunking, vector stores</td>
+                                <td><code>LangChain/</code>, <code>RAG/</code></td>
+                            </tr>
+                            <tr>
+                                <td><a href="#automation">Automation &amp; Workflows</a></td>
+                                <td><span class="st-planned">planned</span></td>
+                                <td>Scripting, CI/CD, scheduled jobs, webhooks</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td><a href="#databases">Databases &amp; System Design</a></td>
+                                <td><span class="st-planned">planned</span></td>
+                                <td>Modeling, indexing, replication, sharding</td>
+                                <td><code>Books/</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="backend">
+                <h2><span class="num">01</span>Backend Engineering<span class="status-text live">Available</span></h2>
+                <p>
+                    Complete interview-oriented handbook covering how production web backends work end to end—from
+                    HTTP, authentication, and API design to caching, background jobs, security, graceful shutdown, and
+                    scaling. Includes worked architecture scenarios and a rapid-fire revision guide.
+                </p>
+                <p>
+                    <a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html">Read the full handbook →</a>
+                </p>
+                <h3>Contents</h3>
+                <ul class="itoc">
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch1"><span class="ch-num">1</span>HTTP — The Language of the Web</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch2"><span class="ch-num">2</span>Routing, Serialization &amp; Deserialization</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch3"><span class="ch-num">3</span>Authentication &amp; Authorization</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch4"><span class="ch-num">4</span>Request Handling, Layers &amp; Middleware</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch5"><span class="ch-num">5</span>API Design</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch6"><span class="ch-num">6</span>Caching</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch7"><span class="ch-num">7</span>Task Queues &amp; Background Jobs</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch8"><span class="ch-num">8</span>Elasticsearch &amp; Full-Text Search</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch9"><span class="ch-num">9</span>Error Handling &amp; Fault Tolerance</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch10"><span class="ch-num">10</span>Security</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch11"><span class="ch-num">11</span>Graceful Shutdown &amp; Process Lifecycle</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch12"><span class="ch-num">12</span>Scaling &amp; Performance</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch13"><span class="ch-num">13</span>Object Storage</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch14"><span class="ch-num">14</span>Real-Time Backends</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch15"><span class="ch-num">15</span>Testing Backend Systems</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch16"><span class="ch-num">16</span>Practical Networking</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch17"><span class="ch-num">17</span>Concurrency, Coordination &amp; Observability</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch18"><span class="ch-num">18</span>Database Design &amp; Data Modeling</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch19"><span class="ch-num">19</span>Complex Backend Scenarios</a></li>
+                    <li><a href="Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html#ch20"><span class="ch-num">20</span>Interview Revision: Rapid-Fire Q&amp;A</a></li>
+                </ul>
+            </section>
+
+            <section id="devops">
+                <h2><span class="num">02</span>DevOps &amp; Infrastructure<span class="status-text planned">Planned</span></h2>
+                <p class="muted">
+                    Notes for operating and deploying services reliably. Practical labs currently live in
+                    <code>devops/</code> and will be consolidated into a dedicated handbook.
+                </p>
+                <ul class="plain">
+                    <li>Linux fundamentals, shells, permissions, and processes <span class="mute">— <code>01_Linux</code></span></li>
+                    <li>Git branching, rebasing, and collaboration workflows <span class="mute">— <code>02_Git</code></span></li>
+                    <li>Dockerfiles, image layers, and container networking <span class="mute">— <code>03_Docker</code>, <code>04_Docker_Network</code></span></li>
+                    <li>CI/CD containerization with GitHub Actions <span class="mute">— <code>05_Containerization_using_actions</code></span></li>
+                    <li>Production setups with Docker Compose <span class="mute">— <code>06_prod_ready_with_Docker_Compose</code></span></li>
+                    <li>Kubernetes basics and Nginx reverse proxying <span class="mute">— <code>07_kubernetes_nginx</code></span></li>
+                </ul>
+            </section>
+
+            <section id="ai-ml">
+                <h2><span class="num">03</span>AI &amp; Machine Learning<span class="status-text planned">Planned</span></h2>
+                <p class="muted">
+                    Conceptual notes and experiment write-ups distilled from the notebooks in <code>ML/</code>,
+                    <code>ml_pipeline/</code>, <code>NLP/</code>, and <code>CVision/</code>.
+                </p>
+                <ul class="plain">
+                    <li>Data preprocessing, encoding, normalization, and feature engineering</li>
+                    <li>Linear/polynomial regression, regularization (Ridge, Lasso, ElasticNet), and SVMs</li>
+                    <li>Ensemble methods: bagging, random forests, AdaBoost, and gradient boosting</li>
+                    <li>Clustering (K-means), Naive Bayes, hyperparameter search, and evaluation metrics</li>
+                    <li>Classical NLP (BoW, TF-IDF, n-grams, Word2Vec) and multi-phase computer vision</li>
+                </ul>
+            </section>
+
+            <section id="llms-rag">
+                <h2><span class="num">04</span>LLMs, RAG &amp; GenAI<span class="status-text planned">Planned</span></h2>
+                <p class="muted">
+                    Practical notes on building LLM-powered applications, based on the scripts and experiments in
+                    <code>LangChain/</code> and <code>RAG/</code>.
+                </p>
+                <ul class="plain">
+                    <li>Chat models, embedding models, prompt templates, and output parsers</li>
+                    <li>Composable chains and structured outputs with LangChain</li>
+                    <li>Document ingestion, recursive text splitting, and vector retrieval pipelines</li>
+                    <li>Answer generation and history-aware conversational RAG</li>
+                </ul>
+            </section>
+
+            <section id="automation">
+                <h2><span class="num">05</span>Automation &amp; Workflows<span class="status-text planned">Planned</span></h2>
+                <p class="muted">
+                    Patterns and recipes for automating repetitive engineering work: scripting, scheduled jobs,
+                    webhooks, API integrations, and CI/CD workflow design.
+                </p>
+            </section>
+
+            <section id="databases">
+                <h2><span class="num">06</span>Databases &amp; System Design<span class="status-text planned">Planned</span></h2>
+                <p class="muted">
+                    Long-form notes on data-intensive systems: storage engines, indexing, transactions, replication,
+                    partitioning, and distributed coordination, complementing the references in <code>Books/</code>.
+                </p>
+            </section>
+
+            <section id="repo-map">
+                <h2>Repository Layout</h2>
+                <p>
+                    The GitHub Pages workflow deploys only root-level <code>*.html</code> files to keep the published
+                    site lightweight. Notebooks, datasets, and reference PDFs remain in the repository.
+                </p>
+<pre><code>Software-dev-0to1/
+├── index.html                                           <span class="c"># This documentation index</span>
+├── Backend Engineering Interview Handbook — ...html     <span class="c"># Published (20 chapters)</span>
+├── .github/workflows/pages.yml                          <span class="c"># Deploys root *.html to Pages</span>
+├── django/  django-drf/                                 <span class="c"># Backend practice projects</span>
+├── devops/                                              <span class="c"># Linux, Git, Docker, K8s, Nginx</span>
+├── ML/  ml_pipeline/  NLP/  CVision/                    <span class="c"># Machine learning notebooks</span>
+├── LangChain/  RAG/                                     <span class="c"># LLM &amp; retrieval experiments</span>
+├── MiniProjects/  Datasets/  Books/                     <span class="c"># Projects, data &amp; reading list</span>
+└── README.md</code></pre>
+            </section>
+
+            <section id="contributing">
+                <h2>Adding a New Handbook</h2>
+                <p>To publish another HTML handbook under this index:</p>
+                <ol class="plain" style="list-style: decimal;">
+                    <li>Place the standalone <code>.html</code> file in the repository root.</li>
+                    <li>Add a back link in its sidebar pointing to <code>index.html</code>.</li>
+                    <li>Update its row in the <a href="#index">Handbook Index</a> table and section above from <code>planned</code> to <code>available</code>.</li>
+                    <li>Commit and push to <code>main</code> — GitHub Actions automatically republishes the site.</li>
+                </ol>
+                <div class="note">
+                    <strong>Tip:</strong> The Pages workflow in <code>.github/workflows/pages.yml</code> automatically
+                    picks up every <code>*.html</code> file in the root directory, so you don’t need to edit the
+                    workflow when adding new handbooks.
+                </div>
+            </section>
+
+            <footer class="doc-footer">
+                <span>Anamika’s personal engineering documentation</span>
+                <span>GitHub Pages · Static HTML</span>
+            </footer>
         </div>
-
-        <div id="grid-container"></div>
-        <div id="empty" class="empty">No handbooks match your search. Try another keyword or clear the filter.</div>
-
-        <aside class="tip-box">
-            <strong>Adding a new HTML page later?</strong> Drop your HTML file into this folder, then open
-            <code>index.html</code> and update that track inside the <code>HANDBOOKS</code> list near the bottom of
-            the file — set <code>status: "live"</code> and point <code>href</code> to the filename.
-        </aside>
     </main>
 
-    <footer>
-        <div class="footer-inner">
-            <span>Anamika’s personal learning repository</span>
-            <span>Static HTML hub · works offline</span>
-        </div>
-    </footer>
-
     <script>
-        /*
-         * Add or update your HTML handbooks right here!
-         *
-         * Fields:
-         * - title:   Display name on the card
-         * - status:  "live" (clickable link) or "planned" (coming soon card)
-         * - href:    Relative path/URL to the HTML file (for "live" cards)
-         * - meta:    Short subtitle in the card footer (e.g. "20 chapters · Q&A")
-         * - desc:    Brief description
-         * - tags:    Array of topic chips shown on the card
-         * - folder:  Optional repo folder name to hint where related code lives
-         * - icon:    Key from ICONS below (server, container, brain, sparkles, workflow, database)
-         */
-        const HANDBOOKS = [
-            {
-                title: "Backend Engineering",
-                status: "live",
-                href: "Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html",
-                meta: "20 chapters · Scenarios · Q&A",
-                desc: "Complete interview handbook covering HTTP, routing, auth, API design, caching, queues, search, error handling, security, graceful shutdown, scaling, storage, real-time, and testing.",
-                tags: ["HTTP", "Auth", "API Design", "Caching", "Security", "Scaling"],
-                folder: "django/ · django-drf/",
-                icon: "server"
-            },
-            {
-                title: "DevOps & Infrastructure",
-                status: "planned",
-                href: "",
-                meta: "Notes coming soon",
-                desc: "Linux fundamentals, Git workflows, Docker & multi-container Compose setups, networking, CI/CD with GitHub Actions, Kubernetes, and Nginx reverse proxies.",
-                tags: ["Linux", "Git", "Docker", "Compose", "Kubernetes", "Nginx"],
-                folder: "devops/",
-                icon: "container"
-            },
-            {
-                title: "AI & Machine Learning",
-                status: "planned",
-                href: "",
-                meta: "Notes coming soon",
-                desc: "Core ML theory and practice: feature engineering, regression & classification, ensembles, clustering, NLP pipelines, computer vision, and evaluation metrics.",
-                tags: ["ML", "Ensembles", "NLP", "Computer Vision", "Pipelines"],
-                folder: "ML/ · NLP/ · CVision/",
-                icon: "brain"
-            },
-            {
-                title: "LLMs, RAG & GenAI",
-                status: "planned",
-                href: "",
-                meta: "Notes coming soon",
-                desc: "Prompting, embeddings, chunking strategies, retrieval-augmented generation, vector stores, chat history, and chaining with LangChain.",
-                tags: ["LangChain", "RAG", "Embeddings", "Vector DB", "Prompting"],
-                folder: "LangChain/ · RAG/",
-                icon: "sparkles"
-            },
-            {
-                title: "Automation & Workflows",
-                status: "planned",
-                href: "",
-                meta: "Notes coming soon",
-                desc: "Task automation, scripting, scheduled jobs, webhooks, API integrations, CI/CD pipelines, and end-to-end developer workflow tooling.",
-                tags: ["Scripting", "CI/CD", "Webhooks", "Cron", "Workflows"],
-                folder: "",
-                icon: "workflow"
-            },
-            {
-                title: "Databases & System Design",
-                status: "planned",
-                href: "",
-                meta: "Notes coming soon",
-                desc: "Data modeling, indexing, transactions, replication, sharding, distributed coordination, observability, and high-level architecture patterns.",
-                tags: ["SQL", "NoSQL", "Indexing", "Replication", "Sharding"],
-                folder: "Books/",
-                icon: "database"
-            }
-        ];
+        // Mobile drawer toggle
+        const mb = document.getElementById("mb");
+        const side = document.getElementById("side");
+        if (mb && side) {
+            mb.addEventListener("click", () => side.classList.toggle("open"));
+            side.querySelectorAll("a").forEach(a => {
+                a.addEventListener("click", () => side.classList.remove("open"));
+            });
+        }
 
-        const ICONS = {
-            server: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>`,
-            container: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
-            brain: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><line x1="6.7" y1="7.2" x2="9.8" y2="9.8"/><line x1="17.3" y1="7.2" x2="14.2" y2="9.8"/><line x1="6.7" y1="16.8" x2="9.8" y2="14.2"/><line x1="17.3" y1="16.8" x2="14.2" y2="14.2"/></svg>`,
-            sparkles: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>`,
-            workflow: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a2 2 0 0 1 2 2v7"/><polyline points="12 12 15 15 18 12"/></svg>`,
-            database: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`
+        // Sidebar filter
+        const filterInput = document.getElementById("nav-filter");
+        if (filterInput) {
+            filterInput.addEventListener("input", () => {
+                const q = filterInput.value.trim().toLowerCase();
+                side.querySelectorAll("a.nl").forEach(link => {
+                    const match = !q || link.textContent.toLowerCase().includes(q);
+                    link.style.display = match ? "flex" : "none";
+                });
+            });
+        }
+
+        // Active section highlight on scroll
+        const sections = Array.from(document.querySelectorAll("main section[id]"));
+        const navLinks = Array.from(side.querySelectorAll('a.nl[href^="#"]'));
+        const onScroll = () => {
+            let current = sections[0]?.id || "";
+            const offset = 90;
+            for (const sec of sections) {
+                if (sec.getBoundingClientRect().top <= offset) {
+                    current = sec.id;
+                }
+            }
+            navLinks.forEach(a => {
+                const active = a.getAttribute("href") === `#${current}`;
+                a.classList.toggle("on", active);
+            });
         };
-
-        let activeFilter = "all";
-        let query = "";
-
-        const container = document.getElementById("grid-container");
-        const empty = document.getElementById("empty");
-        const searchInput = document.getElementById("search");
-        const liveCountEl = document.getElementById("live-count");
-        const plannedCountEl = document.getElementById("planned-count");
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function cardTemplate(item) {
-            const isLive = item.status === "live";
-            const tag = isLive ? "a" : "div";
-            const hrefAttr = isLive ? ` href="${escapeHtml(item.href)}"` : ` aria-disabled="true"`;
-            const badge = isLive
-                ? `<span class="badge live">Available</span>`
-                : `<span class="badge planned">Coming soon</span>`;
-            const footerRight = isLive
-                ? `<span class="cta">Open handbook <span aria-hidden="true">→</span></span>`
-                : `<span>${escapeHtml(item.folder || "Planned")}</span>`;
-
-            const tagsHtml = item.tags
-                .map(t => `<span class="tag">${escapeHtml(t)}</span>`)
-                .join("");
-
-            return `
-                <${tag} class="card ${isLive ? "live" : "planned"}"${hrefAttr}>
-                    <div>
-                        <div class="card-head">
-                            <div class="icon-box" aria-hidden="true">${ICONS[item.icon] || ICONS.server}</div>
-                            ${badge}
-                        </div>
-                        <h2 class="card-title">${escapeHtml(item.title)}</h2>
-                        <p class="card-desc">${escapeHtml(item.desc)}</p>
-                        <div class="tags">${tagsHtml}</div>
-                    </div>
-                    <div class="card-foot">
-                        <span>${escapeHtml(item.meta)}</span>
-                        ${footerRight}
-                    </div>
-                </${tag}>
-            `;
-        }
-
-        function render() {
-            const liveTotal = HANDBOOKS.filter(h => h.status === "live").length;
-            const plannedTotal = HANDBOOKS.length - liveTotal;
-            liveCountEl.textContent = liveTotal;
-            plannedCountEl.textContent = plannedTotal;
-
-            const q = query.trim().toLowerCase();
-            const filtered = HANDBOOKS.filter(item => {
-                if (activeFilter !== "all" && item.status !== activeFilter) return false;
-                if (!q) return true;
-                const haystack = [
-                    item.title,
-                    item.desc,
-                    item.meta,
-                    item.folder,
-                    ...item.tags
-                ].join(" ").toLowerCase();
-                return haystack.includes(q);
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = "";
-                empty.style.display = "block";
-                return;
-            }
-            empty.style.display = "none";
-
-            const liveItems = filtered.filter(i => i.status === "live");
-            const plannedItems = filtered.filter(i => i.status === "planned");
-
-            let html = "";
-            if (liveItems.length > 0) {
-                if (activeFilter === "all") {
-                    html += `<div class="section-label">Available now</div>`;
-                }
-                html += `<div class="grid">${liveItems.map(cardTemplate).join("")}</div>`;
-            }
-            if (plannedItems.length > 0) {
-                if (activeFilter === "all") {
-                    html += `<div class="section-label">Planned handbooks</div>`;
-                }
-                html += `<div class="grid">${plannedItems.map(cardTemplate).join("")}</div>`;
-            }
-            container.innerHTML = html;
-        }
-
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
-                activeFilter = btn.dataset.filter;
-                render();
-            });
-        });
-
-        searchInput.addEventListener("input", e => {
-            query = e.target.value;
-            render();
-        });
-
-        render();
+        window.addEventListener("scroll", onScroll, { passive: true });
     </script>
 </body>
 
 </html>
-
