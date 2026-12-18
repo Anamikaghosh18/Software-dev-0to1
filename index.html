@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Anamika’s Engineering Notes — Software Dev 0→1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface-hover: #1c222b;
+            --ink: #e6edf3;
+            --mute: #8b949e;
+            --dim: #6e7681;
+            --rule: #21262d;
+            --rule2: #30363d;
+            --accent: #58a6ff;
+            --accent-soft: rgba(88, 166, 255, 0.12);
+            --live: #3fb950;
+            --live-soft: rgba(63, 185, 80, 0.12);
+            --planned: #8b949e;
+            --planned-soft: rgba(139, 148, 158, 0.12);
+            --rose: #a8908d;
+            --sage: #8d9f96;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        html {
+            color-scheme: dark;
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.65 var(--sans);
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Subtle top border glow */
+        .topbar {
+            border-bottom: 1px solid var(--rule);
+            background: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .topbar-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 14.5px;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .brand-mark {
+            display: inline-grid;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: var(--surface);
+            border: 1px solid var(--rule2);
+            color: var(--accent);
+            font: 600 12px var(--mono);
+        }
+
+        .top-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font: 12.5px var(--mono);
+            color: var(--mute);
+        }
+
+        .top-meta span strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        /* Main container */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+        }
+
+        /* Hero */
+        .hero {
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 32px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font: 500 12px var(--mono);
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 14px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(30px, 4.5vw, 42px);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            color: var(--ink);
+        }
+
+        .hero p {
+            margin: 0;
+            max-width: 640px;
+            color: var(--mute);
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        /* Controls bar */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .filters {
+            display: inline-flex;
+            gap: 6px;
+            padding: 3px;
+            background: var(--surface);
+            border: 1px solid var(--rule2);
+            border-radius: 8px;
+        }
+
+        .filter-btn {
+            appearance: none;
+            background: transparent;
+            border: 0;
+            color: var(--mute);
+            font: 500 13px var(--sans);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--ink);
+        }
+
+        .filter-btn.active {
+            background: rgba(88, 166, 255, 0.14);
+            color: var(--accent);
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            max-width: 300px;
+            min-width: 210px;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 15px;
+            height: 15px;
+            color: var(--dim);
+            pointer-events: none;
+        }
+
+        #search {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--rule2);
+            border-radius: 8px;
+            padding: 8px 12px 8px 34px;
+            color: var(--ink);
+            font: 13.5px var(--sans);
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        #search::placeholder {
+            color: var(--dim);
+        }
+
+        #search:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+        }
+
+        /* Section heading */
+        .section-label {
+            font: 600 11.5px var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--mute);
+            margin: 34px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-label::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+        }
+
+        /* Card Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 22px;
+            background: var(--surface);
+            border: 1px solid var(--rule2);
+            border-radius: 10px;
+            transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+            position: relative;
+        }
+
+        a.card {
+            cursor: pointer;
+        }
+
+        a.card:hover {
+            border-color: var(--accent);
+            background: var(--surface-hover);
+            transform: translateY(-2px);
+        }
+
+        a.card:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .card.planned {
+            background: rgba(22, 27, 34, 0.55);
+            border-style: dashed;
+            border-color: var(--rule2);
+        }
+
+        .card.planned .card-title {
+            color: #c9d1d9;
+        }
+
+        .card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--rule2);
+            background: var(--bg);
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .card.planned .icon-box {
+            color: var(--mute);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font: 500 11px var(--mono);
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .badge.live {
+            color: var(--live);
+            background: var(--live-soft);
+            border: 1px solid rgba(63, 185, 80, 0.28);
+        }
+
+        .badge.live::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--live);
+        }
+
+        .badge.planned {
+            color: var(--planned);
+            background: var(--planned-soft);
+            border: 1px solid var(--rule2);
+        }
+
+        .card-title {
+            margin: 14px 0 6px;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: var(--ink);
+        }
+
+        .card-desc {
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--mute);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+        }
+
+        .tag {
+            font: 11.5px var(--mono);
+            color: var(--mute);
+            background: var(--bg);
+            border: 1px solid var(--rule);
+            border-radius: 5px;
+            padding: 2px 7px;
+        }
+
+        .card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid var(--rule);
+            font: 12px var(--mono);
+            color: var(--dim);
+        }
+
+        a.card .cta {
+            color: var(--accent);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: gap 0.15s ease;
+        }
+
+        a.card:hover .cta {
+            gap: 7px;
+        }
+
+        /* Empty state */
+        .empty {
+            display: none;
+            text-align: center;
+            padding: 48px 24px;
+            border: 1px dashed var(--rule2);
+            border-radius: 10px;
+            color: var(--mute);
+            font-size: 14px;
+        }
+
+        /* Quick add tip */
+        .tip-box {
+            margin-top: 44px;
+            padding: 18px 20px;
+            background: var(--surface);
+            border: 1px solid var(--rule);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            font-size: 13.5px;
+            color: var(--mute);
+        }
+
+        .tip-box strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .tip-box code {
+            font: 12.5px var(--mono);
+            background: var(--bg);
+            border: 1px solid var(--rule);
+            padding: 1px 6px;
+            border-radius: 4px;
+            color: var(--ink);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--rule);
+            padding: 20px 24px;
+            font: 12.5px var(--mono);
+            color: var(--dim);
+        }
+
+        .footer-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 36px 16px 60px;
+            }
+
+            .topbar-inner {
+                padding: 12px 16px;
+            }
+
+            .top-meta {
+                display: none;
+            }
+
+            .search-wrap {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">0→1</span>
+                <span>Anamika’s Notes</span>
+            </a>
+            <div class="top-meta" id="stats">
+                <span><strong id="live-count">1</strong> live</span>
+                <span>·</span>
+                <span><strong id="planned-count">5</strong> planned</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="eyebrow">Software dev 0to1</div>
+            <h1>Engineering Notes &amp; Handbooks</h1>
+            <p>A personal collection of deep-dive study guides, architecture notes, and interview handbooks across
+                Backend, DevOps, AI/ML, LLMs, and Automation. New HTML handbooks are added here as they’re written.</p>
+        </section>
+
+        <div class="controls">
+            <div class="filters" role="tablist" aria-label="Filter handbooks">
+                <button class="filter-btn active" data-filter="all" type="button">All</button>
+                <button class="filter-btn" data-filter="live" type="button">Available</button>
+                <button class="filter-btn" data-filter="planned" type="button">Coming soon</button>
+            </div>
+            <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="search" type="search" placeholder="Search topics, tracks, tags..." aria-label="Search notes">
+            </div>
+        </div>
+
+        <div id="grid-container"></div>
+        <div id="empty" class="empty">No handbooks match your search. Try another keyword or clear the filter.</div>
+
+        <aside class="tip-box">
+            <strong>Adding a new HTML page later?</strong> Drop your HTML file into this folder, then open
+            <code>index.html</code> and update that track inside the <code>HANDBOOKS</code> list near the bottom of
+            the file — set <code>status: "live"</code> and point <code>href</code> to the filename.
+        </aside>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <span>Anamika’s personal learning repository</span>
+            <span>Static HTML hub · works offline</span>
+        </div>
+    </footer>
+
+    <script>
+        /*
+         * Add or update your HTML handbooks right here!
+         *
+         * Fields:
+         * - title:   Display name on the card
+         * - status:  "live" (clickable link) or "planned" (coming soon card)
+         * - href:    Relative path/URL to the HTML file (for "live" cards)
+         * - meta:    Short subtitle in the card footer (e.g. "20 chapters · Q&A")
+         * - desc:    Brief description
+         * - tags:    Array of topic chips shown on the card
+         * - folder:  Optional repo folder name to hint where related code lives
+         * - icon:    Key from ICONS below (server, container, brain, sparkles, workflow, database)
+         */
+        const HANDBOOKS = [
+            {
+                title: "Backend Engineering",
+                status: "live",
+                href: "Backend%20Engineering%20Interview%20Handbook%20%E2%80%94%20Anamika%E2%80%99s%20Notes.html",
+                meta: "20 chapters · Scenarios · Q&A",
+                desc: "Complete interview handbook covering HTTP, routing, auth, API design, caching, queues, search, error handling, security, graceful shutdown, scaling, storage, real-time, and testing.",
+                tags: ["HTTP", "Auth", "API Design", "Caching", "Security", "Scaling"],
+                folder: "django/ · django-drf/",
+                icon: "server"
+            },
+            {
+                title: "DevOps & Infrastructure",
+                status: "planned",
+                href: "",
+                meta: "Notes coming soon",
+                desc: "Linux fundamentals, Git workflows, Docker & multi-container Compose setups, networking, CI/CD with GitHub Actions, Kubernetes, and Nginx reverse proxies.",
+                tags: ["Linux", "Git", "Docker", "Compose", "Kubernetes", "Nginx"],
+                folder: "devops/",
+                icon: "container"
+            },
+            {
+                title: "AI & Machine Learning",
+                status: "planned",
+                href: "",
+                meta: "Notes coming soon",
+                desc: "Core ML theory and practice: feature engineering, regression & classification, ensembles, clustering, NLP pipelines, computer vision, and evaluation metrics.",
+                tags: ["ML", "Ensembles", "NLP", "Computer Vision", "Pipelines"],
+                folder: "ML/ · NLP/ · CVision/",
+                icon: "brain"
+            },
+            {
+                title: "LLMs, RAG & GenAI",
+                status: "planned",
+                href: "",
+                meta: "Notes coming soon",
+                desc: "Prompting, embeddings, chunking strategies, retrieval-augmented generation, vector stores, chat history, and chaining with LangChain.",
+                tags: ["LangChain", "RAG", "Embeddings", "Vector DB", "Prompting"],
+                folder: "LangChain/ · RAG/",
+                icon: "sparkles"
+            },
+            {
+                title: "Automation & Workflows",
+                status: "planned",
+                href: "",
+                meta: "Notes coming soon",
+                desc: "Task automation, scripting, scheduled jobs, webhooks, API integrations, CI/CD pipelines, and end-to-end developer workflow tooling.",
+                tags: ["Scripting", "CI/CD", "Webhooks", "Cron", "Workflows"],
+                folder: "",
+                icon: "workflow"
+            },
+            {
+                title: "Databases & System Design",
+                status: "planned",
+                href: "",
+                meta: "Notes coming soon",
+                desc: "Data modeling, indexing, transactions, replication, sharding, distributed coordination, observability, and high-level architecture patterns.",
+                tags: ["SQL", "NoSQL", "Indexing", "Replication", "Sharding"],
+                folder: "Books/",
+                icon: "database"
+            }
+        ];
+
+        const ICONS = {
+            server: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>`,
+            container: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+            brain: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><line x1="6.7" y1="7.2" x2="9.8" y2="9.8"/><line x1="17.3" y1="7.2" x2="14.2" y2="9.8"/><line x1="6.7" y1="16.8" x2="9.8" y2="14.2"/><line x1="17.3" y1="16.8" x2="14.2" y2="14.2"/></svg>`,
+            sparkles: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>`,
+            workflow: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a2 2 0 0 1 2 2v7"/><polyline points="12 12 15 15 18 12"/></svg>`,
+            database: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`
+        };
+
+        let activeFilter = "all";
+        let query = "";
+
+        const container = document.getElementById("grid-container");
+        const empty = document.getElementById("empty");
+        const searchInput = document.getElementById("search");
+        const liveCountEl = document.getElementById("live-count");
+        const plannedCountEl = document.getElementById("planned-count");
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function cardTemplate(item) {
+            const isLive = item.status === "live";
+            const tag = isLive ? "a" : "div";
+            const hrefAttr = isLive ? ` href="${escapeHtml(item.href)}"` : ` aria-disabled="true"`;
+            const badge = isLive
+                ? `<span class="badge live">Available</span>`
+                : `<span class="badge planned">Coming soon</span>`;
+            const footerRight = isLive
+                ? `<span class="cta">Open handbook <span aria-hidden="true">→</span></span>`
+                : `<span>${escapeHtml(item.folder || "Planned")}</span>`;
+
+            const tagsHtml = item.tags
+                .map(t => `<span class="tag">${escapeHtml(t)}</span>`)
+                .join("");
+
+            return `
+                <${tag} class="card ${isLive ? "live" : "planned"}"${hrefAttr}>
+                    <div>
+                        <div class="card-head">
+                            <div class="icon-box" aria-hidden="true">${ICONS[item.icon] || ICONS.server}</div>
+                            ${badge}
+                        </div>
+                        <h2 class="card-title">${escapeHtml(item.title)}</h2>
+                        <p class="card-desc">${escapeHtml(item.desc)}</p>
+                        <div class="tags">${tagsHtml}</div>
+                    </div>
+                    <div class="card-foot">
+                        <span>${escapeHtml(item.meta)}</span>
+                        ${footerRight}
+                    </div>
+                </${tag}>
+            `;
+        }
+
+        function render() {
+            const liveTotal = HANDBOOKS.filter(h => h.status === "live").length;
+            const plannedTotal = HANDBOOKS.length - liveTotal;
+            liveCountEl.textContent = liveTotal;
+            plannedCountEl.textContent = plannedTotal;
+
+            const q = query.trim().toLowerCase();
+            const filtered = HANDBOOKS.filter(item => {
+                if (activeFilter !== "all" && item.status !== activeFilter) return false;
+                if (!q) return true;
+                const haystack = [
+                    item.title,
+                    item.desc,
+                    item.meta,
+                    item.folder,
+                    ...item.tags
+                ].join(" ").toLowerCase();
+                return haystack.includes(q);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = "";
+                empty.style.display = "block";
+                return;
+            }
+            empty.style.display = "none";
+
+            const liveItems = filtered.filter(i => i.status === "live");
+            const plannedItems = filtered.filter(i => i.status === "planned");
+
+            let html = "";
+            if (liveItems.length > 0) {
+                if (activeFilter === "all") {
+                    html += `<div class="section-label">Available now</div>`;
+                }
+                html += `<div class="grid">${liveItems.map(cardTemplate).join("")}</div>`;
+            }
+            if (plannedItems.length > 0) {
+                if (activeFilter === "all") {
+                    html += `<div class="section-label">Planned handbooks</div>`;
+                }
+                html += `<div class="grid">${plannedItems.map(cardTemplate).join("")}</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeFilter = btn.dataset.filter;
+                render();
+            });
+        });
+
+        searchInput.addEventListener("input", e => {
+            query = e.target.value;
+            render();
+        });
+
+        render();
+    </script>
+</body>
+
+</html>
+
