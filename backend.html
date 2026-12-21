@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Backend Engineering — Anamika’s Notes</title>
+    <title>Backend Engineering Reference</title>
     <meta name="claude:search"
-        content="A dark, minimal documentation-style study guide for backend engineering interviews. Chapters cover HTTP, authentication, API design, caching, task queues, search, error handling, security, graceful shutdown, scaling, and worked scenarios, with many diagrams, tables and a back-of-book index. Styled like developer documentation.">
+        content="A dark, minimal documentation-style study guide for backend engineering interviews. Chapters cover HTTP, authentication, API design, caching, task queues, search, error handling, security, graceful shutdown, scaling, and worked scenarios, with diagrams and reference tables. Styled like developer documentation.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -70,7 +70,7 @@
             left: 0;
             top: env(safe-area-inset-top, 0px);
             bottom: 0;
-            width: 290px;
+            width: 280px;
             overflow: auto;
             padding: 24px 16px 60px;
             background: var(--panel);
@@ -720,100 +720,240 @@
             }
         }
     </style>
+<style>
+
+:root{
+  --bg:#0f1318;
+  --side:#12171d;
+  --panel:#171c23;
+  --line:#262d37;
+  --ink:#d8dee7;
+  --hi:#f1f4f8;
+  --mute:#8b95a5;
+  --acc:#58a6ff;
+  --grn:#56d364;
+  --amb:#e3b341;
+  --red:#f85149;
+  --vio:#bc8cff;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Top sticky header */
+header.topbar{
+  position:sticky;top:0;z-index:20;height:56px;
+  display:flex;align-items:center;gap:16px;
+  padding:0 24px;background:var(--side);border-bottom:1px solid var(--line);
+}
+header.topbar a.home{color:var(--mute);font-size:13px;padding-right:14px;border-right:1px solid var(--line);white-space:nowrap}
+header.topbar a.home:hover{color:var(--hi);text-decoration:none}
+header.topbar b{color:var(--hi);font-size:15px;font-weight:600;white-space:nowrap}
+header.topbar span.sub{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.topbar .mb{display:none;margin-left:auto;font:500 13px system-ui,sans-serif;color:var(--hi);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+
+/* 3-column docs grid */
+.layout-wrap{display:grid;grid-template-columns:270px minmax(0,1fr) 220px;max-width:1440px;margin:0 auto}
+
+/* Left sidebar */
+aside.l{
+  position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;
+  padding:22px 16px 60px;background:var(--bg);border-right:1px solid var(--line);font-size:13.5px;line-height:1.45;
+}
+aside.l .g{margin:16px 0 4px;padding:0 10px;color:var(--hi);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+aside.l a{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mute);text-decoration:none;padding:4px 10px;border-left:2px solid transparent;border-radius:0 4px 4px 0}
+aside.l a:hover{color:var(--hi);background:rgba(255,255,255,.03)}
+aside.l a.on{color:var(--acc);border-left-color:var(--acc);background:rgba(88,166,255,.06)}
+aside.l a.sub{padding-left:22px;font-size:13px}
+aside.l .ch>a{color:var(--hi);font-weight:600;margin-top:6px}
+aside.l .ch>a.on{color:var(--acc)}
+aside.l .ch .sub{display:none;margin:2px 0 8px 10px}
+aside.l .ch.open .sub{display:block}
+aside.l .ch .sub a{padding-left:14px;font-size:13px}
+#nav-filter{width:100%;margin-bottom:10px;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--hi);font:13px system-ui,sans-serif;outline:none}
+#nav-filter::placeholder{color:var(--mute)}
+#nav-filter:focus{border-color:var(--acc)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--grn);flex-shrink:0}
+.soon-mark{font:10px ui-monospace,Menlo,monospace;color:var(--mute);flex-shrink:0}
+
+/* Right TOC */
+aside.r{
+  position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;
+  padding:28px 12px 60px;font-size:13px;line-height:1.45;
+}
+aside.r p{margin:0 0 8px 10px;color:var(--hi);font-weight:600;font-size:12.5px}
+aside.r a{display:block;color:var(--mute);text-decoration:none;padding:3px 10px;border-left:2px solid transparent}
+aside.r a:hover{color:var(--hi)}
+aside.r a.on{color:var(--acc);border-left-color:var(--acc)}
+
+/* Main content */
+main{padding:34px 48px 90px;min-width:0;max-width:900px}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:10px}
+.crumb a{color:var(--mute)}
+.crumb a:hover{color:var(--acc)}
+h1{font-size:2rem;line-height:1.2;color:var(--hi);margin:0 0 10px;font-weight:700;letter-spacing:-.015em}
+h2{font-size:1.45rem;color:var(--hi);margin:50px 0 10px;padding-top:24px;border-top:1px solid var(--line);font-weight:600}
+h2 .num{color:var(--mute);font-weight:500;margin-right:8px;font-family:ui-monospace,Menlo,monospace;font-size:1.05rem}
+h3{font-size:1.1rem;color:var(--hi);margin:28px 0 6px;font-weight:600}
+h4{font-size:1rem;color:var(--hi);margin:20px 0 6px;font-weight:600}
+p{margin:10px 0}
+ul,ol{padding-left:22px;margin:8px 0 14px}
+li{margin:4px 0}
+b,strong{color:var(--hi)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:16px 0 22px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:13.5px;color:var(--mute)}
+.meta b{color:var(--hi);font-weight:600;margin-right:4px}
+.doc-actions{display:flex;flex-wrap:wrap;gap:10px 20px;margin:18px 0 28px;padding-bottom:20px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500}
+.status-text{font:500 11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;margin-left:10px;vertical-align:middle}
+.status-text.live{color:var(--grn)}
+.status-text.planned{color:var(--mute)}
+
+/* Code & pre */
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:#1d242d;padding:1px 6px;border-radius:4px;color:#c9d1d9}
+pre,.f{background:#0b0e12;border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d1d9;white-space:pre;margin:14px 0 18px}
+pre code{background:none;padding:0;color:inherit}
+
+/* Neutral official-docs callouts */
+.adm,.note{margin:18px 0;padding:11px 16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid #6e7681;border-radius:6px}
+.adm>b:first-child,.note .lab{display:block;font-size:12.5px;font-weight:600;margin-bottom:3px;color:var(--hi);text-transform:uppercase;letter-spacing:.05em}
+.adm p,.note div{margin:4px 0;font-size:14.5px;line-height:1.6}
+.scn,.scenario{margin:20px 0;padding:12px 18px;background:var(--panel);border:1px solid var(--line);border-left:4px solid #6e7681;border-radius:6px}
+.scn>b:first-child,.scenario h4{display:block;color:var(--hi);margin:0 0 4px;font-size:14.5px;font-weight:600}
+.scenario .q{font-size:13.5px;color:var(--mute);margin-bottom:8px;font-style:italic}
+.scn ol,.scenario ol{margin:6px 0;font-size:14.5px}
+.scn p{margin:6px 0;font-size:14.5px}
+.plain{margin:16px 0;padding:2px 16px;border-left:2px solid var(--line);color:#b6c0cd}
+.plain>b{font-size:13px;color:var(--mute)}
+
+/* Tables */
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;margin:16px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel);color:var(--hi);font-weight:600;white-space:nowrap}
+
+/* Two-column chapter index */
+.itoc{list-style:none;padding:0;margin:12px 0 22px;columns:2;column-gap:28px;font-size:14px;line-height:1.75}
+.itoc li{break-inside:avoid;margin:2px 0}
+.itoc a{color:var(--ink)}
+.itoc a:hover{color:var(--acc)}
+.itoc .ch-num{display:inline-block;width:24px;font:12px ui-monospace,Menlo,monospace;color:var(--mute)}
+
+/* Figures & SVGs */
+figure{margin:22px 0;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:14px;overflow-x:auto}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+svg{display:block;max-width:100%;height:auto;margin:auto}
+svg text{fill:var(--ink)}
+svg .m{fill:var(--mute);font-size:11px}
+.bx{fill:#1e252e;stroke:#5b6676;stroke-width:1.3}
+.pu{fill:#2b2447;stroke:var(--vio)}
+.gr{fill:#173326;stroke:var(--grn)}
+.rd{fill:#35191c;stroke:var(--red)}
+.bw{fill:#2b2416;stroke:var(--amb)}
+.ln,.ar{stroke:#8b95a5;stroke-width:1.3;fill:none}
+.ar{marker-end:url(#a)}
+.c{text-anchor:middle}
+
+/* Accordions */
+details{border:1px solid var(--line);border-radius:6px;margin:8px 0;background:var(--panel);font-size:14.5px}
+summary{cursor:pointer;padding:10px 16px;color:var(--hi);font-weight:600}
+summary:focus-visible{outline:2px solid var(--acc)}
+details>div,details>p{padding:0 16px 12px;margin:0}
+details>p+p{padding-top:4px}
+
+.doc-note{margin-top:40px;color:var(--mute);font-size:13px}
+footer,.doc-footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+
+/* Responsive */
+@media(max-width:1180px){.layout-wrap{grid-template-columns:250px minmax(0,1fr)}aside.r{display:none}}
+@media(max-width:820px){
+  header.topbar{padding:0 12px;gap:10px}
+  header.topbar a.home{font-size:12px;padding-right:10px}
+  header.topbar b{font-size:14px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  header.topbar .mb{display:inline-block;flex-shrink:0}
+  header.topbar span.sub{display:none}
+  .layout-wrap{display:block}
+  aside.l{display:none;position:fixed;top:56px;left:0;bottom:0;width:280px;z-index:25;background:var(--side);box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}
+  aside.l.open{display:block}
+  main{padding:24px 16px 70px}
+  .itoc{columns:1}
+}
+
+/* Harmonize backend.html existing classes */
+#side{
+  position:sticky;top:56px;left:auto;bottom:auto;width:auto;height:calc(100vh - 56px);
+  background:var(--bg);border-right:1px solid var(--line);padding:22px 16px 60px;font-size:13.5px;
+}
+#side .brand,#side a[href="index.html"]{display:none!important}
+#side .np{margin:16px 0 4px;padding:0 10px;color:var(--hi);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+#side a{display:block;color:var(--mute);padding:4px 10px;border-left:2px solid transparent;border-radius:0 4px 4px 0}
+#side a:hover{color:var(--hi);background:rgba(255,255,255,.03);text-decoration:none}
+#side a.on{color:var(--acc);border-left-color:var(--acc);background:rgba(88,166,255,.06)}
+#side .nc{color:var(--hi);font-weight:600;margin-top:6px}
+#side .ns{padding-left:20px;font-size:13px}
+#side .ch>a{color:var(--hi);font-weight:600;margin-top:6px}
+#side .ch>a.on{color:var(--acc)}
+#side .ch .sub{display:none;margin:2px 0 8px 10px}
+#side .ch.open .sub{display:block}
+#side .ch .sub a{padding:4px 8px 4px 14px;font-size:13px;font-weight:400}
+.top{display:none!important}
+body::before{display:none!important}
+main{margin-left:0!important;padding:34px 48px 90px!important;max-width:900px!important}
+.wrap{max-width:none!important;margin:0!important}
+.hero .eyebrow{font:400 13px system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--mute)!important}
+.hero h1{font-size:2rem!important;line-height:1.2!important;color:var(--hi)!important}
+.chh .cl{font:400 12px ui-monospace,Menlo,monospace!important;color:var(--mute)!important}
+.chh h1{font-size:1.7rem!important;color:var(--hi)!important}
+.note{background:var(--panel)!important;border:1px solid var(--line)!important;border-left:4px solid #6e7681!important}
+.note .lab{color:var(--hi)!important}
+@media(max-width:820px){
+  #side{display:none;position:fixed;top:56px;left:0;bottom:0;width:280px;z-index:25;background:var(--side);box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}
+  #side.open{display:block!important}
+  main{padding:24px 16px 70px!important}
+}
+</style>
 </head>
 
 <body>
-    <div class="top"><button id="mb" aria-label="Menu">☰ contents</button><span>Anamika’s Backend Notes</span></div>
-    <nav id="side"><a href="index.html" style="font-size:12px;color:var(--mute);margin-bottom:8px;padding:4px 8px;display:inline-flex;align-items:center;gap:4px">← All Notes</a><a class="brand" href="#top">Anamika’s Backend Notes</a>
-        <div class="np">Foundations</div><a class="nc" href="#ch1">1 HTTP — The Language of the Web</a><a class="ns"
-            href="#s1-1">1.1 Two core ideas</a><a class="ns" href="#s1-2">1.2 Anatomy of an HTTP message</a><a
-            class="ns" href="#s1-3">1.3 Header families</a><a class="ns" href="#s1-4">1.4 HTTP methods — the intent of
-            the interaction</a><a class="ns" href="#s1-5">1.5 Status codes</a><a class="ns" href="#s1-6">1.6 CORS and
-            the Same-Origin Policy</a><a class="ns" href="#s1-7">1.7 HTTP caching</a><a class="ns" href="#s1-8">1.8
-            Content negotiation</a><a class="ns" href="#s1-9">1.9 Persistent connections and keep-alive</a><a class="ns"
-            href="#s1-10">1.10 Large requests and responses</a><a class="ns" href="#s1-11">1.11 TLS, SSL and HTTPS</a><a
-            class="ns" href="#s1-12">1.12 HTTP/2, HTTP/3 (QUIC) and gRPC</a><a class="nc" href="#ch2">2 Routing,
-            Serialization and Deserialization</a><a class="ns" href="#s2-1">2.1
-            Routing</a><a class="ns" href="#s2-2">2.2 Serialization and deserialization</a><a class="nc" href="#ch3">3
-            Authentication and Authorization</a><a class="ns" href="#s3-1">3.1 Building blocks</a><a class="ns"
-            href="#s3-2">3.2 Why sessions exist</a><a class="ns" href="#s3-3">3.3 Cookies</a><a class="ns"
-            href="#s3-4">3.4 Types of authentication</a><a class="ns" href="#s3-5">3.5 Which one should I choose?</a>
-        <div class="np">Building the Backend</div><a class="nc" href="#ch4">4 Request Handling: Validation, Layers and
-            Middleware</a><a class="ns" href="#s4-1">4.1 The layered architecture</a><a class="ns" href="#s4-2">4.2 Life
-            of a request — four steps</a><a class="ns" href="#s4-3">4.3 Validation and transformation</a><a class="ns"
-            href="#s4-4">4.4 Middleware</a><a class="ns" href="#s4-5">4.5 Request context</a><a class="nc" href="#ch5">5
-            API Design</a><a class="ns" href="#s5-1">5.1 A little history</a><a class="ns" href="#s5-2">5.2 The six REST
-            constraints</a><a class="ns" href="#s5-3">5.3 Designing URLs</a><a class="ns" href="#s5-4">5.4 Idempotency
-            in API design</a><a class="ns" href="#s5-5">5.5 Pagination</a><a class="ns" href="#s5-6">5.6 Custom
-            actions</a><a class="ns" href="#s5-7">5.7 REST vs GraphQL vs gRPC</a><a class="nc" href="#ch6">6
-            Caching</a><a class="ns" href="#s6-1">6.1 Network caching: CDN</a><a class="ns" href="#s6-2">6.2 DNS — a
-            cache you use every day</a><a class="ns" href="#s6-3">6.3 Hardware-level
-            caching</a><a class="ns" href="#s6-4">6.4 Application caches</a><a class="ns" href="#s6-5">6.5 Caching
-            strategies</a><a class="ns" href="#s6-6">6.6 Eviction policies</a>
-        <div class="np">Scaling, Reliability and Safety</div><a class="nc" href="#ch7">7 Task Queues and Background
-            Jobs</a><a class="ns" href="#s7-1">7.1 The problem: slow third parties</a><a class="ns" href="#s7-2">7.2
-            Typical tasks</a><a class="ns" href="#s7-3">7.3 Components</a><a class="ns" href="#s7-4">7.4 Kinds of
-            tasks</a><a class="ns" href="#s7-5">7.5 Design considerations and best practices</a><a class="ns"
-            href="#s7-6">7.6 Event streaming: Kafka</a><a class="nc" href="#ch8">8 Elasticsearch and Full-Text
-            Search</a><a class="ns" href="#s8-1">8.1 The inverted index</a><a class="ns" href="#s8-2">8.2 BM25 relevance
-            scoring</a><a class="nc" href="#ch9">9 Error Handling and
-            Fault-Tolerant Systems</a><a class="ns" href="#s9-1">9.1 Types of errors</a><a class="ns" href="#s9-2">9.2
-            Handling errors</a><a class="ns" href="#s9-3">9.3 Global error handling</a><a class="nc" href="#ch10">10
-            Security</a><a class="ns" href="#s10-1">10.1 Injection attacks</a><a class="ns" href="#s10-2">10.2 Password
-            storage and authentication security</a><a class="ns" href="#s10-3">10.3 Sessions and cookie flags</a><a
-            class="ns" href="#s10-4">10.4 Rate limiting</a><a class="ns" href="#s10-5">10.5 Authorization issues</a><a
-            class="ns" href="#s10-6">10.6 Cross-site scripting (XSS)</a><a class="ns" href="#s10-7">10.7 Security
-            misconfiguration</a><a class="ns" href="#s10-8">10.8 Cross-site request forgery (CSRF)</a><a class="ns"
-            href="#s10-9">10.9 Server-side request forgery (SSRF)</a><a class="ns" href="#s10-10">10.10 Webhooks, mass
-            assignment and path traversal</a><a class="nc" href="#ch11">11 Graceful Shutdown and Process Lifecycle</a><a
-            class="ns" href="#s11-1">11.1 Process lifecycle management</a><a class="ns" href="#s11-2">11.2 Connection
-            draining</a><a class="ns" href="#s11-3">11.3 Shutdown in the real world</a><a class="nc" href="#ch12">12
-            Scaling and Performance</a><a class="ns" href="#s12-1">12.1 Measuring performance</a><a class="ns"
-            href="#s12-2">12.2 Latency: use percentiles, not averages</a><a class="ns" href="#s12-3">12.3 Utilization
-            and queueing</a><a class="ns" href="#s12-4">12.4 Find the bottleneck first</a><a class="ns"
-            href="#s12-5">12.5 Database performance</a><a class="ns" href="#s12-6">12.6 Pooling</a><a class="ns"
-            href="#s12-7">12.7 Caching for performance</a><a class="ns" href="#s12-8">12.8 Load balancers</a><a
-            class="ns" href="#s12-9">12.9 Database scaling — why it is hard</a><a class="ns" href="#s12-10">12.10
-            Content delivery network (CDN)</a><a class="ns" href="#s12-11">12.11 Asynchronous processing</a><a
-            class="ns" href="#s12-12">12.12 Serverless computing</a><a class="ns" href="#s12-13">12.13 Scaling
-            checklist</a><a class="nc" href="#ch13">13 Object Storage</a><a class="ns" href="#s13-1">13.1 Why the local
-            disk fails</a><a class="ns" href="#s13-2">13.2 Storage systems: block, file and object</a><a class="ns"
-            href="#s13-3">13.3 Anatomy of an object</a><a class="ns" href="#s13-4">13.4 Behind the interface</a><a
-            class="ns" href="#s13-5">13.5 Uploading with pre-signed URLs</a><a class="ns" href="#s13-6">13.6 Large
-            files</a><a class="ns" href="#s13-7">13.7 The download side</a><a class="ns" href="#s13-8">13.8 Range
-            requests and streaming</a><a class="ns" href="#s13-9">13.9 Object storage cheat sheet</a><a class="nc"
-            href="#ch14">14 Real-Time Backends</a><a class="ns" href="#s14-1">14.1 Short polling and long polling</a><a
-            class="ns" href="#s14-2">14.2 Server-Sent Events (SSE)</a><a class="ns" href="#s14-3">14.3 WebSockets and
-            the handshake</a><a class="ns" href="#s14-4">14.4 Framing and masking</a><a class="ns" href="#s14-5">14.5
-            Heartbeats and dead connections</a><a class="ns" href="#s14-6">14.6 Scaling with pub/sub and deploy
-            gaps</a><a class="ns" href="#s14-7">14.7 Production hardening: auth, backpressure and catch-up</a><a
-            class="ns" href="#s14-8">14.8 Real-time cheat sheet</a><a class="nc" href="#ch15">15 Testing Backend
-            Systems</a><a class="ns" href="#s15-1">15.1 The backend testing pyramid</a><a class="ns" href="#s15-2">15.2
-            What to mock—and what never to mock</a><a class="ns" href="#s15-3">15.3 Testing concurrency, idempotency and
-            async jobs</a><a class="ns" href="#s15-4">15.4 Testing real-time, failure modes and load</a><a class="ns"
-            href="#s15-5">15.5 Safe deploys: expand-and-contract migrations</a><a class="ns" href="#s15-6">15.6
-            Deployment strategies and feature flags</a><a class="nc" href="#ch16">16 Practical Networking for Backend Engineers</a><a class="ns" href="#s16-1">16.1 Binding, loopback, ports and DNS</a><a class="ns" href="#s16-2">16.2 SSL/TLS, SNI and mTLS</a><a class="ns" href="#s16-3">16.3 Reverse proxies, L4 vs L7 and real IPs</a><a class="ns" href="#s16-4">16.4 Sockets, timeouts and 502 races</a><a class="ns" href="#s16-5">16.5 VPCs, subnets, firewalls and NAT</a><a class="nc" href="#ch17">17 Concurrency, Coordination &amp; Observability</a><a class="ns" href="#s17-1">17.1 Database isolation levels and locking</a><a class="ns" href="#s17-2">17.2 Distributed coordination: Outbox, Sagas and Fencing</a><a class="ns" href="#s17-3">17.3 Observability: logs, metrics and traces</a>
-        <div class="np">Putting It Together</div><a class="nc" href="#ch18">18 Database Design &amp; Data Modeling</a><a class="ns" href="#s18-1">18.1 Primary keys: Auto-increment vs UUIDv4 vs UUIDv7</a><a class="ns" href="#s18-2">18.2 SQL vs NoSQL decision framework</a><a class="ns" href="#s18-3">18.3 Relationships, foreign keys, denormalization &amp; JSONB</a><a class="ns" href="#s18-4">18.4 Money &amp; audit: integer cents &amp; append-only ledgers</a><a class="ns" href="#s18-5">18.5 Soft deletes, multi-tenancy &amp; table partitioning</a><a class="ns" href="#s18-6">18.6 Five-minute schema design checklist</a><a class="nc" href="#ch19">19 Complex Backend Scenarios</a><a
-            class="ns" href="#s19-1">19.1 Scenario 1 — Flash sale without overselling</a><a class="ns"
-            href="#s19-2">19.2 Scenario 2 — Duplicate payment charges after timeouts</a><a class="ns" href="#s19-3">19.3
-            Scenario 3 — Notification pipeline with a flaky provider</a><a class="ns" href="#s19-4">19.4 Scenario 4 —
-            Hot-key cache stampede</a><a class="ns" href="#s19-5">19.5 Scenario 5 — Stolen refresh token and
-            multi-device logout</a><a class="ns" href="#s19-6">19.6 Scenario 6 — Keeping search in sync with the
-            database</a><a class="ns" href="#s19-7">19.7 Scenario 7 — Fair rate limiting for a multi-tenant API</a><a
-            class="ns" href="#s19-8">19.8 Scenario 8 — Production incident: slow responses and 502/504</a><a class="ns"
-            href="#s19-9">19.9 Scenario 9 — Large video upload and processing pipeline</a><a class="ns"
-            href="#s19-10">19.10 Practice prompts</a>
-        <div class="np">Production</div><a class="nc" href="#ch20">20 Production Readiness,
-            Webhooks &amp; Resilience</a><a class="ns" href="#s20-1">20.1 Designing reliable webhooks</a><a class="ns"
-            href="#s20-2">20.2 Config, secrets &amp; 12-Factor App</a><a class="ns" href="#s20-3">20.3 Resilience
-            patterns in production</a><a class="ns" href="#s20-4">20.4 Backups, RPO/RTO &amp; multi-region</a><a
-            class="ns" href="#s20-5">20.5 API versioning &amp; deprecation</a><a class="ns" href="#s20-6">20.6
-            Pre-launch production checklist</a>
-    </nav>
+<header class="topbar">
+  <a class="home" href="index.html">← All Notes</a>
+  <b>Backend Engineering Reference</b>
+  <span class="sub">Production web backends · 20 chapters</span>
+  <button class="mb" id="mb" aria-label="Toggle navigation">☰ Menu</button>
+</header>
+<div class="layout-wrap">
+<aside class="l" id="side" aria-label="Documentation navigation">
+  <input id="nav-filter" type="search" placeholder="Filter contents…" aria-label="Filter navigation">
+  <div class="g">Foundations</div>
+  <div class="ch" data-id="ch1"><a href="#ch1">1 HTTP — The Language of the Web</a><div class="sub"><a href="#s1-1">1.1 Two core ideas</a><a href="#s1-2">1.2 Anatomy of an HTTP message</a><a href="#s1-3">1.3 Header families</a><a href="#s1-4">1.4 HTTP methods — the intent of the interaction</a><a href="#s1-5">1.5 Status codes</a><a href="#s1-6">1.6 CORS and the Same-Origin Policy</a><a href="#s1-7">1.7 HTTP caching</a><a href="#s1-8">1.8 Content negotiation</a><a href="#s1-9">1.9 Persistent connections and keep-alive</a><a href="#s1-10">1.10 Large requests and responses</a><a href="#s1-11">1.11 TLS, SSL and HTTPS</a><a href="#s1-12">1.12 HTTP/1.1 vs HTTP/2 vs HTTP/3 (QUIC) and gRPC</a></div></div>
+  <div class="ch" data-id="ch2"><a href="#ch2">2 Routing, Serialization and Deserialization</a><div class="sub"><a href="#s2-1">2.1 Routing</a><a href="#s2-2">2.2 Serialization and deserialization</a></div></div>
+  <div class="ch" data-id="ch3"><a href="#ch3">3 Authentication and Authorization</a><div class="sub"><a href="#s3-1">3.1 Building blocks</a><a href="#s3-2">3.2 Why sessions exist</a><a href="#s3-3">3.3 Cookies</a><a href="#s3-4">3.4 Types of authentication</a><a href="#s3-5">3.5 Which one should I choose?</a></div></div>
+  <div class="g">Building the Backend</div>
+  <div class="ch" data-id="ch4"><a href="#ch4">4 Request Handling: Validation, Layers and Middleware</a><div class="sub"><a href="#s4-1">4.1 The layered architecture</a><a href="#s4-2">4.2 Life of a request — four steps</a><a href="#s4-3">4.3 Validation and transformation</a><a href="#s4-4">4.4 Middleware</a><a href="#s4-5">4.5 Request context</a></div></div>
+  <div class="ch" data-id="ch5"><a href="#ch5">5 API Design</a><div class="sub"><a href="#s5-1">5.1 A little history</a><a href="#s5-2">5.2 The six REST constraints</a><a href="#s5-3">5.3 Designing URLs</a><a href="#s5-4">5.4 Idempotency in API design</a><a href="#s5-5">5.5 Pagination</a><a href="#s5-6">5.6 Custom actions</a><a href="#s5-7">5.7 REST vs GraphQL vs gRPC</a></div></div>
+  <div class="ch" data-id="ch6"><a href="#ch6">6 Caching</a><div class="sub"><a href="#s6-1">6.1 Network caching: CDN</a><a href="#s6-2">6.2 DNS — a cache you use every day</a><a href="#s6-3">6.3 Hardware-level caching</a><a href="#s6-4">6.4 Application caches</a><a href="#s6-5">6.5 Caching strategies</a><a href="#s6-6">6.6 Eviction policies</a></div></div>
+  <div class="g">Scaling, Reliability and Safety</div>
+  <div class="ch" data-id="ch7"><a href="#ch7">7 Task Queues and Background Jobs</a><div class="sub"><a href="#s7-1">7.1 The problem: slow third parties</a><a href="#s7-2">7.2 Typical tasks</a><a href="#s7-3">7.3 Components</a><a href="#s7-4">7.4 Kinds of tasks</a><a href="#s7-5">7.5 Design considerations and best practices</a><a href="#s7-6">7.6 Event streaming: Kafka partitions, consumer groups and offsets</a></div></div>
+  <div class="ch" data-id="ch8"><a href="#ch8">8 Elasticsearch and Full-Text Search</a><div class="sub"><a href="#s8-1">8.1 The inverted index</a><a href="#s8-2">8.2 BM25 relevance scoring</a></div></div>
+  <div class="ch" data-id="ch9"><a href="#ch9">9 Error Handling and Fault-Tolerant Systems</a><div class="sub"><a href="#s9-1">9.1 Types of errors</a><a href="#s9-2">9.2 Handling errors</a><a href="#s9-3">9.3 Global error handling</a></div></div>
+  <div class="ch" data-id="ch10"><a href="#ch10">10 Security</a><div class="sub"><a href="#s10-1">10.1 Injection attacks</a><a href="#s10-2">10.2 Password storage and authentication security</a><a href="#s10-3">10.3 Sessions and cookie flags</a><a href="#s10-4">10.4 Rate limiting</a><a href="#s10-5">10.5 Authorization issues</a><a href="#s10-6">10.6 Cross-site scripting (XSS)</a><a href="#s10-7">10.7 Security misconfiguration</a><a href="#s10-8">10.8 Cross-site request forgery (CSRF)</a><a href="#s10-9">10.9 Server-side request forgery (SSRF)</a><a href="#s10-10">10.10 Webhooks (HMAC), mass assignment and path traversal</a></div></div>
+  <div class="ch" data-id="ch11"><a href="#ch11">11 Graceful Shutdown and Process Lifecycle</a><div class="sub"><a href="#s11-1">11.1 Process lifecycle management</a><a href="#s11-2">11.2 Connection draining</a><a href="#s11-3">11.3 Shutdown in the real world</a></div></div>
+  <div class="ch" data-id="ch12"><a href="#ch12">12 Scaling and Performance</a><div class="sub"><a href="#s12-1">12.1 Measuring performance</a><a href="#s12-2">12.2 Latency: use percentiles, not averages</a><a href="#s12-3">12.3 Utilization and queueing</a><a href="#s12-4">12.4 Find the bottleneck first</a><a href="#s12-5">12.5 Database performance</a><a href="#s12-6">12.6 Pooling</a><a href="#s12-7">12.7 Caching for performance</a><a href="#s12-8">12.8 Load balancers</a><a href="#s12-9">12.9 Database scaling — why it is hard</a><a href="#s12-10">12.10 Content delivery network (CDN)</a><a href="#s12-11">12.11 Asynchronous processing</a><a href="#s12-12">12.12 Serverless computing</a><a href="#s12-13">12.13 Scaling checklist</a></div></div>
+  <div class="ch" data-id="ch13"><a href="#ch13">13 Object Storage</a><div class="sub"><a href="#s13-1">13.1 Why the local disk fails</a><a href="#s13-2">13.2 Storage systems: block, file and object</a><a href="#s13-3">13.3 Anatomy of an object</a><a href="#s13-4">13.4 Behind the interface</a><a href="#s13-5">13.5 Uploading with pre-signed URLs</a><a href="#s13-6">13.6 Large files</a><a href="#s13-7">13.7 The download side</a><a href="#s13-8">13.8 Range requests and streaming</a><a href="#s13-9">13.9 Object storage cheat sheet</a></div></div>
+  <div class="ch" data-id="ch14"><a href="#ch14">14 Real-Time Backends</a><div class="sub"><a href="#s14-1">14.1 Short polling and long polling</a><a href="#s14-2">14.2 Server-Sent Events (SSE)</a><a href="#s14-3">14.3 WebSockets and the handshake</a><a href="#s14-4">14.4 Framing and masking</a><a href="#s14-5">14.5 Heartbeats and dead connections</a><a href="#s14-6">14.6 Scaling with pub/sub and deploy gaps</a><a href="#s14-7">14.7 Production hardening: auth, backpressure and catch-up</a><a href="#s14-8">14.8 Real-time cheat sheet</a></div></div>
+  <div class="ch" data-id="ch15"><a href="#ch15">15 Testing Backend Systems</a><div class="sub"><a href="#s15-1">15.1 The backend testing pyramid</a><a href="#s15-2">15.2 What to mock—and what never to mock</a><a href="#s15-3">15.3 Testing concurrency, idempotency and async jobs</a><a href="#s15-4">15.4 Testing real-time, failure modes and load</a><a href="#s15-5">15.5 Safe deploys: expand-and-contract migrations</a><a href="#s15-6">15.6 Deployment strategies and feature flags</a></div></div>
+  <div class="ch" data-id="ch16"><a href="#ch16">16 Practical Networking for Backend Engineers</a><div class="sub"><a href="#s16-1">16.1 Binding, loopback, ports and DNS in production</a><a href="#s16-2">16.2 SSL/TLS in production: termination, SNI and mTLS</a><a href="#s16-3">16.3 Reverse proxies, L4 vs L7 and real client IPs</a><a href="#s16-4">16.4 Sockets, timeouts and the keep-alive 502 race</a><a href="#s16-5">16.5 VPCs, private subnets, firewalls and NAT</a><a href="#s16-6">16.6 Essential networking debugging commands</a></div></div>
+  <div class="ch" data-id="ch17"><a href="#ch17">17 Concurrency, Distributed Coordination and Observability</a><div class="sub"><a href="#s17-1">17.1 Database isolation levels and locking</a><a href="#s17-2">17.2 Distributed coordination: Outbox, Sagas and Fencing</a><a href="#s17-3">17.3 Observability: logs, metrics and traces</a></div></div>
+  <div class="g">Putting It Together</div>
+  <div class="ch" data-id="ch18"><a href="#ch18">18 Database Design and Data Modeling in Practice</a><div class="sub"><a href="#s18-1">18.1 Primary keys: Auto-increment vs UUIDv4 vs UUIDv7</a><a href="#s18-2">18.2 SQL vs NoSQL decision framework</a><a href="#s18-3">18.3 Relationships, foreign keys, denormalization and JSONB</a><a href="#s18-4">18.4 Money and audit modeling: integer cents and append-only ledgers</a><a href="#s18-5">18.5 Soft deletes, multi-tenancy and table partitioning</a><a href="#s18-6">18.6 Five-minute schema design checklist (for interviews)</a></div></div>
+  <div class="ch" data-id="ch19"><a href="#ch19">19 Complex Backend Scenarios</a><div class="sub"><a href="#s19-1">19.1 Scenario 1 — Flash sale without overselling</a><a href="#s19-2">19.2 Scenario 2 — Duplicate payment charges after timeouts</a><a href="#s19-3">19.3 Scenario 3 — Notification pipeline with a flaky provider</a><a href="#s19-4">19.4 Scenario 4 — Hot-key cache stampede</a><a href="#s19-5">19.5 Scenario 5 — Stolen refresh token and multi-device logout</a><a href="#s19-6">19.6 Scenario 6 — Keeping search in sync with the database</a><a href="#s19-7">19.7 Scenario 7 — Fair rate limiting for a multi-tenant API</a><a href="#s19-8">19.8 Scenario 8 — Production incident: slow responses and 502/504</a><a href="#s19-9">19.9 Scenario 9 — Large video upload and processing pipeline</a><a href="#s19-10">19.10 Practice prompts</a></div></div>
+  <div class="g">Production</div>
+  <div class="ch" data-id="ch20"><a href="#ch20">20 Production Readiness, Webhooks and Resilience</a><div class="sub"><a href="#s20-1">20.1 Designing reliable webhooks (inbound &amp; outbound)</a><a href="#s20-2">20.2 Configuration, secrets and the 12-Factor App</a><a href="#s20-3">20.3 Resilience patterns in production</a><a href="#s20-4">20.4 Backups, RPO/RTO and disaster recovery</a><a href="#s20-5">20.5 API versioning, deprecation and backwards compatibility</a><a href="#s20-6">20.6 Pre-launch production readiness checklist</a></div></div>
+</aside>
     <main>
         <div class="wrap" id="top">
             <section class="hero">
-                <div class="eyebrow">Anamika’s personal notes</div>
+                <div class="crumb"><a href="index.html">Reference</a> / Backend Engineering</div>
                 <h1>Backend Engineering</h1>
                 <p>HTTP, auth, APIs, caching, queues, search, errors, security, shutdown and scaling, plus worked
                     scenarios and production readiness.</p>
@@ -7394,6 +7534,12 @@ db.query(&quot;SELECT o.*, c.name FROM orders o JOIN customers c ON c.id = o.cus
             <p>The fastest way to ship broken SQL or broken Redis Lua scripts is to mock them away. Use ephemeral
                 containers (e.g. <strong>Testcontainers</strong> / Docker Compose in CI) for your own infrastructure,
                 and mock only external third parties you do not own.</p>
+            <div class="tw"><table>
+                <caption>What to mock, and what never to mock</caption>
+                <colgroup><col style="width:30%"><col style="width:32%"><col style="width:38%"></colgroup>
+                <thead><tr><th>Layer</th><th>Use in tests</th><th>Why it matters</th></tr></thead>
+                <tbody>
+                    <tr>
                             <td class="fc">Domain / pricing / state machine</td>
                             <td>No mocks (unit test)</td>
                             <td>Fast, deterministic, tests pure business rules without I/O</td>
@@ -8722,291 +8868,77 @@ CREATE INDEX ledger_account_time ON ledger_entries (account_id, created_at DESC)
 
             <h2 id="s20-6"><span class="num">20.6</span>Pre-launch production readiness checklist</h2>
             <div class="tw"><table><caption>Verify these before flipping production traffic on</caption><colgroup><col style="width:22%"><col style="width:78%"></colgroup><thead><tr><th>Area</th><th>Checklist</th></tr></thead><tbody><tr><td class="fc">Security</td><td>TLS enforced (HSTS), secrets in secret manager, authz checks on every endpoint, rate limits on login/OTP/expensive routes, dependency audit clean, CORS locked down.</td></tr><tr><td class="fc">Reliability</td><td>Explicit timeouts on all DB/HTTP calls, health checks (<code>/healthz</code> liveness vs <code>/readyz</code> readiness), graceful shutdown draining (<code>SIGTERM</code>), retry + DLQ for background jobs.</td></tr><tr><td class="fc">Database</td><td>Connection pooler sized, FKs indexed, automated daily backups + PITR enabled, at least one tested restore, zero-downtime expand-and-contract migration plan.</td></tr><tr><td class="fc">Observability</td><td>Structured JSON logs with <code>trace_id</code>/<code>request_id</code> (PII redacted), RED metrics dashboard, alerts wired to SLO burn rate, error tracking (e.g. Sentry).</td></tr><tr><td class="fc">Operations</td><td>Runbook for top 5 failure modes, rollback tested (previous image + compatible schema), resource limits set (CPU/memory), static assets behind CDN.</td></tr></tbody></table></div>
-
-            <section id="index">
-                <header class="chh">
-                    <div class="cl">back of the book</div>
-                    <h1>Index</h1>
-                </header>
-                <div class="ix">
-                    <h4>A</h4>
-                    <ul>
-                        <li><span>API key</span><span class="r"><a href="#s3-4">3.4</a></span></li>
-                        <li><span>API versioning</span><span class="r"><a href="#s2-1">2.1</a></span></li>
-                        <li><span>append-only ledger</span><span class="r"><a href="#s18-4">18.4</a></span></li>
-                        <li><span>argon2</span><span class="r"><a href="#s10-2">10.2</a></span></li>
-                        <li><span>asymmetric cryptography</span><span class="r"><a href="#s3-1">3.1</a></span></li>
-                        <li><span>authentication</span><span class="r"><a href="#ch3">3</a></span></li>
-                        <li><span>authorization</span><span class="r"><a href="#ch3">3</a></span></li>
-                        <li><span>availability</span><span class="r"><a href="#s13-1">13.1</a></span></li>
-                    </ul>
-                    <h4>B</h4>
-                    <ul>
-                        <li><span>backpressure</span><span class="r"><a href="#s14-7">14.7</a></span></li>
-                        <li><span>background jobs</span><span class="r"><a href="#ch7">7</a></span></li>
-                        <li><span>bcrypt</span><span class="r"><a href="#s10-2">10.2</a></span></li>
-                        <li><span>block storage</span><span class="r"><a href="#s13-2">13.2</a></span></li>
-                        <li><span>blue–green &amp; canary</span><span class="r"><a href="#s15-6">15.6</a></span></li>
-                        <li><span>BM25</span><span class="r"><a href="#s8-2">8.2</a></span></li>
-                        <li><span>BOLA</span><span class="r"><a href="#s10-5">10.5</a></span></li>
-                        <li><span>bottleneck</span><span class="r"><a href="#s12-4">12.4</a></span></li>
-                        <li><span>broken access control</span><span class="r"><a href="#s10-5">10.5</a></span></li>
-                        <li><span>brute force</span><span class="r"><a href="#s10-2">10.2</a></span></li>
-                        <li><span>bucket</span><span class="r"><a href="#s13-3">13.3</a></span></li>
-                    </ul>
-                    <h4>C</h4>
-                    <ul>
-                        <li><span>cache-aside</span><span class="r"><a href="#s6-5">6.5</a></span></li>
-                        <li><span>caching</span><span class="r"><a href="#ch6">6</a></span></li>
-                        <li><span>CAP theorem</span><span class="r"><a href="#s12-9">12.9</a></span></li>
-                        <li><span>CDN</span><span class="r"><a href="#s6-1">6.1</a></span></li>
-                        <li><span>chained tasks</span><span class="r"><a href="#s7-4">7.4</a></span></li>
-                        <li><span>client-server model</span><span class="r"><a href="#s1-1">1.1</a></span></li>
-                        <li><span>Cloudflare</span><span class="r"><a href="#s12-10">12.10</a></span></li>
-                        <li><span>cold start</span><span class="r"><a href="#s12-12">12.12</a></span></li>
-                        <li><span>command injection</span><span class="r"><a href="#s10-1">10.1</a></span></li>
-                        <li><span>composite index</span><span class="r"><a href="#s12-5">12.5</a></span></li>
-                        <li><span>connection draining</span><span class="r"><a href="#s11-2">11.2</a></span></li>
-                        <li><span>connection pooling</span><span class="r"><a href="#s12-6">12.6</a></span></li>
-                        <li><span>container problem</span><span class="r"><a href="#s13-1">13.1</a></span></li>
-                        <li><span>content negotiation</span><span class="r"><a href="#s1-8">1.8</a></span></li>
-                        <li><span>controller</span><span class="r"><a href="#s4-1">4.1</a></span></li>
-                        <li><span>cookie flags</span><span class="r"><a href="#s10-3">10.3</a></span></li>
-                        <li><span>cookies</span><span class="r"><a href="#s3-3">3.3</a></span></li>
-                        <li><span>CORS</span><span class="r"><a href="#s1-6">1.6</a></span></li>
-                        <li><span>covering index</span><span class="r"><a href="#s12-5">12.5</a></span></li>
-                        <li><span>CSP</span><span class="r"><a href="#s10-6">10.6</a></span></li>
-                        <li><span>CSRF</span><span class="r"><a href="#s10-8">10.8</a></span></li>
-                    </ul>
-                    <h4>D</h4>
-                    <ul>
-                        <li><span>DASH</span><span class="r"><a href="#s13-8">13.8</a></span></li>
-                        <li><span>database scaling</span><span class="r"><a href="#s12-9">12.9</a></span></li>
-                        <li><span>distributed databases</span><span class="r"><a href="#s12-9">12.9</a></span></li>
-                        <li><span>DNS</span><span class="r"><a href="#s6-2">6.2</a></span></li>
-                        <li><span>dual write</span><span class="r"><a href="#s13-1">13.1</a></span></li>
-                        <li><span>durability</span><span class="r"><a href="#s13-1">13.1</a></span></li>
-                    </ul>
-                    <h4>E</h4>
-                    <ul>
-                        <li><span>Elasticsearch</span><span class="r"><a href="#ch8">8</a></span></li>
-                        <li><span>erasure coding</span><span class="r"><a href="#s13-4">13.4</a></span></li>
-                        <li><span>errors</span><span class="r"><a href="#s9-1">9.1</a></span></li>
-                        <li><span>ETag</span><span class="r"><a href="#s1-7">1.7</a></span></li>
-                        <li><span>event-based caching</span><span class="r"><a href="#s12-7">12.7</a></span></li>
-                        <li><span>eviction policy</span><span class="r"><a href="#s6-6">6.6</a></span></li>
-                        <li><span>expand-and-contract</span><span class="r"><a href="#s15-5">15.5</a></span></li>
-                    </ul>
-                    <h4>F</h4>
-                    <ul>
-                        <li><span>full table scan</span><span class="r"><a href="#s12-5">12.5</a></span></li>
-                    </ul>
-                    <h4>G</h4>
-                    <ul>
-                        <li><span>global error handling</span><span class="r"><a href="#s9-3">9.3</a></span></li>
-                        <li><span>GraphQL</span><span class="r"><a href="#s5-7">5.7</a></span></li>
-                        <li><span>graceful shutdown</span><span class="r"><a href="#ch11">11</a></span></li>
-                        <li><span>gRPC</span><span class="r"><a href="#s1-12">1.12</a></span></li>
-                    </ul>
-                    <h4>H</h4>
-                    <ul>
-                        <li><span>hashing</span><span class="r"><a href="#s10-2">10.2</a></span></li>
-                        <li><span>headers</span><span class="r"><a href="#s1-3">1.3</a></span></li>
-                        <li><span>heartbeats</span><span class="r"><a href="#s14-5">14.5</a></span></li>
-                        <li><span>HLS</span><span class="r"><a href="#s13-8">13.8</a></span></li>
-                        <li><span>hot partition</span><span class="r"><a href="#s13-4">13.4</a></span></li>
-                        <li><span>HTTP</span><span class="r"><a href="#s1-1">1.1</a></span></li>
-                        <li><span>HTTP caching</span><span class="r"><a href="#s1-7">1.7</a></span></li>
-                        <li><span>HTTP methods</span><span class="r"><a href="#s1-4">1.4</a></span></li>
-                        <li><span>HTTP/2 &amp; HTTP/3 (QUIC)</span><span class="r"><a href="#s1-12">1.12</a></span></li>
-                    </ul>
-                    <h4>I</h4>
-                    <ul>
-                        <li><span>idempotency</span><span class="r"><a href="#s1-4">1.4</a></span></li>
-                        <li><span>incident response</span><span class="r"><a href="#s19-8">19.8</a></span></li>
-                        <li><span>isolation levels</span><span class="r"><a href="#s17-1">17.1</a></span></li>
-                        <li><span>injection attacks</span><span class="r"><a href="#s10-1">10.1</a></span></li>
-                        <li><span>instance problem</span><span class="r"><a href="#s13-1">13.1</a></span></li>
-                        <li><span>inverted index</span><span class="r"><a href="#s8-1">8.1</a></span></li>
-                    </ul>
-                    <h4>J</h4>
-                    <ul>
-                        <li><span>JSON</span><span class="r"><a href="#s2-2">2.2</a></span></li>
-                        <li><span>JWT</span><span class="r"><a href="#s3-4">3.4</a></span></li>
-                    </ul>
-                    <h4>K</h4>
-                    <ul>
-                        <li><span>keep-alive</span><span class="r"><a href="#s1-9">1.9</a></span></li>
-                        <li><span>Kafka partitions</span><span class="r"><a href="#s7-6">7.6</a></span></li>
-                    </ul>
-                    <h4>L</h4>
-                    <ul>
-                        <li><span>layered architecture</span><span class="r"><a href="#s4-1">4.1</a></span></li>
-                        <li><span>lazy caching</span><span class="r"><a href="#s6-5">6.5</a></span></li>
-                        <li><span>least connections</span><span class="r"><a href="#s12-8">12.8</a></span></li>
-                        <li><span>LFU</span><span class="r"><a href="#s6-6">6.6</a></span></li>
-                        <li><span>load balancer</span><span class="r"><a href="#s12-8">12.8</a></span></li>
-                        <li><span>load testing</span><span class="r"><a href="#s15-4">15.4</a></span></li>
-                        <li><span>long polling</span><span class="r"><a href="#s14-1">14.1</a></span></li>
-                        <li><span>LRU</span><span class="r"><a href="#s6-6">6.6</a></span></li>
-                    </ul>
-                    <h4>M</h4>
-                    <ul>
-                        <li><span>masking (WebSocket)</span><span class="r"><a href="#s14-4">14.4</a></span></li>
-                        <li><span>Memcached</span><span class="r"><a href="#s6-4">6.4</a></span></li>
-                        <li><span>metadata partitioning</span><span class="r"><a href="#s13-4">13.4</a></span></li>
-                        <li><span>MFA</span><span class="r"><a href="#s3-1">3.1</a></span></li>
-                        <li><span>multi-tenancy (RLS)</span><span class="r"><a href="#s18-5">18.5</a></span></li>
-                        <li><span>middleware</span><span class="r"><a href="#s4-4">4.4</a></span></li>
-                        <li><span>multipart upload</span><span class="r"><a href="#s13-6">13.6</a></span></li>
-                    </ul>
-                    <h4>N</h4>
-                    <ul>
-                        <li><span>N+1 problem</span><span class="r"><a href="#s12-5">12.5</a></span></li>
-                    </ul>
-                    <h4>O</h4>
-                    <ul>
-                        <li><span>OAuth</span><span class="r"><a href="#s3-4">3.4</a></span></li>
-                        <li><span>OAuth 2.0</span><span class="r"><a href="#s3-4">3.4</a></span></li>
-                        <li><span>object key</span><span class="r"><a href="#s13-3">13.3</a></span></li>
-                        <li><span>object storage</span><span class="r"><a href="#ch13">13</a></span></li>
-                        <li><span>OIDC</span><span class="r"><a href="#s3-4">3.4</a></span></li>
-                        <li><span>OPTIONS method</span><span class="r"><a href="#s1-6">1.6</a></span></li>
-                    </ul>
-                    <h4>P</h4>
-                    <ul>
-                        <li><span>P95</span><span class="r"><a href="#s12-2">12.2</a></span></li>
-                        <li><span>P99</span><span class="r"><a href="#s12-2">12.2</a></span></li>
-                        <li><span>pagination</span><span class="r"><a href="#s5-5">5.5</a></span></li>
-                        <li><span>parameterized queries</span><span class="r"><a href="#s10-1">10.1</a></span></li>
-                        <li><span>partial unique index</span><span class="r"><a href="#s18-5">18.5</a></span></li>
-                        <li><span>partitioning (time-based)</span><span class="r"><a href="#s18-5">18.5</a></span></li>
-                        <li><span>password hashing</span><span class="r"><a href="#s10-2">10.2</a></span></li>
-                        <li><span>ping / pong</span><span class="r"><a href="#s14-5">14.5</a></span></li>
-                        <li><span>polling</span><span class="r"><a href="#s14-1">14.1</a></span></li>
-                        <li><span>pub/sub</span><span class="r"><a href="#s14-6">14.6</a></span></li>
-                        <li><span>path parameter</span><span class="r"><a href="#s2-1">2.1</a></span></li>
-                        <li><span>percentiles</span><span class="r"><a href="#s12-2">12.2</a></span></li>
-                        <li><span>persistent connection</span><span class="r"><a href="#s1-9">1.9</a></span></li>
-                        <li><span>POSIX</span><span class="r"><a href="#s13-2">13.2</a></span></li>
-                        <li><span>pre-signed URL</span><span class="r"><a href="#s13-5">13.5</a></span></li>
-                        <li><span>preflight</span><span class="r"><a href="#s1-6">1.6</a></span></li>
-                        <li><span>presigned GET</span><span class="r"><a href="#s13-7">13.7</a></span></li>
-                        <li><span>process lifecycle</span><span class="r"><a href="#s11-1">11.1</a></span></li>
-                        <li><span>profiling</span><span class="r"><a href="#s12-4">12.4</a></span></li>
-                    </ul>
-                    <h4>Q</h4>
-                    <ul>
-                        <li><span>query parameter</span><span class="r"><a href="#s2-1">2.1</a></span></li>
-                    </ul>
-                    <h4>R</h4>
-                    <ul>
-                        <li><span>range requests</span><span class="r"><a href="#s13-8">13.8</a></span></li>
-                        <li><span>rate limiting</span><span class="r"><a href="#s10-4">10.4</a></span></li>
-                        <li><span>read replicas</span><span class="r"><a href="#s12-9">12.9</a></span></li>
-                        <li><span>real-time backends</span><span class="r"><a href="#ch14">14</a></span></li>
-                        <li><span>Redis</span><span class="r"><a href="#s6-4">6.4</a></span></li>
-                        <li><span>Reed-Solomon</span><span class="r"><a href="#s13-4">13.4</a></span></li>
-                        <li><span>repository</span><span class="r"><a href="#s4-1">4.1</a></span></li>
-                        <li><span>request context</span><span class="r"><a href="#s4-5">4.5</a></span></li>
-                        <li><span>REST</span><span class="r"><a href="#s5-2">5.2</a></span></li>
-                        <li><span>revocation</span><span class="r"><a href="#s10-3">10.3</a></span></li>
-                        <li><span>RFC 6455</span><span class="r"><a href="#s14-3">14.3</a></span></li>
-                        <li><span>round robin</span><span class="r"><a href="#s12-8">12.8</a></span></li>
-                        <li><span>routing</span><span class="r"><a href="#s2-1">2.1</a></span></li>
-                    </ul>
-                    <h4>S</h4>
-                    <ul>
-                        <li><span>salting</span><span class="r"><a href="#s10-2">10.2</a></span></li>
-                        <li><span>same-origin policy</span><span class="r"><a href="#s1-6">1.6</a></span></li>
-                        <li><span>scenarios</span><span class="r"><a href="#ch19">19</a></span></li>
-                        <li><span>SNI &amp; mTLS</span><span class="r"><a href="#s16-2">16.2</a></span></li>
-                        <li><span>serialization</span><span class="r"><a href="#s2-2">2.2</a></span></li>
-                        <li><span>server-sent events (SSE)</span><span class="r"><a href="#s14-2">14.2</a></span></li>
-                        <li><span>serverless</span><span class="r"><a href="#s12-12">12.12</a></span></li>
-                        <li><span>service layer</span><span class="r"><a href="#s4-1">4.1</a></span></li>
-                        <li><span>session</span><span class="r"><a href="#s3-4">3.4</a></span></li>
-                        <li><span>sharding</span><span class="r"><a href="#s12-9">12.9</a></span></li>
-                        <li><span>SIGINT</span><span class="r"><a href="#s11-1">11.1</a></span></li>
-                        <li><span>SIGKILL</span><span class="r"><a href="#s11-1">11.1</a></span></li>
-                        <li><span>signals</span><span class="r"><a href="#s11-1">11.1</a></span></li>
-                        <li><span>SIGTERM</span><span class="r"><a href="#s11-1">11.1</a></span></li>
-                        <li><span>slug</span><span class="r"><a href="#s5-3">5.3</a></span></li>
-                        <li><span>SQL injection</span><span class="r"><a href="#s10-1">10.1</a></span></li>
-                        <li><span>SSRF</span><span class="r"><a href="#s10-9">10.9</a></span></li>
-                        <li><span>stateful authentication</span><span class="r"><a href="#s3-4">3.4</a></span></li>
-                        <li><span>stateless</span><span class="r"><a href="#s1-1">1.1</a></span></li>
-                        <li><span>stateless authentication</span><span class="r"><a href="#s3-4">3.4</a></span></li>
-                        <li><span>status codes</span><span class="r"><a href="#s1-5">1.5</a></span></li>
-                    </ul>
-                    <h4>T</h4>
-                    <ul>
-                        <li><span>task queue</span><span class="r"><a href="#s7-1">7.1</a></span></li>
-                        <li><span>TCP congestion</span><span class="r"><a href="#s13-6">13.6</a></span></li>
-                        <li><span>testing pyramid</span><span class="r"><a href="#s15-1">15.1</a></span></li>
-                        <li><span>testing (concurrency)</span><span class="r"><a href="#s15-3">15.3</a></span></li>
-                        <li><span>Testcontainers</span><span class="r"><a href="#s15-2">15.2</a></span></li>
-                        <li><span>time-based caching</span><span class="r"><a href="#s12-7">12.7</a></span></li>
-                        <li><span>transcoding</span><span class="r"><a href="#s13-8">13.8</a></span></li>
-                        <li><span>TLS termination</span><span class="r"><a href="#s16-2">16.2</a></span></li>
-                        <li><span>TIME_WAIT / CLOSE_WAIT</span><span class="r"><a href="#s16-4">16.4</a></span></li>
-                        <li><span>TTL</span><span class="r"><a href="#s6-1">6.1</a></span></li>
-                    </ul>
-                    <h4>V</h4>
-                    <ul>
-                        <li><span>UUIDv7 / ULID</span><span class="r"><a href="#s18-1">18.1</a></span></li>
-                        <li><span>validation</span><span class="r"><a href="#s4-3">4.3</a></span></li>
-                        <li><span>visibility timeout</span><span class="r"><a href="#s7-3">7.3</a></span></li>
-                    </ul>
-                    <h4>W</h4>
-                    <ul>
-                        <li><span>WebSocket handshake</span><span class="r"><a href="#s14-3">14.3</a></span></li>
-                        <li><span>WebSockets</span><span class="r"><a href="#s14-3">14.3</a></span></li>
-                        <li><span>weighted round robin</span><span class="r"><a href="#s12-8">12.8</a></span></li>
-                        <li><span>write-behind</span><span class="r"><a href="#s12-7">12.7</a></span></li>
-                        <li><span>write-through</span><span class="r"><a href="#s6-5">6.5</a></span></li>
-                    </ul>
-                    <h4>X</h4>
-                    <ul>
-                        <li><span>XSS</span><span class="r"><a href="#s10-6">10.6</a></span></li>
-                    </ul>
-                </div>
-            </section>
-            <footer>Compiled from Anamika’s personal study notes</footer>
+            <footer style="margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font:12.5px var(--mono,'JetBrains Mono',monospace);color:#6e7681"><span>Compiled from Anamika’s study notes</span><span>Backend Engineering · 20 chapters</span></footer>
         </div>
     </main>
-    <script>(function () {
-            var mb = document.getElementById("mb"), side = document.getElementById("side");
-            mb.addEventListener("click", function () { document.body.classList.toggle("open") });
-            side.querySelectorAll("a.nc").forEach(function (nc) {
-                var cg = document.createElement("div"); cg.className = "cg";
-                var csub = document.createElement("div"); csub.className = "csub";
-                nc.parentNode.insertBefore(cg, nc);
-                cg.appendChild(nc);
-                while (cg.nextElementSibling && cg.nextElementSibling.classList.contains("ns")) {
-                    csub.appendChild(cg.nextElementSibling);
-                }
-                if (csub.children.length) cg.appendChild(csub);
-                nc.addEventListener("click", function () { cg.classList.toggle("open") });
-            });
-            side.addEventListener("click", function (e) {
-                var a = e.target.closest("a");
-                if (a && !a.classList.contains("nc")) document.body.classList.remove("open");
-            });
-            var links = {}; document.querySelectorAll("#side a[href^='#']").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a });
-            var heads = [].slice.call(document.querySelectorAll("header.chh[id], h2[id]")).filter(function (h) { return links[h.id] });
-            var cur = null;
-            function spy() {
-                var y = window.scrollY + 120, best = null; for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top + window.scrollY <= y) best = heads[i]; else break }
-                if (best && best !== cur) {
-                    if (cur && links[cur.id]) links[cur.id].classList.remove("on"); cur = best; var a = links[best.id]; a.classList.add("on");
-                    var cg = a.closest(".cg"); if (cg) cg.classList.add("open");
-                    var r = a.getBoundingClientRect(); if (r.top < 80 || r.bottom > window.innerHeight - 40) side.scrollTop += r.top - side.clientHeight / 2
-                }
-            }
-            window.addEventListener("scroll", spy, { passive: true }); spy();
-        })();
-    </script>
+<aside class="r" id="toc" aria-label="On this page"><p>On this page</p></aside>
+</div>
+<script>
+(function(){
+  var mb = document.getElementById("mb");
+  var side = document.getElementById("side");
+  if (mb && side) {
+    mb.addEventListener("click", function(){
+      document.body.classList.toggle("open");
+      side.classList.toggle("open");
+    });
+    side.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click", function(){
+        side.classList.remove("open");
+        document.body.classList.remove("open");
+      });
+    });
+  }
+  // Populate right "On this page" with chapters
+  var toc = document.getElementById("toc");
+  if (toc && toc.querySelectorAll("a").length === 0) {
+    document.querySelectorAll("main header.chh[id]").forEach(function(h){
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      var title = h.querySelector("h1");
+      a.textContent = title ? title.textContent.trim() : h.textContent.trim();
+      toc.appendChild(a);
+    });
+  }
+  // Sidebar live filter
+  var filterInput = document.getElementById("nav-filter");
+  if (filterInput && side) {
+    filterInput.addEventListener("input", function(){
+      var q = filterInput.value.trim().toLowerCase();
+      side.querySelectorAll(".ch").forEach(function(ch){
+        var match = !q || ch.textContent.toLowerCase().indexOf(q) !== -1;
+        ch.style.display = match ? "block" : "none";
+        if (q && match) ch.classList.add("open");
+      });
+    });
+  }
+  if (!side) return;
+  // Scrollspy for left sidebar + right TOC
+  var allLinks = Array.prototype.slice.call(document.querySelectorAll("aside.l a[href^='#'], aside.r a[href^='#']"));
+  var chs = Array.prototype.slice.call(document.querySelectorAll("aside.l .ch"));
+  var secs = Array.prototype.slice.call(document.querySelectorAll("main header.chh[id], main h2[id]"));
+  var chapterHeads = Array.prototype.slice.call(document.querySelectorAll("main header.chh[id]"));
+  function mark(){
+    var cur = secs[0], ch = chapterHeads[0];
+    secs.forEach(function(e){
+      if (e.getBoundingClientRect().top <= 120) {
+        cur = e;
+        if (e.tagName === "HEADER") ch = e;
+      }
+    });
+    if (!cur) return;
+    allLinks.forEach(function(a){
+      var h = a.getAttribute("href");
+      a.classList.toggle("on", h === "#" + cur.id || (ch && h === "#" + ch.id));
+    });
+    if (chs.length && ch && (!filterInput || !filterInput.value.trim())) {
+      chs.forEach(function(c){ c.classList.toggle("open", c.dataset.id === ch.id); });
+    }
+  }
+  window.addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
+</script>
 </body>
 
 </html>

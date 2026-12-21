@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML and Deep Learning Reference</title>
+<meta name="claude:search" content="A documentation-style handbook on classical machine learning and deep learning, built from handwritten notes. Covers regression, regularization, trees, ensembles, SVM, Naive Bayes, PCA, neural networks, CNN, RNN, Transformers and MLOps with inline diagrams and interview questions. Looks like a technical docs site with a sidebar table of contents.">
+<style>
+:root{
+  --bg:#0f1318;
+  --side:#12171d;
+  --panel:#171c23;
+  --line:#262d37;
+  --ink:#d8dee7;
+  --hi:#f1f4f8;
+  --mute:#8b95a5;
+  --acc:#58a6ff;
+  --grn:#56d364;
+  --amb:#e3b341;
+  --red:#f85149;
+  --vio:#bc8cff;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Top sticky header */
+header.topbar{
+  position:sticky;top:0;z-index:20;height:56px;
+  display:flex;align-items:center;gap:16px;
+  padding:0 24px;background:var(--side);border-bottom:1px solid var(--line);
+}
+header.topbar a.home{color:var(--mute);font-size:13px;padding-right:14px;border-right:1px solid var(--line);white-space:nowrap}
+header.topbar a.home:hover{color:var(--hi);text-decoration:none}
+header.topbar b{color:var(--hi);font-size:15px;font-weight:600;white-space:nowrap}
+header.topbar span.sub{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.topbar .mb{display:none;margin-left:auto;font:500 13px system-ui,sans-serif;color:var(--hi);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+
+/* 3-column docs grid */
+.layout-wrap{display:grid;grid-template-columns:270px minmax(0,1fr) 220px;max-width:1440px;margin:0 auto}
+
+/* Left sidebar */
+aside.l{
+  position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;
+  padding:22px 16px 60px;background:var(--bg);border-right:1px solid var(--line);font-size:13.5px;line-height:1.45;
+}
+aside.l .g{margin:16px 0 4px;padding:0 10px;color:var(--hi);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+aside.l a{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mute);text-decoration:none;padding:4px 10px;border-left:2px solid transparent;border-radius:0 4px 4px 0}
+aside.l a:hover{color:var(--hi);background:rgba(255,255,255,.03)}
+aside.l a.on{color:var(--acc);border-left-color:var(--acc);background:rgba(88,166,255,.06)}
+aside.l a.sub{padding-left:22px;font-size:13px}
+aside.l .ch>a{color:var(--hi);font-weight:600;margin-top:6px}
+aside.l .ch>a.on{color:var(--acc)}
+aside.l .ch .sub{display:none;margin:2px 0 8px 10px}
+aside.l .ch.open .sub{display:block}
+aside.l .ch .sub a{padding-left:14px;font-size:13px}
+#nav-filter{width:100%;margin-bottom:10px;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--hi);font:13px system-ui,sans-serif;outline:none}
+#nav-filter::placeholder{color:var(--mute)}
+#nav-filter:focus{border-color:var(--acc)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--grn);flex-shrink:0}
+.soon-mark{font:10px ui-monospace,Menlo,monospace;color:var(--mute);flex-shrink:0}
+
+/* Right TOC */
+aside.r{
+  position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;
+  padding:28px 12px 60px;font-size:13px;line-height:1.45;
+}
+aside.r p{margin:0 0 8px 10px;color:var(--hi);font-weight:600;font-size:12.5px}
+aside.r a{display:block;color:var(--mute);text-decoration:none;padding:3px 10px;border-left:2px solid transparent}
+aside.r a:hover{color:var(--hi)}
+aside.r a.on{color:var(--acc);border-left-color:var(--acc)}
+
+/* Main content */
+main{padding:34px 48px 90px;min-width:0;max-width:900px}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:10px}
+.crumb a{color:var(--mute)}
+.crumb a:hover{color:var(--acc)}
+h1{font-size:2rem;line-height:1.2;color:var(--hi);margin:0 0 10px;font-weight:700;letter-spacing:-.015em}
+h2{font-size:1.45rem;color:var(--hi);margin:50px 0 10px;padding-top:24px;border-top:1px solid var(--line);font-weight:600}
+h2 .num{color:var(--mute);font-weight:500;margin-right:8px;font-family:ui-monospace,Menlo,monospace;font-size:1.05rem}
+h3{font-size:1.1rem;color:var(--hi);margin:28px 0 6px;font-weight:600}
+h4{font-size:1rem;color:var(--hi);margin:20px 0 6px;font-weight:600}
+p{margin:10px 0}
+ul,ol{padding-left:22px;margin:8px 0 14px}
+li{margin:4px 0}
+b,strong{color:var(--hi)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:16px 0 22px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:13.5px;color:var(--mute)}
+.meta b{color:var(--hi);font-weight:600;margin-right:4px}
+.doc-actions{display:flex;flex-wrap:wrap;gap:10px 20px;margin:18px 0 28px;padding-bottom:20px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500}
+.status-text{font:500 11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;margin-left:10px;vertical-align:middle}
+.status-text.live{color:var(--grn)}
+.status-text.planned{color:var(--mute)}
+
+/* Code & pre */
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:#1d242d;padding:1px 6px;border-radius:4px;color:#c9d1d9}
+pre,.f{background:#0b0e12;border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d1d9;white-space:pre;margin:14px 0 18px}
+pre code{background:none;padding:0;color:inherit}
+
+/* Neutral official-docs callouts */
+.adm,.note{margin:18px 0;padding:11px 16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid #6e7681;border-radius:6px}
+.adm>b:first-child,.note .lab{display:block;font-size:12.5px;font-weight:600;margin-bottom:3px;color:var(--hi);text-transform:uppercase;letter-spacing:.05em}
+.adm p,.note div{margin:4px 0;font-size:14.5px;line-height:1.6}
+.scn,.scenario{margin:20px 0;padding:12px 18px;background:var(--panel);border:1px solid var(--line);border-left:4px solid #6e7681;border-radius:6px}
+.scn>b:first-child,.scenario h4{display:block;color:var(--hi);margin:0 0 4px;font-size:14.5px;font-weight:600}
+.scenario .q{font-size:13.5px;color:var(--mute);margin-bottom:8px;font-style:italic}
+.scn ol,.scenario ol{margin:6px 0;font-size:14.5px}
+.scn p{margin:6px 0;font-size:14.5px}
+.plain{margin:16px 0;padding:2px 16px;border-left:2px solid var(--line);color:#b6c0cd}
+.plain>b{font-size:13px;color:var(--mute)}
+
+/* Tables */
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;margin:16px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel);color:var(--hi);font-weight:600;white-space:nowrap}
+
+/* Two-column chapter index */
+.itoc{list-style:none;padding:0;margin:12px 0 22px;columns:2;column-gap:28px;font-size:14px;line-height:1.75}
+.itoc li{break-inside:avoid;margin:2px 0}
+.itoc a{color:var(--ink)}
+.itoc a:hover{color:var(--acc)}
+.itoc .ch-num{display:inline-block;width:24px;font:12px ui-monospace,Menlo,monospace;color:var(--mute)}
+
+/* Figures & SVGs */
+figure{margin:22px 0;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:14px;overflow-x:auto}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+svg{display:block;max-width:100%;height:auto;margin:auto}
+svg text{fill:var(--ink);font-size:12px;font-family:system-ui,sans-serif}
+svg .m{fill:var(--mute);font-size:11px}
+.bx{fill:#1e252e;stroke:#5b6676;stroke-width:1.3}
+.pu{fill:#2b2447;stroke:var(--vio)}
+.gr{fill:#173326;stroke:var(--grn)}
+.rd{fill:#35191c;stroke:var(--red)}
+.bw{fill:#2b2416;stroke:var(--amb)}
+.ln,.ar{stroke:#8b95a5;stroke-width:1.3;fill:none}
+.ar{marker-end:url(#a)}
+.c{text-anchor:middle}
+
+/* Accordions */
+details{border:1px solid var(--line);border-radius:6px;margin:8px 0;background:var(--panel);font-size:14.5px}
+summary{cursor:pointer;padding:10px 16px;color:var(--hi);font-weight:600}
+summary:focus-visible{outline:2px solid var(--acc)}
+details>div,details>p{padding:0 16px 12px;margin:0}
+details>p+p{padding-top:4px}
+
+.doc-note{margin-top:40px;color:var(--mute);font-size:13px}
+footer,.doc-footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+
+/* Responsive */
+@media(max-width:1180px){.layout-wrap{grid-template-columns:250px minmax(0,1fr)}aside.r{display:none}}
+@media(max-width:820px){
+  header.topbar{padding:0 12px;gap:10px}
+  header.topbar a.home{font-size:12px;padding-right:10px}
+  header.topbar b{font-size:14px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  header.topbar .mb{display:inline-block;flex-shrink:0}
+  header.topbar span.sub{display:none}
+  .layout-wrap{display:block}
+  aside.l{display:none;position:fixed;top:56px;left:0;bottom:0;width:280px;z-index:25;background:var(--side);box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}
+  aside.l.open{display:block}
+  main{padding:24px 16px 70px}
+  .itoc{columns:1}
+}
+/* ML handbook: map the original inline variable names onto the shared theme */
+:root{--muted:var(--mute);--accent:var(--acc);--accent2:var(--amb);--surface:var(--panel);--code:#1d242d;--tip:#1b2b38;--warn:#33241b}
+.warn{margin:18px 0;padding:11px 16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amb);border-radius:6px;font-size:14.5px;line-height:1.6}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b95a5"/></marker></defs></svg>
+<header class="topbar">
+  <a class="home" href="index.html">← All Notes</a>
+  <b>ML &amp; Deep Learning Reference</b>
+  <span class="sub">Machine learning &amp; deep learning · 28 chapters</span>
+  <button class="mb" id="mb" aria-label="Toggle navigation">☰ Menu</button>
+</header>
+<div class="layout-wrap">
+<aside class="l" id="side" aria-label="Documentation navigation">
+  <input id="nav-filter" type="search" placeholder="Filter contents…" aria-label="Filter navigation">
+  <div class="ch" data-id="overview"><a href="#overview">1. Types of machine learning</a><div class="sub"></div></div>
+  <div class="ch" data-id="training"><a href="#training">2. How models train and learn</a><div class="sub"></div></div>
+  <div class="ch" data-id="fe"><a href="#fe">3. Feature engineering</a><div class="sub"><a href="#fe-s1">Scaling</a><a href="#fe-s2">Encoding categorical data</a><a href="#fe-s3">Mathematical transforms</a></div></div>
+  <div class="ch" data-id="linreg"><a href="#linreg">4. Linear regression</a><div class="sub"><a href="#linreg-s1">Multiple linear regression (matrix form)</a><a href="#linreg-s2">Polynomial regression</a></div></div>
+  <div class="ch" data-id="metrics"><a href="#metrics">5. Regression metrics</a><div class="sub"><a href="#metrics-s1">Worked example: regression metrics</a></div></div>
+  <div class="ch" data-id="bias"><a href="#bias">6. Bias, variance and regularization</a><div class="sub"><a href="#bias-s1">Ridge (L2), Lasso (L1), Elastic Net</a></div></div>
+  <div class="ch" data-id="logreg"><a href="#logreg">7. Logistic and softmax regression</a><div class="sub"><a href="#logreg-s1">Code: logistic regression from scratch</a></div></div>
+  <div class="ch" data-id="cls"><a href="#cls">8. Classification metrics</a><div class="sub"><a href="#cls-s1">Worked example: confusion matrix</a><a href="#cls-s2">Worked example: AUC by pairs</a></div></div>
+  <div class="ch" data-id="trees"><a href="#trees">9. Decision trees</a><div class="sub"><a href="#trees-s1">Worked example: information gain</a><a href="#trees-s2">Cost-complexity pruning</a></div></div>
+  <div class="ch" data-id="ens"><a href="#ens">10. Ensemble learning</a><div class="sub"><a href="#ens-s1">Bagging variants</a><a href="#ens-s2">Random forest</a></div></div>
+  <div class="ch" data-id="boost"><a href="#boost">11. Boosting and XGBoost</a><div class="sub"><a href="#boost-s1">AdaBoost</a><a href="#boost-s2">Gradient boosting</a><a href="#boost-s3">XGBoost</a></div></div>
+  <div class="ch" data-id="svm"><a href="#svm">12. Support vector machines</a><div class="sub"></div></div>
+  <div class="ch" data-id="nb"><a href="#nb">13. Naive Bayes</a><div class="sub"></div></div>
+  <div class="ch" data-id="unsup"><a href="#unsup">14. K-Means and PCA</a><div class="sub"><a href="#unsup-s1">K-Means</a><a href="#unsup-s2">PCA</a></div></div>
+  <div class="ch" data-id="imb"><a href="#imb">15. Imbalanced data</a><div class="sub"></div></div>
+  <div class="ch" data-id="dl"><a href="#dl">16. Neural networks</a><div class="sub"><a href="#dl-s1">Loss functions</a><a href="#dl-s2">Backpropagation</a><a href="#dl-s3">Gradient descent types</a></div></div>
+  <div class="ch" data-id="train"><a href="#train">17. Training deep networks</a><div class="sub"><a href="#train-s1">Activation functions</a><a href="#train-s2">Vanishing gradient</a><a href="#train-s3">Weight initialization</a><a href="#train-s4">Regularization and tuning</a><a href="#train-s5">Worked example: softmax and cross-entropy</a><a href="#train-s6">Worked example: batch norm</a><a href="#train-s7">Exploding gradients and clipping</a><a href="#train-s8">Learning rate schedules and AdamW</a><a href="#train-s9">Focal loss</a><a href="#train-s10">Mixed precision</a></div></div>
+  <div class="ch" data-id="cnn"><a href="#cnn">18. Convolutional neural networks</a><div class="sub"><a href="#cnn-s1">Worked example: CNN shapes and parameters</a><a href="#cnn-s2">Receptive field</a><a href="#cnn-s3">1×1 convolution and bottleneck</a><a href="#cnn-s4">Depthwise separable convolution</a><a href="#cnn-s5">Architectures to know</a></div></div>
+  <div class="ch" data-id="rnn"><a href="#rnn">19. RNN, LSTM and Transformers</a><div class="sub"><a href="#rnn-s1">Added: interview topics missing from the notes</a><a href="#rnn-s2">GRU gates</a><a href="#rnn-s3">Encoder-decoder and teacher forcing</a><a href="#rnn-s4">Variational autoencoder</a><a href="#rnn-s5">Contrastive and triplet loss</a></div></div>
+  <div class="ch" data-id="extra"><a href="#extra">20. Worked examples and extra topics</a><div class="sub"><a href="#extra-s1">Data preparation</a><a href="#extra-s2">Assumptions of linear regression</a><a href="#extra-s3">K-Nearest Neighbors (instance based)</a><a href="#extra-s4">Logistic regression gradient</a><a href="#extra-s5">Worked example: AdaBoost round 1</a><a href="#extra-s6">Worked example: gradient boosting regression</a><a href="#extra-s7">Worked example: XGBoost classification, root node</a><a href="#extra-s8">Optimizers</a><a href="#extra-s9">LSTM gates</a><a href="#extra-s10">Autoencoders and GANs</a><a href="#extra-s11">Hyperparameter tuning and complexity</a><a href="#extra-s12">Model selection cheat sheet</a></div></div>
+  <div class="ch" data-id="deep"><a href="#deep">21. Deep dives with diagrams</a><div class="sub"><a href="#deep-s1">Bagging vs boosting</a><a href="#deep-s2">Backpropagation on a 2-2-1 network</a><a href="#deep-s3">PCA worked example</a><a href="#deep-s4">SVM worked example</a><a href="#deep-s5">Naive Bayes worked example (spam)</a><a href="#deep-s6">RNN forward and backward pass</a><a href="#deep-s7">Pretrained CNNs and residual connections</a><a href="#deep-s8">NLP basics</a><a href="#deep-s9">Time series basics</a></div></div>
+  <div class="ch" data-id="valid"><a href="#valid">22. Validation and data leakage</a><div class="sub"><a href="#valid-s1">Feature selection</a><a href="#valid-s2">Worked example: 5-fold CV</a><a href="#valid-s3">Code: leakage-safe pipeline</a></div></div>
+  <div class="ch" data-id="prob"><a href="#prob">23. Probability foundations</a><div class="sub"><a href="#prob-s1">Worked example: Bayes on a medical test</a><a href="#prob-s2">Worked example: A/B test</a></div></div>
+  <div class="ch" data-id="more"><a href="#more">24. More algorithms</a><div class="sub"><a href="#more-s1">Clustering beyond K-Means</a><a href="#more-s2">Dimensionality reduction beyond PCA</a><a href="#more-s3">LightGBM, CatBoost and stacking</a><a href="#more-s4">Anomaly detection</a><a href="#more-s5">Recommender systems</a><a href="#more-s6">Reinforcement learning</a><a href="#more-s7">Worked example: DBSCAN</a><a href="#more-s8">Worked example: matrix factorization step</a><a href="#more-s9">Worked example: Q-learning update</a></div></div>
+  <div class="ch" data-id="llm"><a href="#llm">25. Attention, normalization, vision</a><div class="sub"><a href="#llm-s1">Diffusion models</a><a href="#llm-s2">Object detection and segmentation</a><a href="#llm-s3">Worked example: self-attention for one query</a><a href="#llm-s4">Code: the same in NumPy</a></div></div>
+  <div class="ch" data-id="mlops"><a href="#mlops">26. Deployment and MLOps</a><div class="sub"><a href="#mlops-s1">Worked example: drift with PSI</a></div></div>
+  <div class="ch" data-id="cases"><a href="#cases">27. Case studies</a><div class="sub"><a href="#cases-s1">Card fraud detection</a><a href="#cases-s2">Customer churn</a><a href="#cases-s3">Demand forecasting</a><a href="#cases-s4">Defect detection from images</a></div></div>
+  <div class="ch" data-id="qa"><a href="#qa">28. Interview Q&amp;A</a><div class="sub"></div></div>
+</aside>
+<main>
+<div class="crumb"><a href="index.html">Reference</a> / Machine learning</div>
+<h1>Machine Learning and Deep Learning Handbook</h1>
+<p style="color:var(--muted)">Built from your handwritten notes (52 pages). Sections marked <em>Added</em> cover interview topics that were missing from the notes.</p>
+
+<h2 id="overview">1. Types of machine learning</h2>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="Taxonomy of ML types">
+<rect class="bx" x="250" y="8" width="140" height="30" rx="5"/><text x="320" y="28" text-anchor="middle">Machine Learning</text>
+<path class="ln" d="M320 38V60M80 60H560M80 60V80M240 60V80M400 60V80M560 60V80"/>
+<rect class="bx" x="20" y="80" width="120" height="40" rx="5"/><text x="80" y="96" text-anchor="middle">Supervised</text><text x="80" y="112" text-anchor="middle">input + output</text>
+<rect class="bx" x="180" y="80" width="120" height="40" rx="5"/><text x="240" y="96" text-anchor="middle">Unsupervised</text><text x="240" y="112" text-anchor="middle">input only</text>
+<rect class="bx" x="340" y="80" width="120" height="40" rx="5"/><text x="400" y="96" text-anchor="middle">Semi-supervised</text><text x="400" y="112" text-anchor="middle">few labels</text>
+<rect class="bx" x="500" y="80" width="120" height="40" rx="5"/><text x="560" y="96" text-anchor="middle">Reinforcement</text><text x="560" y="112" text-anchor="middle">reward / penalty</text>
+<text x="80" y="145" text-anchor="middle">Regression, Classification</text>
+<text x="240" y="145" text-anchor="middle">Clustering, PCA, anomaly</text>
+</svg>
+<figcaption>Supervised splits into regression (numerical target, e.g. package) and classification (categorical target, e.g. placed Y/N).</figcaption></figure>
+<ul>
+<li><b>Unsupervised:</b> clustering, dimensionality reduction (merge washroom + bedroom area into house area), anomaly detection (find outliers), association (relationships between items).</li>
+<li><b>Semi-supervised:</b> labeling is costly, so only part of the data is labeled.</li>
+<li><b>Reinforcement:</b> observe the environment, follow a policy, take an action, get a reward or penalty, update the policy.</li>
+</ul>
+
+<h2 id="training">2. How models train and learn</h2>
+<div class="tw"><table>
+<tr><th>Idea</th><th>Meaning</th></tr>
+<tr><td>Batch (offline)</td><td>Train on all data locally, deploy a static model, retrain periodically.</td></tr>
+<tr><td>Online</td><td>Model keeps learning from a stream of data on the server. The learning rate controls how fast it adapts.</td></tr>
+<tr><td>Out of core</td><td>Dataset too large for memory, so train on small chunks.</td></tr>
+<tr><td>Instance based</td><td>No real learning: memorize data and compare new points (KNN).</td></tr>
+<tr><td>Model based</td><td>Learn a mathematical or decision function (regression, SVM, NN).</td></tr>
+</table></div>
+
+<h2 id="fe">3. Feature engineering</h2>
+<p>Raw data goes through feature transformation, construction, selection and extraction before it reaches the model.</p>
+<h3 id="fe-s1">Scaling</h3>
+<div class="tw"><table>
+<tr><th>Method</th><th>Formula</th><th>Use when</th></tr>
+<tr><td>Standardization (z-score)</td><td><code>(x − mean) / σ</code></td><td>Result has mean 0, std 1. Default for most models.</td></tr>
+<tr><td>Min-max</td><td><code>(x − min) / (max − min)</code></td><td>Need range [0,1], e.g. bounded inputs, neural nets.</td></tr>
+<tr><td>Mean normalization</td><td><code>(x − mean) / (max − min)</code></td><td>Centered data in [−1, 1].</td></tr>
+<tr><td>MaxAbs</td><td><code>x / |max|</code></td><td>Sparse data.</td></tr>
+<tr><td>Robust</td><td><code>(x − median) / IQR</code></td><td>Data with outliers.</td></tr>
+</table></div>
+<div class="note">Scale-sensitive models: KNN, SVM, linear/logistic regression, neural nets, PCA, K-Means. Tree models do not need scaling.</div>
+<h3 id="fe-s2">Encoding categorical data</h3>
+<ul>
+<li><b>Ordinal encoding:</b> ordered categories (HS=0, UG=1, PG=2).</li>
+<li><b>One-hot encoding (nominal):</b> one column per category. Drop one column (n−1) to avoid the <b>dummy variable trap</b>: columns sum to 1, causing multicollinearity in linear models.</li>
+<li><b>Frequent-category OHE:</b> keep the top 10 of 50 car brands and group the rest as "Other" to cut dimensionality.</li>
+<li><b>ColumnTransformer</b> applies different steps per column (impute Age, OHE City, ordinal-encode review). <b>Pipeline</b> chains steps so each output feeds the next.</li>
+</ul>
+<h3 id="fe-s3">Mathematical transforms</h3>
+<ul>
+<li>Log transform for right-skewed data. Reciprocal <code>1/x</code>. Square for left-skewed data.</li>
+<li>Box-Cox: <code>(x^λ − 1)/λ</code>, or <code>ln x</code> when λ=0. Needs x &gt; 0. Yeo-Johnson handles zero and negatives.</li>
+</ul>
+<p><b>Feature construction</b> builds new features (ratios, aggregates, differences). <b>Selection</b> keeps useful columns (forward / backward selection). <b>Extraction</b> creates new axes (PCA, LDA, t-SNE).</p>
+
+<h2 id="linreg">4. Linear regression</h2>
+<figure>
+<svg viewBox="0 0 360 200" role="img" aria-label="Best fit line with residuals">
+<path class="ln" d="M40 170H340M40 170V15"/>
+<line x1="40" y1="150" x2="330" y2="40" stroke="var(--accent)" stroke-width="2"/>
+<g fill="var(--accent2)"><circle cx="80" cy="125" r="4"/><circle cx="130" cy="130" r="4"/><circle cx="180" cy="80" r="4"/><circle cx="230" cy="95" r="4"/><circle cx="290" cy="50" r="4"/></g>
+<path stroke="var(--accent2)" stroke-dasharray="3" d="M80 125V134M130 130V115M180 80V93M230 95V74M290 50V59"/>
+<text x="200" y="192">CGPA</text><text x="8" y="14">Package</text>
+</svg>
+<figcaption>Fit the line that minimizes the sum of squared residuals dᵢ = yᵢ − ŷᵢ.</figcaption></figure>
+<p>Model: <code>ŷ = m·x + b</code>. Loss: <code>E = Σ (yᵢ − m·xᵢ − b)²</code>. Setting ∂E/∂b = 0 and ∂E/∂m = 0 gives the closed-form (OLS) solution:</p>
+<div class="f">b = ȳ − m·x̄
+m = Σ (xᵢ − x̄)(yᵢ − ȳ) / Σ (xᵢ − x̄)²</div>
+<h3 id="linreg-s1">Multiple linear regression (matrix form)</h3>
+<div class="f">ŷ = Xβ              X is n × (m+1), first column all 1s
+E = eᵀe = (Y − Xβ)ᵀ(Y − Xβ)
+∂E/∂β = 0  →  β = (XᵀX)⁻¹ XᵀY      (normal equation)</div>
+<p>Inputs of 2 features give a plane, 3 or more give a hyperplane. Inverting XᵀX costs about O(m³), which is why gradient descent is used for many features.</p>
+<h3 id="linreg-s2">Polynomial regression</h3>
+<p>For non-linear data, expand features to x, x², …, xⁿ and fit a linear model. It is linear in the <i>parameters</i>, not in x. Degree is a hyperparameter.</p>
+
+<h2 id="metrics">5. Regression metrics</h2>
+<div class="tw"><table>
+<tr><th>Metric</th><th>Formula</th><th>Notes</th></tr>
+<tr><td>MAE</td><td>Σ|y − ŷ| / n</td><td>Same unit as y, robust to outliers, not differentiable at 0.</td></tr>
+<tr><td>MSE</td><td>Σ(y − ŷ)² / n</td><td>Differentiable, usable as loss. Squared unit, sensitive to outliers.</td></tr>
+<tr><td>RMSE</td><td>√MSE</td><td>Same unit as y, sensitive to outliers.</td></tr>
+<tr><td>R²</td><td>1 − SS<sub>res</sub> / SS<sub>mean</sub></td><td>Share of variance explained. R²=0.8 means 80% explained by inputs.</td></tr>
+<tr><td>Adjusted R²</td><td>1 − [(1−R²)(n−1)/(n−1−k)]</td><td>Penalizes useless columns. Rises only if a new feature really helps.</td></tr>
+</table></div>
+
+<h3 id="metrics-s1">Worked example: regression metrics</h3>
+<div class="f">y = [3,5,7,9]   ŷ = [2,5,8,12]   errors = [1,0,−1,−3]
+MAE = 5/4 = 1.25    MSE = 11/4 = 2.75    RMSE ≈ 1.66
+SSmean = 20    R² = 1 − 11/20 = 0.45</div>
+
+<h2 id="bias">6. Bias, variance and regularization</h2>
+<figure>
+<svg viewBox="0 0 600 150" role="img" aria-label="Underfit, good fit, overfit">
+<g fill="none" stroke-width="2">
+<path class="ln" d="M20 130H180M220 130H380M420 130H580"/>
+<path stroke="var(--accent)" d="M20 80L180 60"/>
+<path stroke="var(--accent)" d="M220 40Q300 130 380 40"/>
+<path stroke="var(--accent)" d="M420 60Q440 20 460 90T500 40T540 100T580 30"/></g>
+<g fill="var(--accent2)"><circle cx="50" cy="60" r="3"/><circle cx="100" cy="100" r="3"/><circle cx="150" cy="50" r="3"/><circle cx="250" cy="70" r="3"/><circle cx="300" cy="105" r="3"/><circle cx="350" cy="60" r="3"/><circle cx="450" cy="40" r="3"/><circle cx="500" cy="45" r="3"/><circle cx="550" cy="90" r="3"/></g>
+<text x="100" y="146" text-anchor="middle">Underfit: high bias</text><text x="300" y="146" text-anchor="middle">Good fit</text><text x="500" y="146" text-anchor="middle">Overfit: high variance</text>
+</svg></figure>
+<ul>
+<li><b>High bias:</b> model too simple, both training and test error high.</li>
+<li><b>High variance:</b> model too complex, training error low, test error high.</li>
+<li>Goal: low bias and low variance.</li>
+</ul>
+<h3 id="bias-s1">Ridge (L2), Lasso (L1), Elastic Net</h3>
+<div class="f">Ridge  : L = MSE + λ Σ wᵢ²          w = (XᵀX + λI)⁻¹ XᵀY
+Lasso  : L = MSE + λ Σ |wᵢ|
+Elastic: L = MSE + a·‖w‖² + b·‖w‖₁   (λ = a + b, l1_ratio = b/(a+b))</div>
+<div class="tw"><table>
+<tr><th></th><th>Ridge</th><th>Lasso</th></tr>
+<tr><td>Coefficients</td><td>Shrink toward zero, never reach it</td><td>Can become exactly zero</td></tr>
+<tr><td>Effect</td><td>Keeps all columns, cuts overfitting</td><td>Feature selection, sparse model</td></tr>
+<tr><td>Large weights</td><td>Shrunk the most</td><td>Soft-thresholded: m = (cov − λ)/var, clipped at 0</td></tr>
+<tr><td>Best for</td><td>Multicollinearity, many useful features</td><td>Many irrelevant features</td></tr>
+</table></div>
+<div class="note">Increasing λ raises bias and lowers variance. Pick λ by cross-validation. Elastic Net suits large datasets with correlated inputs.</div>
+
+<h2 id="logreg">7. Logistic and softmax regression</h2>
+<p>The perceptron trick moves the line <code>Ax + By + C = 0</code> toward misclassified points: <code>w_new = w_old + η (y − ŷ) x</code>. The sigmoid replaces the hard step so every point contributes by its distance.</p>
+<figure>
+<svg viewBox="0 0 360 160" role="img" aria-label="Sigmoid curve">
+<path class="ln" d="M20 130H340M180 10V140"/>
+<path d="M20 125C120 124 150 120 180 70S240 16 340 15" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="188" y="72">σ(0)=0.5</text><text x="200" y="155">z</text><text x="150" y="26">σ(z) = 1 / (1 + e⁻ᶻ)</text>
+</svg></figure>
+<ul>
+<li><b>Loss:</b> binary cross-entropy <code>−[y log ŷ + (1−y) log(1−ŷ)]</code>, found by maximizing likelihood (log of the product of probabilities).</li>
+<li><b>Softmax</b> for multiclass: <code>e^zᵢ / Σ e^zⱼ</code>. Loss is categorical cross-entropy with one-hot targets.</li>
+</ul>
+
+<h3 id="logreg-s1">Code: logistic regression from scratch</h3>
+<div class="f">w, b = np.zeros(X.shape[1]), 0.0
+for _ in range(1000):
+    p = 1 / (1 + np.exp(-(X @ w + b)))
+    w -= 0.1 * X.T @ (p - y) / len(y)
+    b -= 0.1 * (p - y).mean()</div>
+<h2 id="cls">8. Classification metrics</h2>
+<div class="tw"><table>
+<tr><th></th><th>Predicted 1</th><th>Predicted 0</th></tr>
+<tr><td>Actual 1</td><td>TP</td><td>FN (type 2)</td></tr>
+<tr><td>Actual 0</td><td>FP (type 1)</td><td>TN</td></tr>
+</table></div>
+<div class="f">Accuracy  = (TP+TN) / all
+Precision = TP / (TP+FP)     use when false positives are costly (spam filter)
+Recall    = TP / (TP+FN)     use when false negatives are costly (cancer screen)
+F1        = 2PR / (P+R)</div>
+<p>Accuracy misleads on imbalanced data: a model saying "yes" for a 900/100 split scores 90%. Multiclass: <b>macro</b> averages each class equally, <b>weighted</b> averages by class size.</p>
+<p><i>Added:</i> ROC curve plots TPR vs FPR across thresholds. AUC is the probability a random positive scores above a random negative. Prefer PR-AUC when positives are rare.</p>
+
+<h3 id="cls-s1">Worked example: confusion matrix</h3>
+<div class="f">TP=40  FN=10  FP=20  TN=930
+accuracy = 0.97   precision = 40/60 ≈ 0.67
+recall = 40/50 = 0.80   F1 ≈ 0.73</div>
+<h3 id="cls-s2">Worked example: AUC by pairs</h3>
+<div class="f">positive scores [0.9, 0.6]   negative scores [0.7, 0.4, 0.2]
+positive ranked above negative in 5 of 6 pairs → AUC ≈ 0.83</div>
+
+<h2 id="trees">9. Decision trees</h2>
+<figure>
+<svg viewBox="0 0 420 170" role="img" aria-label="Small decision tree">
+<rect class="bx" x="150" y="8" width="120" height="30" rx="15"/><text x="210" y="28" text-anchor="middle">occupation = student?</text>
+<path class="ln" d="M180 38L100 80M240 38L320 80"/>
+<rect class="bw" x="50" y="80" width="100" height="28" rx="14"/><text x="100" y="99" text-anchor="middle">PUBG (leaf)</text>
+<rect class="bx" x="270" y="80" width="100" height="28" rx="14"/><text x="320" y="99" text-anchor="middle">gender = female?</text>
+<path class="ln" d="M300 108L250 140M340 108L390 140"/>
+<text x="250" y="156" text-anchor="middle">GitHub</text><text x="390" y="156" text-anchor="middle">WhatsApp</text>
+<text x="120" y="62">yes</text><text x="285" y="62">no</text>
+</svg></figure>
+<ul>
+<li><b>Entropy</b> <code>−Σ p log₂ p</code> measures disorder. <b>Gini</b> <code>1 − Σ p²</code> is a faster alternative. Both are 0 for a pure node (leaf).</li>
+<li><b>Information gain</b> = E(parent) − weighted average E(children). Try each feature and threshold, choose the max.</li>
+<li><b>Regression trees</b> split to minimize SSE and predict the mean in each leaf.</li>
+<li><b>Hyperparameters:</b> <code>max_depth</code> (None → overfit on noisy points, 1 → underfit), min samples per split or leaf, pruning.</li>
+<li>Train time is high, prediction is O(log n) since only one path is followed.</li>
+</ul>
+
+<h3 id="trees-s1">Worked example: information gain</h3>
+<div class="f">parent: 9 yes, 5 no → entropy 0.940
+split: left (6 yes, 2 no) 0.811,  right (3 yes, 3 no) 1.000
+weighted = 8/14×0.811 + 6/14×1.000 = 0.892
+gain = 0.940 − 0.892 = 0.048</div>
+
+<h3 id="trees-s2">Cost-complexity pruning</h3>
+<p>Minimise error + α × leaves.</p>
+<div class="f">subtree: error 0.10, 5 leaves    single leaf: error 0.18
+α=0.01 → 0.15 vs 0.19: keep      α=0.03 → 0.25 vs 0.21: prune</div>
+
+<h2 id="ens">10. Ensemble learning</h2>
+<p>Combine several models. Base models must be diverse (different algorithms, or the same algorithm on different data) and each better than 50% accurate.</p>
+<div class="tw"><table>
+<tr><th>Type</th><th>Idea</th><th>Reduces</th></tr>
+<tr><td>Voting</td><td>Hard: majority class. Soft: average probabilities (m1 0.6 + m2 0.8 → 0.7).</td><td>Variance</td></tr>
+<tr><td>Bagging</td><td>Train same model on bootstrap samples in parallel, aggregate.</td><td>Variance</td></tr>
+<tr><td>Boosting</td><td>Train sequentially, each fixes the previous one's errors.</td><td>Bias</td></tr>
+<tr><td>Stacking</td><td>Predictions of base models feed a meta-model (e.g. KNN).</td><td>Both</td></tr>
+</table></div>
+<h3 id="ens-s1">Bagging variants</h3>
+<ul>
+<li><b>Bagging:</b> row sampling with replacement. <b>Pasting:</b> without replacement.</li>
+<li><b>Random subspaces:</b> column sampling. <b>Random patches:</b> rows and columns.</li>
+</ul>
+<h3 id="ens-s2">Random forest</h3>
+<p>Bagging of decision trees with column sampling <i>at every node</i> (plain bagging samples columns once per tree). Noisy points land in different trees, so variance drops.</p>
+<ul>
+<li><b>OOB evaluation:</b> each tree leaves out about 37% of rows, which act as a free validation set.</li>
+<li><b>Feature importance:</b> sum of impurity decrease at nodes that split on the feature, normalized by the total.</li>
+</ul>
+
+<h2 id="boost">11. Boosting and XGBoost</h2>
+<figure>
+<svg viewBox="0 0 560 90" role="img" aria-label="Boosting sequence">
+<rect class="bx" x="10" y="25" width="100" height="36" rx="5"/><text x="60" y="48" text-anchor="middle">Model 1 (mean)</text>
+<rect class="bx" x="190" y="25" width="100" height="36" rx="5"/><text x="240" y="48" text-anchor="middle">Tree on residual</text>
+<rect class="bx" x="370" y="25" width="100" height="36" rx="5"/><text x="420" y="48" text-anchor="middle">Tree on residual</text>
+<path class="ln" d="M110 43H190M290 43H370M470 43H520"/><text x="120" y="35">residual</text><text x="300" y="35">residual</text><text x="480" y="75">sum</text>
+</svg>
+<figcaption>Prediction = base + lr · tree₁ + lr · tree₂ + …</figcaption></figure>
+<h3 id="boost-s1">AdaBoost</h3>
+<p>Weak learners (stumps, depth 1). Start with weights 1/n. Stump weight <code>α = ½ ln((1−err)/err)</code>. Misclassified points get weight × e^α, correct × e^−α, then normalize to sum 1. Final: sign of Σ αᵢ hᵢ(x).</p>
+<h3 id="boost-s2">Gradient boosting</h3>
+<p>Residual = actual − predicted (pseudo-residual). Fit a tree to residuals, add it scaled by the learning rate. Example from your notes: base 4.8, tree adds −1.8·lr, and so on.</p>
+<h3 id="boost-s3">XGBoost</h3>
+<ul>
+<li><b>Similarity score:</b> <code>(Σ residual)² / (count + λ)</code> for regression. For classification the denominator is <code>Σ p(1−p) + λ</code>, with p from the log-odds base.</li>
+<li><b>Gain</b> = SS<sub>left</sub> + SS<sub>right</sub> − SS<sub>root</sub>. Pick the split with max gain, prune when gain &lt; γ.</li>
+<li>Regularized objective, sparsity-aware splits, handles missing values, weighted quantile sketch, histogram bins, cache awareness, parallel split search, out-of-core and distributed training.</li>
+</ul>
+
+<h2 id="svm">12. Support vector machines</h2>
+<figure>
+<svg viewBox="0 0 360 170" role="img" aria-label="SVM margin">
+<path class="ln" d="M30 150L330 20"/><path d="M30 120L330 -10M30 180L330 50" stroke="var(--accent)" stroke-dasharray="5" fill="none"/>
+<g fill="var(--accent2)"><circle cx="90" cy="60" r="4"/><circle cx="150" cy="45" r="4"/><circle cx="220" cy="30" r="4"/></g>
+<g fill="var(--accent)"><rect x="110" y="135" width="8" height="8"/><rect x="190" y="120" width="8" height="8"/><rect x="260" y="95" width="8" height="8"/></g>
+<text x="190" y="165">margin d = 2 / ‖w‖</text><text x="40" y="20">wᵀx + b = +1</text>
+</svg></figure>
+<ul>
+<li>Find the hyperplane that maximizes the margin <code>d = 2/‖w‖</code> subject to <code>yᵢ(w·xᵢ + b) ≥ 1</code>.</li>
+<li><b>Soft margin:</b> minimize <code>‖w‖/2 + C Σ ξᵢ</code> (hinge loss). C ∝ 1/λ: large C = narrow margin, risk of overfit.</li>
+<li><b>Kernel trick:</b> compute dot products in higher-dimensional space without mapping (RBF, polynomial, sigmoid).</li>
+</ul>
+
+<h2 id="nb">13. Naive Bayes</h2>
+<div class="f">P(A|B) = P(B|A) · P(A) / P(B)           (posterior = likelihood × prior / evidence)
+P(Ck | x) ∝ P(Ck) · Π P(xᵢ | Ck)         assumes features are conditionally independent</div>
+<ul>
+<li>Gaussian NB for numeric data (use class mean and σ in the normal PDF), multinomial for counts and text, Bernoulli for binary features.</li>
+<li>Works well on text, trains fast. Use Laplace smoothing to avoid zero probabilities.</li>
+</ul>
+
+<h2 id="unsup">14. K-Means and PCA</h2>
+<h3 id="unsup-s1">K-Means</h3>
+<p>Choose k, initialize centroids, assign each point to the nearest centroid (Euclidean), move centroids to cluster means, repeat until stable. <b>Elbow method:</b> plot WCSS (inertia, Σd²) against k and pick the bend. <i>Added:</i> use k-means++ initialization; silhouette score is another way to choose k.</p>
+<h3 id="unsup-s2">PCA</h3>
+<ol>
+<li>Mean-center the data.</li>
+<li>Compute the covariance matrix.</li>
+<li>Find eigenvectors and eigenvalues. Eigenvectors with the largest eigenvalues are the directions of maximum variance.</li>
+<li>Project data onto the top k components.</li>
+</ol>
+<p>Number of components ≤ number of original features. It fights the curse of dimensionality (sparsity, slow computation, worse KNN performance).</p>
+
+<h2 id="imb">15. Imbalanced data</h2>
+<ul>
+<li><b>Undersampling:</b> shrink the majority class. <b>Oversampling:</b> copy the minority.</li>
+<li><b>SMOTE:</b> interpolate new minority points between a point and its k nearest minority neighbors.</li>
+<li><b>Ensembles:</b> 900 vs 300 → three models, each on all 300 minority plus a different 300 majority.</li>
+<li><b>Cost-sensitive learning:</b> class weights (e.g. 1 vs 10) or a custom loss.</li>
+<li>Judge with precision, recall, F1, PR-AUC, not accuracy.</li>
+</ul>
+
+<h2 id="dl">16. Neural networks</h2>
+<figure>
+<svg viewBox="0 0 420 170" role="img" aria-label="Perceptron">
+<circle class="bx" cx="40" cy="40" r="16"/><text x="40" y="44" text-anchor="middle">x₁</text>
+<circle class="bx" cx="40" cy="100" r="16"/><text x="40" y="104" text-anchor="middle">x₂</text>
+<circle class="bw" cx="200" cy="70" r="26"/><text x="200" y="74" text-anchor="middle">Σ + b</text>
+<rect class="bx" x="270" y="52" width="60" height="36" rx="5"/><text x="300" y="74" text-anchor="middle">f(z)</text>
+<path class="ln" d="M56 44L174 66M56 96L174 76M226 70H270M330 70H390"/>
+<text x="100" y="46">w₁</text><text x="100" y="98">w₂</text><text x="395" y="74">ŷ</text>
+</svg>
+<figcaption>z = w₁x₁ + w₂x₂ + b, then an activation f. The perceptron uses a step and is a linear binary classifier.</figcaption></figure>
+<p><b>Forward propagation</b> per layer: <code>A = g(Wᵀ·A_prev + b)</code>. For a 4-input, 3-hidden, 2-hidden, 1-output network parameters are 12+3, 6+2, 2+1 = 26.</p>
+<p><b>Why DL now:</b> large datasets (COCO, YouTube-8M, SQuAD, AudioSet), frameworks, GPUs/TPUs/ASICs for parallel matrix operations, better architectures. DL beats ML as data grows but is a black box.</p>
+<h3 id="dl-s1">Loss functions</h3>
+<ul>
+<li>Regression: MSE (easy, one minimum, outlier sensitive), MAE (robust, not differentiable at 0), Huber (MSE near zero, MAE far away).</li>
+<li>Classification: binary cross-entropy (sigmoid output), categorical cross-entropy (softmax output), hinge.</li>
+</ul>
+<h3 id="dl-s2">Backpropagation</h3>
+<p>Pick a row, forward pass, compute loss, then update each weight by gradient descent using the chain rule: <code>∂L/∂w = ∂L/∂ŷ · ∂ŷ/∂z · ∂z/∂w</code> and <code>w_new = w − η ∂L/∂w</code>. For MSE with a linear output, ∂L/∂ŷ = −2(y − ŷ) and ∂ŷ/∂w₁₁ = O₁₁.</p>
+<h3 id="dl-s3">Gradient descent types</h3>
+<div class="tw"><table>
+<tr><th>Type</th><th>Update per</th><th>Trade-off</th></tr>
+<tr><td>Batch</td><td>whole dataset (1 update per epoch)</td><td>Stable, slow per epoch, needs RAM.</td></tr>
+<tr><td>Stochastic</td><td>1 row</td><td>Many updates, noisy, escapes local minima.</td></tr>
+<tr><td>Mini-batch</td><td>batch (e.g. 32)</td><td>Vectorized and fast, the standard choice.</td></tr>
+</table></div>
+
+<h2 id="train">17. Training deep networks</h2>
+<h3 id="train-s1">Activation functions</h3>
+<div class="tw"><table>
+<tr><th>Function</th><th>Range</th><th>Pros</th><th>Cons</th></tr>
+<tr><td>Sigmoid</td><td>(0,1)</td><td>Probability output</td><td>Saturates, vanishing gradient, not zero-centered (max slope 0.25)</td></tr>
+<tr><td>tanh</td><td>(−1,1)</td><td>Zero-centered</td><td>Still saturates</td></tr>
+<tr><td>ReLU</td><td>[0,∞)</td><td>Cheap, fast convergence</td><td>Dying ReLU (high LR, negative bias)</td></tr>
+<tr><td>Leaky / PReLU</td><td>(−∞,∞)</td><td>No dead neurons, slope 0.01 or learned</td><td>Extra hyperparameter</td></tr>
+<tr><td>ELU / SELU</td><td></td><td>Near zero-centered, self-normalizing</td><td>Costlier</td></tr>
+</table></div>
+<p>Without a non-linear activation a deep net collapses to one linear model.</p>
+<h3 id="train-s2">Vanishing gradient</h3>
+<p>Chained derivatives below 1 (0.1 × 0.1 × 0.1) shrink toward zero, so early layers stop learning. Fixes: ReLU, better weight init, batch norm, residual connections, shallower networks.</p>
+<h3 id="train-s3">Weight initialization</h3>
+<ul>
+<li>Zeros: every neuron in a layer gets identical updates, so the net never breaks symmetry.</li>
+<li>Too small: vanishing gradients (tanh/sigmoid). Too large: saturation or unstable gradients.</li>
+<li><b>Xavier/Glorot</b> (tanh, sigmoid): variance 1/fan_in. <b>He</b> (ReLU): variance 2/fan_in. Uniform limits √(6/(fan_in+fan_out)) and √(6/fan_in).</li>
+</ul>
+<h3 id="train-s4">Regularization and tuning</h3>
+<ul>
+<li><b>Dropout:</b> randomly drop neurons each step (p=0.25 drops 25%). At test time scale weights by (1−p). Typical rate: 40–50% for CNN dense layers, 20–30% for RNN. Behaves like an ensemble of many sub-networks.</li>
+<li><b>L1/L2</b> penalty on weights. <b>Early stopping:</b> stop when validation loss rises.</li>
+<li><b>Batch normalization:</b> normalize each layer's pre-activation with batch mean and variance, then scale by learnable γ and shift by β. Faster, more stable training, reduces covariate shift.</li>
+<li>Tune: epochs, hidden layers (add until overfit), neurons (pyramid 64→32→16), learning rate, optimizer, batch size, activation.</li>
+<li>Learning rate: too small is slow, too large diverges.</li>
+</ul>
+<p><i>Added:</i> optimizers. Momentum accumulates past gradients. RMSProp scales by a running average of squared gradients. <b>Adam</b> combines both and is the usual default (lr ≈ 1e-3).</p>
+
+<h3 id="train-s5">Worked example: softmax and cross-entropy</h3>
+<div class="f">logits [2,1,0] → probabilities [0.665, 0.245, 0.090]
+true class 0: loss = −ln 0.665 ≈ 0.41
+gradient on logits = p − y = [−0.335, 0.245, 0.090]</div>
+<h3 id="train-s6">Worked example: batch norm</h3>
+<div class="f">batch [2,4,6,8]: mean 5, variance 5
+normalized ≈ [−1.34, −0.45, 0.45, 1.34], then γx̂ + β
+training uses batch statistics; inference uses running averages</div>
+<div class="note"><b>Dropout:</b> with inverted dropout, kept activations are divided by the keep probability in training, so nothing changes at inference.</div>
+<h3 id="train-s7">Exploding gradients and clipping</h3>
+<p>If the gradient norm exceeds a limit, rescale it.</p>
+<div class="f">g = [6,8], norm 10, limit 5 → [3,4]</div>
+<h3 id="train-s8">Learning rate schedules and AdamW</h3>
+<p>Warm-up raises the rate gradually, then cosine or step decay lowers it. AdamW applies weight decay separately from Adam’s adaptive gradient step.</p>
+<h3 id="train-s9">Focal loss</h3>
+<p>For heavy imbalance, −(1−pₜ)^γ log pₜ down-weights easy examples.</p>
+<div class="f">γ=2: factor is 0.01 when pₜ=0.9, but 0.81 when pₜ=0.1</div>
+<h3 id="train-s10">Mixed precision</h3>
+<p>Runs much of the computation in 16-bit to save memory and time. With float16, loss scaling prevents small gradients from underflowing.</p>
+
+<h2 id="cnn">18. Convolutional neural networks</h2>
+<p>A fully connected net on a 40×40 image needs 1600 inputs per neuron, ignores spatial layout and overfits. A CNN slides small filters over the image instead.</p>
+<figure>
+<svg viewBox="0 0 640 120" role="img" aria-label="CNN pipeline">
+<g class="bx"><rect x="10" y="30" width="70" height="50" rx="4"/><rect x="120" y="30" width="80" height="50" rx="4"/><rect x="240" y="30" width="70" height="50" rx="4"/><rect x="350" y="30" width="80" height="50" rx="4"/><rect x="470" y="30" width="50" height="50" rx="4"/><rect x="560" y="30" width="70" height="50" rx="4"/></g>
+<path class="ln" d="M80 55H120M200 55H240M310 55H350M430 55H470M520 55H560"/>
+<g text-anchor="middle"><text x="45" y="58">Image</text><text x="160" y="52">Conv</text><text x="160" y="68">+ ReLU</text><text x="275" y="58">Pool</text><text x="390" y="52">Conv</text><text x="390" y="68">+ Pool</text><text x="495" y="58">Flatten</text><text x="595" y="52">FC +</text><text x="595" y="68">Softmax</text></g>
+</svg></figure>
+<ul>
+<li><b>Output size:</b> <code>⌊(n + 2p − f) / s⌋ + 1</code>. Padding keeps edges and size. Larger stride gives a smaller feature map.</li>
+<li><b>RGB</b> uses a filter of m×m×3 per output channel.</li>
+<li><b>Pooling</b> (max, average, global) downsamples, cuts memory, adds translation invariance, has no trainable weights.</li>
+<li><b>LeNet-5:</b> 32×32 → conv 6@28×28 → pool → conv 16@10×10 → pool → 120 → 84 → softmax.</li>
+<li><b>AlexNet:</b> 227×227×3, ReLU, dropout, trained on ImageNet.</li>
+<li><b>Backprop in CNN:</b> <code>∂L/∂W₁ = conv(X, ∂L/∂Z₁)</code>, <code>∂L/∂b₁ = sum(∂L/∂Z₁)</code>. For sigmoid + BCE, <code>∂L/∂z₂ = a₂ − y</code>.</li>
+<li><b>Data augmentation:</b> flips, crops, rotations create more training data.</li>
+<li><b>Transfer learning:</b> reuse a pretrained conv base, then feature-extract (freeze) or fine-tune (unfreeze some layers) with your own FC head.</li>
+</ul>
+
+<h3 id="cnn-s1">Worked example: CNN shapes and parameters</h3>
+<div class="f">input 32×32×3
+conv 8 filters 5×5        → 28×28×8    (5·5·3+1)·8  = 608
+pool 2×2                  → 14×14×8    0
+conv 16 filters 3×3, p=1  → 14×14×16   (3·3·8+1)·16 = 1168
+pool 2×2                  → 7×7×16     0
+dense 10                  → 10         784·10+10    = 7850
+total parameters = 9626</div>
+
+<h3 id="cnn-s2">Receptive field</h3>
+<p>Two stacked 3×3 layers (stride 1) see 5×5 using 18C² weights instead of 25C², with an extra non-linearity.</p>
+<h3 id="cnn-s3">1×1 convolution and bottleneck</h3>
+<p>A 1×1 convolution mixes channels and can shrink them.</p>
+<div class="f">3×3, 256→256 directly:                590,080 parameters
+1×1 (256→64), 3×3 (64→64), 1×1 (64→256): 70,016</div>
+<h3 id="cnn-s4">Depthwise separable convolution</h3>
+<p>Filters each channel alone, then mixes with 1×1 (MobileNet).</p>
+<div class="f">3×3, 64→128, no bias
+standard: 73,728    separable: 576 + 8,192 = 8,768</div>
+<h3 id="cnn-s5">Architectures to know</h3>
+<p><b>VGG</b>: stacked 3×3. <b>Inception</b>: parallel filter sizes. <b>ResNet</b>: y = F(x) + x, so gradients have a direct path through very deep nets.</p>
+
+<h2 id="rnn">19. RNN, LSTM and Transformers</h2>
+<p>RNNs handle sequential data (text, time series). ANNs struggle with variable-length input, need zero padding and ignore order. An RNN reuses the same cell at each step and passes a hidden state forward.</p>
+<figure>
+<svg viewBox="0 0 520 110" role="img" aria-label="Unrolled RNN">
+<g class="bx"><rect x="30" y="35" width="70" height="36" rx="5"/><rect x="170" y="35" width="70" height="36" rx="5"/><rect x="310" y="35" width="70" height="36" rx="5"/></g>
+<path class="ln" d="M100 53H170M240 53H310M380 53H430M65 100V71M205 100V71M345 100V71M65 35V10M205 35V10M345 35V10"/>
+<g text-anchor="middle"><text x="65" y="57">h₁</text><text x="205" y="57">h₂</text><text x="345" y="57">h₃</text><text x="65" y="108">x₁</text><text x="205" y="108">x₂</text><text x="345" y="108">x₃</text><text x="450" y="57">…</text></g>
+</svg></figure>
+<p><code>hₜ = tanh(Wₓ xₜ + W_h hₜ₋₁ + b)</code>. Input shape is (timesteps, features).</p>
+<h3 id="rnn-s1">Added: interview topics missing from the notes</h3>
+<ul>
+<li><b>Backprop through time</b> multiplies many Jacobians, so gradients vanish or explode. Clip gradients for exploding.</li>
+<li><b>LSTM</b> adds a cell state with forget, input and output gates, which lets gradients flow over long ranges. <b>GRU</b> merges gates (update, reset) with fewer parameters.</li>
+<li><b>Attention</b> lets each position weigh all others: <code>softmax(QKᵀ/√d) V</code>.</li>
+<li><b>Transformer</b> replaces recurrence with self-attention plus positional encoding, trains in parallel and scales better. It underlies BERT and GPT.</li>
+</ul>
+
+<h3 id="rnn-s2">GRU gates</h3>
+<p>The reset gate controls how much past state forms the candidate h̃; the update gate z blends old and new. It has fewer parameters than an LSTM.</p>
+<div class="f">h = (1−z)·h_prev + z·h̃
+z=0.2, h_prev=1, h̃=−1 → h = 0.6</div>
+<h3 id="rnn-s3">Encoder-decoder and teacher forcing</h3>
+<p>Seq2seq encodes the input and decodes an output of a different length. Attention lets the decoder look at every encoder state instead of one fixed vector. Teacher forcing feeds the true previous token during training; at inference the model uses its own, so errors can accumulate. Scheduled sampling mixes the two.</p>
+<div class="f">target “I am here”: decoder inputs &lt;start&gt;, I, am, here → targets I, am, here, &lt;end&gt;</div>
+<h3 id="rnn-s4">Variational autoencoder</h3>
+<p>The encoder outputs μ and σ, and z = μ + σ·ε keeps sampling differentiable. Loss is reconstruction error plus KL divergence from N(0, I).</p>
+<h3 id="rnn-s5">Contrastive and triplet loss</h3>
+<p>Learn embeddings where similar items are close.</p>
+<div class="f">loss = max(0, d(a,p) − d(a,n) + margin)
+max(0, 0.8 − 1.0 + 0.5) = 0.3</div>
+
+<h2 id="extra">20. Worked examples and extra topics</h2>
+<h3 id="extra-s1">Data preparation</h3>
+<ul>
+<li><b>Missing values:</b> drop rows if few; impute with mean (symmetric), median (skewed), mode (categorical), or a KNN imputer. Add a missing-indicator column when missingness itself carries signal.</li>
+<li><b>Outliers:</b> z-score rule (|z| &gt; 3) for roughly normal data; IQR rule (below Q1 − 1.5·IQR or above Q3 + 1.5·IQR) for skewed data. Then remove, cap (winsorize), or use robust models and scalers.</li>
+<li><b>Splits:</b> train (fit), validation (tune), test (final, touched once). Fit scalers and imputers on train only.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 520 130" role="img" aria-label="5-fold cross validation">
+<g stroke="var(--accent)" stroke-width="1.5">
+<rect class="bw" x="60" y="10" width="60" height="20"/><rect class="bx" x="120" y="10" width="60" height="20"/><rect class="bx" x="180" y="10" width="60" height="20"/><rect class="bx" x="240" y="10" width="60" height="20"/><rect class="bx" x="300" y="10" width="60" height="20"/>
+<rect class="bx" x="60" y="40" width="60" height="20"/><rect class="bw" x="120" y="40" width="60" height="20"/><rect class="bx" x="180" y="40" width="60" height="20"/><rect class="bx" x="240" y="40" width="60" height="20"/><rect class="bx" x="300" y="40" width="60" height="20"/>
+<rect class="bx" x="60" y="70" width="60" height="20"/><rect class="bx" x="120" y="70" width="60" height="20"/><rect class="bw" x="180" y="70" width="60" height="20"/><rect class="bx" x="240" y="70" width="60" height="20"/><rect class="bx" x="300" y="70" width="60" height="20"/></g>
+<text x="10" y="25">Fold 1</text><text x="10" y="55">Fold 2</text><text x="10" y="85">Fold 3</text><text x="60" y="112">Orange = validation fold. Average the k scores. Folds 4 and 5 follow the same pattern.</text>
+</svg></figure>
+<h3 id="extra-s2">Assumptions of linear regression</h3>
+<ul>
+<li>Linear relationship between inputs and target.</li>
+<li>Independent errors (no autocorrelation, check Durbin-Watson).</li>
+<li>Constant error variance (homoscedasticity). A funnel in the residual plot violates it.</li>
+<li>Roughly normal residuals (needed for confidence intervals, not for fitting).</li>
+<li>No severe multicollinearity. Check VIF; above 5 to 10 is a warning. Fix by dropping or combining columns, PCA, or Ridge.</li>
+</ul>
+<h3 id="extra-s3">K-Nearest Neighbors (instance based)</h3>
+<p>No training. For a query point, compute distances to all training points (Euclidean <code>√Σ(xᵢ−qᵢ)²</code>, Manhattan, Minkowski), take the k closest, then vote (classification) or average (regression). Small k overfits, large k underfits. Needs scaling. Prediction is O(n·d), slow on big data, and it degrades in high dimensions. KD-trees and ball trees speed up search at low dimensions.</p>
+<h3 id="extra-s4">Logistic regression gradient</h3>
+<div class="f">ŷ = σ(wᵀx + b)
+L = −[y log ŷ + (1−y) log(1−ŷ)]
+∂L/∂w = (ŷ − y)·x        ∂L/∂b = (ŷ − y)
+w ← w − η (ŷ − y) x      (same form as the perceptron update, with ŷ soft)</div>
+<h3 id="extra-s5">Worked example: AdaBoost round 1</h3>
+<p>5 rows, equal weight 0.2. The first stump misclassifies 1 row, so error = 0.2.</p>
+<div class="f">α = ½ ln((1 − 0.2) / 0.2) = ½ ln 4 = 0.693
+wrong row  : 0.2 × e^{0.693} = 0.4
+correct row: 0.2 × e^{−0.693} = 0.1   (4 rows)
+sum = 0.8  → normalize: wrong = 0.5, each correct = 0.125</div>
+<p>The misclassified row now carries half of the total weight, so the next stump focuses on it. The notes' upsampling step does the same by drawing random numbers against the cumulative weight ranges.</p>
+<h3 id="extra-s6">Worked example: gradient boosting regression</h3>
+<div class="f">salary = [3, 4, 8, 6, 3]          base (mean) = 4.8
+residual = actual − pred = [−1.8, −0.8, 3.2, 1.2, −1.8]
+tree 2 is fit on residuals (features iq, cgpa)
+new pred = 4.8 + lr × tree(x)      with lr = 1, row 1: 4.8 − 1.8 = 3.0 ✓
+with lr = 0.1, row 1: 4.8 − 0.18 = 4.62 (smaller steps, more trees, less overfit)</div>
+<h3 id="extra-s7">Worked example: XGBoost classification, root node</h3>
+<div class="f">placed = [0, 1, 0, 1, 1]
+log(odds) = ln(3/2) = 0.405     p = e^0.405 / (1 + e^0.405) = 0.6
+residuals = y − p = [−0.6, 0.4, −0.8, 0.4, 0.4]     sum = −0.2
+SS(root) = (−0.2)² / (Σ p(1−p) + λ) = 0.04 / (5 × 0.24 + 0) = 0.033
+Split the residuals by cgpa threshold, compute SS_left + SS_right − SS_root = gain
+Leaf output = Σ residual / (Σ p(1−p) + λ); new log-odds = old + lr × leaf</div>
+<h3 id="extra-s8">Optimizers</h3>
+<div class="tw"><table>
+<tr><th>Optimizer</th><th>Update</th><th>Idea</th></tr>
+<tr><td>SGD</td><td>w ← w − η g</td><td>Plain gradient step.</td></tr>
+<tr><td>Momentum</td><td>v ← βv + g; w ← w − ηv</td><td>Smooths noise, speeds along valleys.</td></tr>
+<tr><td>RMSProp</td><td>s ← βs + (1−β)g²; w ← w − ηg/√(s+ε)</td><td>Per-parameter step size.</td></tr>
+<tr><td>Adam</td><td>m ← β₁m + (1−β₁)g; v ← β₂v + (1−β₂)g²; w ← w − η m̂/(√v̂ + ε)</td><td>Momentum plus RMSProp with bias correction. Defaults β₁=0.9, β₂=0.999.</td></tr>
+</table></div>
+<h3 id="extra-s9">LSTM gates</h3>
+<div class="f">forget  f = σ(W_f [h₍ₜ₋₁₎, xₜ] + b_f)       what to erase from the cell
+input   i = σ(W_i [h₍ₜ₋₁₎, xₜ] + b_i)       what to write
+candidate c̃ = tanh(W_c [h₍ₜ₋₁₎, xₜ] + b_c)
+cell    cₜ = f ⊙ c₍ₜ₋₁₎ + i ⊙ c̃              additive path keeps gradients alive
+output  o = σ(W_o [h₍ₜ₋₁₎, xₜ] + b_o);  hₜ = o ⊙ tanh(cₜ)</div>
+<h3 id="extra-s10">Autoencoders and GANs</h3>
+<ul>
+<li><b>Autoencoder:</b> encoder compresses input to a small code, decoder reconstructs it. Loss is reconstruction error. Uses: denoising, dimensionality reduction, anomaly detection (high reconstruction error).</li>
+<li><b>GAN:</b> a generator makes fake samples from noise, a discriminator tells real from fake. They train against each other (minimax loss) until fakes look real. Known issues: unstable training, mode collapse.</li>
+</ul>
+<h3 id="extra-s11">Hyperparameter tuning and complexity</h3>
+<ul>
+<li><b>Grid search</b> tries every combination (expensive). <b>Random search</b> samples combinations (often better for the same budget). <b>Bayesian optimization</b> picks the next trial from past results.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Model</th><th>Train</th><th>Predict</th><th>Scaling needed</th></tr>
+<tr><td>Linear / Logistic regression</td><td>O(n·d) per epoch, or O(n·d² + d³) closed form</td><td>O(d)</td><td>Yes</td></tr>
+<tr><td>KNN</td><td>None</td><td>O(n·d)</td><td>Yes</td></tr>
+<tr><td>Decision tree</td><td>O(n·d·log n)</td><td>O(depth)</td><td>No</td></tr>
+<tr><td>Random forest</td><td>O(T·n·√d·log n), parallel</td><td>O(T·depth)</td><td>No</td></tr>
+<tr><td>SVM (kernel)</td><td>Between O(n²) and O(n³)</td><td>O(support vectors)</td><td>Yes</td></tr>
+<tr><td>Naive Bayes</td><td>O(n·d)</td><td>O(d)</td><td>No</td></tr>
+<tr><td>K-Means</td><td>O(n·k·d·iterations)</td><td>O(k·d)</td><td>Yes</td></tr>
+</table></div>
+<h3 id="extra-s12">Model selection cheat sheet</h3>
+<ul>
+<li>Tabular data: start with linear/logistic as a baseline, then gradient boosting (XGBoost) or random forest.</li>
+<li>Small data, high dimensions: SVM or regularized linear models.</li>
+<li>Text with limited data: Naive Bayes or logistic regression on TF-IDF. Large text: Transformers.</li>
+<li>Images: CNN, with transfer learning if data is small. Sequences: LSTM/GRU or Transformer.</li>
+<li>Need interpretability: linear models, single trees, SHAP on boosted trees.</li>
+</ul>
+<h2 id="deep">21. Deep dives with diagrams</h2>
+<h3 id="deep-s1">Bagging vs boosting</h3>
+<figure>
+<svg viewBox='0 0 600 190' role='img' aria-label='Bagging parallel, boosting sequential'>
+<text x='10' y='16'>Bagging: parallel, independent</text>
+<rect class='bx' x='10' y='60' width='60' height='30' rx='4'/><text x='40' y='79' text-anchor='middle'>Data D</text>
+<g class='bx'><rect x='150' y='24' width='90' height='26' rx='4'/><rect x='150' y='62' width='90' height='26' rx='4'/><rect x='150' y='100' width='90' height='26' rx='4'/></g>
+<g text-anchor='middle'><text x='195' y='41'>Sample D1 → M1</text><text x='195' y='79'>Sample D2 → M2</text><text x='195' y='117'>Sample D3 → M3</text></g>
+<rect class='bw' x='300' y='60' width='80' height='30' rx='4'/><text x='340' y='79' text-anchor='middle'>Vote / mean</text>
+<path class='ln' d='M70 75L150 37M70 75L150 75M70 75L150 113M240 37L300 70M240 75H300M240 113L300 80'/>
+<text x='410' y='16'>Boosting: sequential</text>
+<g class='bx'><rect x='410' y='40' width='56' height='30' rx='4'/><rect x='480' y='40' width='56' height='30' rx='4'/><rect x='540' y='90' width='56' height='30' rx='4'/></g>
+<g text-anchor='middle'><text x='438' y='59'>M1</text><text x='508' y='59'>M2</text><text x='568' y='109'>M3</text></g>
+<path class='ln' d='M466 55H480M536 70L560 90'/>
+<text x='410' y='95'>errors reweighted</text><text x='410' y='110'>or fed as residuals</text>
+<text x='10' y='160'>Bagging cuts variance (deep trees averaged). Boosting cuts bias (weak learners added one by one).</text>
+</svg></figure>
+<h3 id="deep-s2">Backpropagation on a 2-2-1 network</h3>
+<figure>
+<svg viewBox='0 0 560 190' role='img' aria-label='Forward and backward pass'>
+<g class='bx'><circle cx='50' cy='50' r='18'/><circle cx='50' cy='130' r='18'/><circle cx='210' cy='50' r='18'/><circle cx='210' cy='130' r='18'/></g><circle class='bw' cx='370' cy='90' r='18'/>
+<g text-anchor='middle'><text x='50' y='54'>x₁</text><text x='50' y='134'>x₂</text><text x='210' y='54'>h₁</text><text x='210' y='134'>h₂</text><text x='370' y='94'>ŷ</text></g>
+<path class='ln' d='M68 50H192M68 54L192 126M68 126L192 54M68 130H192M228 54L352 86M228 126L352 94M388 90H430'/>
+<rect class='bx' x='430' y='74' width='60' height='32' rx='4'/><text x='460' y='94' text-anchor='middle'>Loss L</text>
+<path d='M100 175H460' stroke='var(--accent2)' stroke-width='2' fill='none'/><text x='120' y='168'>forward: z = Wx + b, a = g(z), then L</text><text x='120' y='188'>backward: ∂L/∂ŷ → ∂L/∂z → ∂L/∂W, using the chain rule layer by layer</text>
+</svg></figure>
+<div class='f'>δ₂ = ∂L/∂z₂ = (ŷ − y) · g'(z₂)          output layer error
+∂L/∂W₂ = a₁ᵀ δ₂        ∂L/∂b₂ = δ₂
+δ₁ = (W₂ᵀ δ₂) ⊙ g'(z₁)             error flows back through the weights
+∂L/∂W₁ = xᵀ δ₁        update: W ← W − η ∂L/∂W</div>
+<p>Check with your notes: for MSE with a linear output, ∂L/∂ŷ = −2(y − ŷ) and ∂ŷ/∂w₁₁ = O₁₁, so ∂L/∂w₁₁ = −2(y − ŷ)·O₁₁.</p>
+<h3 id="deep-s3">PCA worked example</h3>
+<p>After mean-centering, suppose the covariance matrix of (room, washroom) is C = [[2, 1.5], [1.5, 2]].</p>
+<figure>
+<svg viewBox='0 0 320 200' role='img' aria-label='PCA axes'>
+<path class='ln' d='M30 170H300M30 170V15'/>
+<g fill='var(--accent2)'><circle cx='80' cy='140' r='3'/><circle cx='110' cy='120' r='3'/><circle cx='140' cy='125' r='3'/><circle cx='170' cy='95' r='3'/><circle cx='200' cy='85' r='3'/><circle cx='230' cy='60' r='3'/><circle cx='120' cy='140' r='3'/><circle cx='200' cy='105' r='3'/></g>
+<path d='M50 160L270 35' stroke='var(--accent)' stroke-width='2.5' fill='none'/><path d='M180 140L210 40' stroke='var(--accent)' stroke-dasharray='4' fill='none'/>
+<text x='240' y='32'>PC1</text><text x='214' y='46'>PC2</text><text x='150' y='192'>room</text><text x='2' y='14'>washroom</text>
+</svg>
+<figcaption>PC1 is the direction of maximum spread. PC2 is perpendicular and carries the rest.</figcaption></figure>
+<div class='f'>det(C − λI) = (2−λ)² − 1.5² = 0  →  λ = 3.5 and λ = 0.5
+eigenvector for 3.5: (1, 1)/√2      for 0.5: (1, −1)/√2
+explained variance: PC1 = 3.5 / 4 = 87.5%    PC2 = 12.5%
+project: z = uᵀ x  (keep PC1 only: 2 features → 1 with 87.5% of variance kept)</div>
+<h3 id="deep-s4">SVM worked example</h3>
+<p>Support vectors: (1,1) with label −1 and (3,3) with label +1. Both lie on the margin, so w·x + b = ±1.</p>
+<div class='f'>w = (a, a):   6a + b = 1  and  2a + b = −1   →  a = 0.5, b = −2
+w = (0.5, 0.5),  ‖w‖ = 0.707,  margin d = 2/‖w‖ = 2.83
+(equals the distance between (1,1) and (3,3) = 2√2 ✓)
+predict (4,2): 0.5·4 + 0.5·2 − 2 = 1 ≥ 0  →  class +1</div>
+<h3 id="deep-s5">Naive Bayes worked example (spam)</h3>
+<p>10 emails: 4 spam, 6 ham. "free" appears in 3 spam and 1 ham. "offer" appears in 2 spam and 1 ham. Classify an email containing both words.</p>
+<div class='f'>spam: 0.4 × (3/4) × (2/4)   = 0.150
+ham : 0.6 × (1/6) × (1/6)   = 0.0167
+P(spam | email) = 0.150 / (0.150 + 0.0167) = 0.90</div>
+<p>If a word never appeared in a class, its probability would be 0 and wipe out the product. Laplace smoothing adds 1 to each count (and the vocabulary size to the denominator). For long texts, add log-probabilities instead of multiplying to avoid underflow.</p>
+<h3 id="deep-s6">RNN forward and backward pass</h3>
+<div class='f'>hₜ = tanh(Wₓ xₜ + Wₕ hₜ₋₁ + b)       yₜ = softmax(Wᵧ hₜ + c)
+L = Σₜ Lₜ        sentiment task: use only the last h for one output
+∂L/∂Wₕ = Σₜ ∂Lₜ/∂Wₕ, and each term chains back through every earlier step:
+∂hₜ/∂hₖ = Π (diag(tanh') · Wₕ)   → shrinks (vanishing) or grows (exploding) with length</div>
+<p>Types: one-to-many (image captioning), many-to-one (sentiment: "movie was good" → 1), many-to-many (translation, tagging). Bidirectional RNNs read the sequence both ways. Weights Wₓ, Wₕ are shared across all time steps.</p>
+<h3 id="deep-s7">Pretrained CNNs and residual connections</h3>
+<figure>
+<svg viewBox='0 0 400 130' role='img' aria-label='Residual block'>
+<rect class='bx' x='20' y='45' width='60' height='30' rx='4'/><text x='50' y='64' text-anchor='middle'>x</text>
+<rect class='bx' x='120' y='45' width='80' height='30' rx='4'/><text x='160' y='64' text-anchor='middle'>Conv + ReLU</text>
+<rect class='bx' x='240' y='45' width='60' height='30' rx='4'/><text x='270' y='64' text-anchor='middle'>Conv</text>
+<circle class='bw' cx='340' cy='60' r='14'/><text x='340' y='64' text-anchor='middle'>+</text>
+<path class='ln' d='M80 60H120M200 60H240M300 60H326M354 60H385M50 45V15H340V46'/>
+<text x='150' y='10'>skip: identity shortcut</text><text x='110' y='105'>output = ReLU(F(x) + x)</text>
+</svg></figure>
+<ul>
+<li><b>ImageNet</b> (about 1.4 million labeled images, 1000 classes in the classic benchmark) is the usual pretraining set.</li>
+<li><b>AlexNet</b> (2012) made deep CNNs mainstream. <b>VGG</b> stacks small 3×3 convs. <b>ResNet</b> adds skip connections so gradients flow directly, allowing 50 to 150+ layers. <b>Inception</b> mixes filter sizes in parallel. <b>MobileNet / EfficientNet</b> trade size for speed.</li>
+<li><b>Transfer learning recipe:</b> load conv base without the top, freeze it, add a new FC head, train; then optionally unfreeze the last blocks with a very low learning rate (fine-tuning).</li>
+</ul>
+<h3 id="deep-s8">NLP basics</h3>
+<ul>
+<li><b>Bag of words / TF-IDF:</b> <code>tfidf = tf × log(N / df)</code>. Rare words that are frequent in one document score high. Pairs well with Naive Bayes or logistic regression.</li>
+<li><b>Word embeddings</b> (Word2Vec, GloVe): dense vectors where similar words are close, e.g. king − man + woman ≈ queen. Contextual embeddings (BERT) give the same word different vectors by context.</li>
+<li>Pipeline: clean, tokenize, remove stop words, stem or lemmatize, vectorize, model.</li>
+</ul>
+<h3 id="deep-s9">Time series basics</h3>
+<ul>
+<li>Components: trend, seasonality, noise. Stationary series (constant mean and variance) suit ARIMA; difference or log-transform to get there.</li>
+<li>Features: lags, rolling mean, day of week. Models: ARIMA, Prophet, boosted trees on lag features, LSTM or Transformer.</li>
+<li><b>Never shuffle.</b> Validate with walk-forward splits (train on the past, test on the next window) to avoid leaking the future.</li>
+</ul>
+<h2 id="valid">22. Validation and data leakage</h2>
+<ul><li><b>Hold-out:</b> train / validation / test. Touch the test set once.</li>
+<li><b>K-fold:</b> train on k−1 folds, validate on the rest, average. Use <b>stratified</b> folds for imbalance, <b>group</b> folds when one user has many rows, and <b>forward-chaining</b> splits for time series.</li>
+<li><b>Nested CV:</b> the inner loop tunes, the outer loop estimates performance without optimistic bias.</li></ul>
+<div class="warn"><b>Leakage:</b> information unavailable at prediction time reaches training. Examples: scaling or SMOTE before splitting, target encoding on all rows, features recorded after the outcome. Fit every transform inside the training fold (use a Pipeline).</div>
+<h3 id="valid-s1">Feature selection</h3>
+<p><b>Filter</b> methods score features alone (correlation, chi-square, mutual information). <b>Wrapper</b> methods search subsets with the model (recursive feature elimination). <b>Embedded</b> methods select while training (Lasso, tree importance). Permutation importance on validation data is less biased than impurity importance.</p>
+
+<h3 id="valid-s2">Worked example: 5-fold CV</h3>
+<svg viewBox="0 0 380 136" style="max-width:420px;width:100%" role="img" aria-label="Five folds, a different validation fold each round"><rect x="70" y="8" width="58" height="20" fill="var(--accent2)"/><rect x="132" y="8" width="58" height="20" fill="var(--code)"/><rect x="194" y="8" width="58" height="20" fill="var(--code)"/><rect x="256" y="8" width="58" height="20" fill="var(--code)"/><rect x="318" y="8" width="58" height="20" fill="var(--code)"/><text x="4" y="23" fill="currentColor" font-size="13">Round 1</text><rect x="70" y="34" width="58" height="20" fill="var(--code)"/><rect x="132" y="34" width="58" height="20" fill="var(--accent2)"/><rect x="194" y="34" width="58" height="20" fill="var(--code)"/><rect x="256" y="34" width="58" height="20" fill="var(--code)"/><rect x="318" y="34" width="58" height="20" fill="var(--code)"/><text x="4" y="49" fill="currentColor" font-size="13">Round 2</text><rect x="70" y="60" width="58" height="20" fill="var(--code)"/><rect x="132" y="60" width="58" height="20" fill="var(--code)"/><rect x="194" y="60" width="58" height="20" fill="var(--accent2)"/><rect x="256" y="60" width="58" height="20" fill="var(--code)"/><rect x="318" y="60" width="58" height="20" fill="var(--code)"/><text x="4" y="75" fill="currentColor" font-size="13">Round 3</text><rect x="70" y="86" width="58" height="20" fill="var(--code)"/><rect x="132" y="86" width="58" height="20" fill="var(--code)"/><rect x="194" y="86" width="58" height="20" fill="var(--code)"/><rect x="256" y="86" width="58" height="20" fill="var(--accent2)"/><rect x="318" y="86" width="58" height="20" fill="var(--code)"/><text x="4" y="101" fill="currentColor" font-size="13">Round 4</text><rect x="70" y="112" width="58" height="20" fill="var(--code)"/><rect x="132" y="112" width="58" height="20" fill="var(--code)"/><rect x="194" y="112" width="58" height="20" fill="var(--code)"/><rect x="256" y="112" width="58" height="20" fill="var(--code)"/><rect x="318" y="112" width="58" height="20" fill="var(--accent2)"/><text x="4" y="127" fill="currentColor" font-size="13">Round 5</text></svg>
+<p>Orange is the validation fold. Scores: 0.82, 0.85, 0.79, 0.84, 0.80.</p>
+<div class="f">mean = 4.10 / 5 = 0.820
+sample std = √(0.0026 / 4) ≈ 0.025</div>
+<p>Report 0.82 ± 0.025. A rival model scoring 0.83 is not clearly better; compare the two fold by fold.</p>
+<h3 id="valid-s3">Code: leakage-safe pipeline</h3>
+<div class="f">pipe = make_pipeline(StandardScaler(), LogisticRegression())
+cv = StratifiedKFold(5, shuffle=True, random_state=42)
+scores = cross_val_score(pipe, X, y, cv=cv, scoring="f1")</div>
+<h2 id="prob">23. Probability foundations</h2>
+<p><b>Bayes’ theorem</b></p><div class="f">P(θ|D) = P(D|θ) P(θ) / P(D)</div>
+<p><b>MLE</b> picks θ maximizing P(D|θ). <b>MAP</b> also multiplies by the prior P(θ). Gaussian noise makes MLE equal least squares, and Bernoulli labels give log loss. A Gaussian prior gives L2, a Laplace prior gives L1.</p>
+<p><b>Calibration:</b> among predictions of 0.8, about 80% should be positive. Check with a reliability curve or Brier score; fix with Platt scaling or isotonic regression on held-out data.</p>
+<p><b>p-value:</b> probability of a result at least this extreme if the null hypothesis is true. It is not the probability that the null is true. In A/B tests, fix the sample size and metric before looking.</p>
+
+<h3 id="prob-s1">Worked example: Bayes on a medical test</h3>
+<p>Prevalence 1%, sensitivity 90%, false positive rate 5%.</p>
+<div class="f">P(ill|+) = 0.9×0.01 / (0.9×0.01 + 0.05×0.99) = 0.009 / 0.0585 ≈ 15.4%</div>
+<p>Most positives are false because the illness is rare. The same effect hurts precision on imbalanced data.</p>
+<h3 id="prob-s2">Worked example: A/B test</h3>
+<p>Control converts 200/4000 (5.0%), treatment 248/4000 (6.2%).</p>
+<div class="f">pooled p = 448/8000 = 0.056
+SE = √(0.056×0.944×(1/4000 + 1/4000)) ≈ 0.00514
+z = 0.012 / 0.00514 ≈ 2.33   →  two-sided p ≈ 0.020
+95% CI for lift ≈ 0.012 ± 0.010 = [0.002, 0.022]</div>
+<p>Significant at 5%, but the lift could be tiny. To detect a 1-point lift from 5% with 80% power:</p>
+<div class="f">n per group ≈ (1.96+0.84)² × (0.05×0.95 + 0.06×0.94) / 0.01² ≈ 8,150</div>
+<p>So this test was underpowered, and its observed lift may be overstated.</p>
+<h2 id="more">24. More algorithms</h2>
+<h3 id="more-s1">Clustering beyond K-Means</h3>
+<ul><li><b>Hierarchical:</b> repeatedly merge the closest clusters (single, complete, average or Ward linkage); cut the dendrogram to choose k.</li>
+<li><b>DBSCAN:</b> grows clusters from core points having at least minPts neighbours within ε. Finds any shape and labels noise; struggles when densities differ.</li>
+<li><b>Gaussian mixture:</b> soft, elliptical clusters fitted by EM. The E step computes each point’s membership probability, the M step updates means, covariances and weights.</li></ul>
+<h3 id="more-s2">Dimensionality reduction beyond PCA</h3>
+<p><b>LDA</b> is supervised and maximizes between-class over within-class scatter. <b>t-SNE</b> and <b>UMAP</b> are mainly for visualization; do not read much into distances between far-apart clusters.</p>
+<h3 id="more-s3">LightGBM, CatBoost and stacking</h3>
+<p><b>LightGBM</b> grows leaf-wise on histograms (fast; limit leaves to avoid overfit). <b>CatBoost</b> uses ordered boosting and ordered target statistics for categoricals. <b>Stacking</b> trains a meta-model on out-of-fold predictions of base models.</p>
+<h3 id="more-s4">Anomaly detection</h3>
+<p><b>Isolation Forest</b> isolates outliers in fewer random splits. <b>One-class SVM</b> learns a boundary around normal data. An autoencoder flags high reconstruction error.</p>
+<h3 id="more-s5">Recommender systems</h3>
+<p><b>Content-based</b> uses item features; <b>collaborative filtering</b> uses user–item behaviour. Matrix factorization predicts r̂ = pᵤ·qᵢ plus biases. New users and items (cold start) need content features. Evaluate with precision@k, recall@k and NDCG.</p>
+<h3 id="more-s6">Reinforcement learning</h3>
+<p>An agent takes actions in states to maximize discounted reward, balancing exploration and exploitation.</p>
+<div class="f">Q(s,a) ← Q(s,a) + α [ r + γ max Q(s′,a′) − Q(s,a) ]</div>
+
+<h3 id="more-s7">Worked example: DBSCAN</h3>
+<p>Points 1, 2, 3, 8, 9, 25 with ε = 1.5 and minPts = 3 (counting itself). Only point 2 is core, so {1, 2, 3} is a cluster with 1 and 3 as border points. 8, 9 and 25 are noise. With minPts = 2, {8, 9} becomes a second cluster.</p>
+<h3 id="more-s8">Worked example: matrix factorization step</h3>
+<div class="f">p = [1, 2], q = [2, 1.5], true rating 4, learning rate 0.1
+prediction = 5, error e = 4 − 5 = −1
+p ← p + 0.1·e·q = [0.8, 1.85]
+q ← q + 0.1·e·p(old) = [1.9, 1.3]
+new prediction = 3.925</div>
+<h3 id="more-s9">Worked example: Q-learning update</h3>
+<div class="f">Q=2, α=0.5, r=1, γ=0.9, best next Q=4
+target = 1 + 0.9×4 = 4.6
+new Q = 2 + 0.5×(4.6 − 2) = 3.3</div>
+<h2 id="llm">25. Attention, normalization, vision</h2>
+<div class="f">Attention(Q,K,V) = softmax(QKᵀ / √dₖ) V</div>
+<p>Dividing by √dₖ keeps the softmax from saturating. <b>Multi-head</b> attention learns several relations in parallel. <b>Positional encodings</b> supply word order. Each block adds residual connections, layer norm and a feed-forward network.</p>
+<p><b>Batch norm</b> normalizes each feature across the batch; <b>layer norm</b> normalizes across the features of one example, so it does not depend on batch size.</p>
+
+<h3 id="llm-s1">Diffusion models</h3>
+<p>Training adds noise to data and teaches a network to predict that noise; generation starts from noise and removes it step by step.</p>
+<h3 id="llm-s2">Object detection and segmentation</h3>
+<p>Detection predicts boxes and classes (YOLO is one-stage, Faster R-CNN two-stage), scored with IoU and mAP, with non-maximum suppression removing duplicates. Segmentation labels pixels (U-Net).</p>
+
+<h3 id="llm-s3">Worked example: self-attention for one query</h3>
+<div class="f">q = [1,0]   keys: [1,0] [0,1] [1,1]   values: [1,0] [0,2] [1,1]
+q·k = [1, 0, 1]      divide by √2 → [0.707, 0, 0.707]
+softmax → [0.401, 0.198, 0.401]
+output = Σ weight × value ≈ [0.80, 0.80]</div>
+<h3 id="llm-s4">Code: the same in NumPy</h3>
+<div class="f">def attention(Q, K, V):
+    s = Q @ K.T / np.sqrt(K.shape[-1])
+    w = np.exp(s - s.max(-1, keepdims=True))
+    w /= w.sum(-1, keepdims=True)
+    return w @ V</div>
+<h2 id="mlops">26. Deployment and MLOps</h2>
+<ul><li><b>Serving:</b> batch scoring is simple and cheap; online APIs are for low-latency needs.</li>
+<li><b>Train–serve skew:</b> share one feature pipeline or use a feature store.</li>
+<li><b>Versioning:</b> track code, data, parameters and models (MLflow, DVC).</li>
+<li><b>Drift:</b> data drift changes P(x); concept drift changes P(y|x). Monitor inputs (PSI, KS test), predictions and delayed labels.</li>
+<li><b>Release safely:</b> shadow, then canary or A/B, with rollback ready.</li></ul>
+
+<h3 id="mlops-s1">Worked example: drift with PSI</h3>
+<p>Training bin shares are 50/30/20%, live shares 40/30/30%.</p>
+<div class="f">PSI = Σ (live − train) × ln(live / train)
+    = 0.022 + 0 + 0.041 = 0.063</div>
+<p>By the usual rule of thumb, under 0.1 is stable, 0.1–0.25 needs a look and above 0.25 is a major shift.</p>
+<h2 id="cases">27. Case studies</h2>
+<p>Answer in this order: goal, data, baseline, model, metric, validation, deployment. The costs below are made-up practice numbers.</p>
+<h3 id="cases-s1">Card fraud detection</h3>
+<p>100,000 transactions, 0.2% fraud. A missed fraud costs ₹10,000 and a review costs ₹50.</p>
+<ol><li><b>Data:</b> amount, merchant, device, and velocity features using only past transactions.</li><li><b>Model:</b> logistic regression baseline, then boosted trees with class weights.</li><li><b>Validation:</b> split by time; report PR-AUC and cost. Always predicting “legit” is 99.8% accurate and useless.</li><li><b>Deploy:</b> real-time scoring; fraud labels arrive late, and patterns drift.</li></ol>
+<div class="f">threshold A: 650 flagged, 150 of 200 caught
+cost = 50×10,000 + 650×50 = ₹5,32,500
+threshold B: 2,180 flagged, 180 caught
+cost = 20×10,000 + 2,180×50 = ₹3,09,000   → choose B</div>
+<details><summary>Follow-up: What is the ideal threshold?</summary><p>If probabilities are calibrated and a review stops the fraud, review when p × 10,000 > 50, so p > 0.005. Review team capacity may force it higher.</p></details>
+<h3 id="cases-s2">Customer churn</h3>
+<p>Decide who gets a ₹200 retention offer. A saved customer is worth ₹3,000 and the offer saves 30% of those who would leave.</p>
+<ol><li><b>Target:</b> no activity in the next 30 days, built from a fixed cut-off date.</li><li><b>Data:</b> tenure, usage trend, complaints, payment failures; nothing recorded after the cut-off.</li><li><b>Model:</b> logistic regression, then gradient boosting; check calibration.</li><li><b>Measure:</b> a randomized control group that gets no offer.</li></ol>
+<div class="f">offer if p × 0.30 × 3000 > 200   →   p > 0.22</div>
+<details><summary>Follow-up: Why not target the highest-risk customers?</summary><p>Some will leave whatever you do. Uplift modelling targets those whose behaviour the offer changes.</p></details>
+<h3 id="cases-s3">Demand forecasting</h3>
+<p>Predict daily sales per store to plan stock.</p>
+<ol><li><b>Baseline:</b> same weekday last week.</li><li><b>Features:</b> lags, rolling means, holidays, price, promotions.</li><li><b>Validation:</b> rolling-origin splits, never shuffled.</li><li><b>Trap:</b> zero sales during a stock-out does not mean zero demand.</li></ol>
+<div class="f">actual [100,120,80]   forecast [110,108,96]
+WAPE = (10+12+16) / 300 ≈ 12.7%</div>
+<details><summary>Follow-up: Under-stocking costs more than over-stocking. What changes?</summary><p>Forecast a higher quantile using pinball loss instead of the mean.</p></details>
+<h3 id="cases-s4">Defect detection from images</h3>
+<p>500 product photos, only 40 defective.</p>
+<ol><li><b>Model:</b> pretrained CNN; freeze the base first, then fine-tune the last layers.</li><li><b>Data:</b> label-preserving augmentation, class-weighted loss.</li><li><b>Validation:</b> stratified folds, keeping photos of one part in the same fold.</li><li><b>Metric:</b> defect recall at an acceptable false alarm rate.</li></ol>
+<div class="f">40 defects in 5 folds = 8 per validation fold
+one missed defect moves fold recall by 12.5 points</div>
+<details><summary>Follow-up: The model fails on a new production line. Why?</summary><p>Lighting, camera or background changed. Inspect errors, collect images from that line and retrain.</p></details>
+<h2 id="qa">28. Interview Q&amp;A</h2>
+<details><summary>Bias vs variance trade-off?</summary><p>Bias is error from oversimplified assumptions (underfit). Variance is sensitivity to training data (overfit). More complexity lowers bias and raises variance. Fix with regularization, more data, ensembles.</p></details>
+<details><summary>Why does Lasso give sparsity but Ridge does not?</summary><p>The L1 penalty has a constant gradient, so it pushes small weights to exactly zero. The L2 gradient shrinks with the weight, so weights approach zero but never reach it. Geometrically, the L1 constraint region has corners on the axes.</p></details>
+<details><summary>Bagging vs boosting?</summary><p>Bagging trains independent models in parallel on bootstrap samples and cuts variance. Boosting trains models sequentially on previous errors and cuts bias, but can overfit noise.</p></details>
+<details><summary>Random forest vs a single decision tree?</summary><p>A single deep tree has low bias and high variance. A forest averages many decorrelated trees (row and per-node feature sampling), keeping low bias while cutting variance.</p></details>
+<details><summary>Precision vs recall, and when to use each?</summary><p>Precision asks how many predicted positives are right. Recall asks how many real positives were found. Use recall when misses are costly (disease), precision when false alarms are costly (spam). F1 balances both.</p></details>
+<details><summary>Why scale features? Which models need it?</summary><p>Distance and gradient-based models are dominated by large-range features. KNN, SVM, K-Means, PCA, linear and neural models need it. Trees do not.</p></details>
+<details><summary>How do you handle data leakage?</summary><p>Split first, then fit imputers, scalers and encoders on the training set only. Use Pipelines so cross-validation refits them per fold.</p></details>
+<details><summary>Why can't logistic regression use MSE?</summary><p>With a sigmoid, MSE is non-convex with flat regions. Cross-entropy is convex for logistic regression and gives gradients (ŷ − y)x.</p></details>
+<details><summary>Explain vanishing and exploding gradients.</summary><p>Backprop multiplies many derivatives. If they are below 1 the product vanishes, above 1 it explodes. Use ReLU, He/Xavier init, batch norm, residual links, gradient clipping, LSTM.</p></details>
+<details><summary>Why is dropout different at train and test time?</summary><p>During training neurons are dropped randomly. At test time all neurons are active, so weights are scaled by the keep probability (or activations are scaled up during training in "inverted dropout") to keep expected outputs equal.</p></details>
+<details><summary>Why do CNNs beat dense nets on images?</summary><p>Local connectivity and weight sharing cut parameters, preserve spatial structure and give translation equivariance.</p></details>
+<details><summary>Cross-validation and why use it?</summary><p>K-fold splits data into k parts, training on k−1 and validating on one, rotating. It gives a more reliable estimate than one split and helps tune hyperparameters. Use stratified folds for imbalanced classes.</p></details>
+<details><summary>How do you choose k in K-Means or the number of PCA components?</summary><p>K-Means: elbow or silhouette. PCA: keep enough components for about 90–95% cumulative explained variance, or use a scree plot.</p></details>
+<details><summary>Generative vs discriminative models?</summary><p>Discriminative models learn P(y|x) directly (logistic regression, SVM, NN). Generative models learn P(x|y)P(y) (Naive Bayes, GANs, autoencoders variants) and can generate data.</p></details>
+
+<details><summary>How does K-fold differ from a train/test split, and when use stratified K-fold?</summary><p>K-fold evaluates on every row once and averages, so the estimate has less variance than one split. Stratified K-fold keeps the class ratio in each fold, which matters for imbalanced targets.</p></details>
+<details><summary>Explain the kernel trick in one minute.</summary><p>The SVM solution depends only on dot products between points. A kernel K(x, z) returns the dot product in a higher-dimensional space without computing the mapping, so a linear boundary there becomes a curved boundary in the original space.</p></details>
+<details><summary>Why is Naive Bayes called naive, and why does it still work?</summary><p>It assumes features are independent given the class. That is rarely true, but the class ranking by posterior often stays correct even when the probabilities are off. It needs little data and is hard to overfit.</p></details>
+<details><summary>What is the difference between L1 and L2 for neural networks?</summary><p>Same as in linear models: L1 gives sparse weights, L2 (weight decay) shrinks all weights smoothly. L2 is far more common.</p></details>
+<details><summary>What does the learning rate do and how do you set it?</summary><p>It scales each gradient step. Too small is slow, too large oscillates or diverges. Use a learning-rate range test, a scheduler (decay, warm-up) or adaptive optimizers such as Adam.</p></details>
+<details><summary>How do you detect overfitting in practice?</summary><p>Training score keeps improving while validation score stalls or drops. Use learning curves, cross-validation, early stopping, regularization, more data or a simpler model.</p></details>
+<details><summary>How do you explain a boosted tree or neural network prediction?</summary><p>Use feature importance, partial dependence plots, SHAP values (additive contribution of each feature) or LIME (local linear approximation).</p></details>
+<details><summary>Why XGBoost over plain gradient boosting?</summary><p>Regularized objective (λ, γ), second-order gradient information, built-in missing-value handling, parallel split search, histogram and quantile-sketch splits, and out-of-core support make it faster and less prone to overfit.</p></details>
+<details><summary>Your validation score is great but production is poor. Why?</summary><p>Check leakage, train–serve skew, a split that ignores time or groups, and drift.</p></details>
+<details><summary>Training loss is not decreasing. What do you check?</summary><p>Try to overfit one small batch. If that fails, check labels, input scaling, learning rate, the loss and output pairing, and gradient flow.</p></details>
+<details><summary>Does a random forest need feature scaling?</summary><p>No. Splits depend on order, not scale. KNN, SVM, K-Means, PCA and neural nets are sensitive to scale.</p></details>
+<details><summary>Two features are highly correlated. What happens?</summary><p>Linear coefficients become unstable and tree importance gets split. Drop one, combine them or use Ridge.</p></details>
+<details><summary>More data or a more complex model?</summary><p>Read the learning curves. High training error means underfitting, so add capacity. A large train–validation gap means more data or regularization.</p></details>
+<p style="margin-top:48px;color:var(--muted);font:13px system-ui">Worked examples use small numbers so they can be checked by hand. The Yeo-Johnson transform is described only in words.</p>
+
+<footer class="doc-footer">
+  <span>Compiled from Anamika’s study notes</span>
+  <span>AI &amp; Machine Learning Reference</span>
+</footer>
+
+</main>
+<aside class="r" id="toc" aria-label="On this page"><p>On this page</p></aside>
+</div>
+
+<script>
+(function(){
+  var mb = document.getElementById("mb");
+  var side = document.getElementById("side");
+  if (mb && side) {
+    mb.addEventListener("click", function(){ side.classList.toggle("open"); });
+    side.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click", function(){ side.classList.remove("open"); });
+    });
+  }
+  // Auto-populate right "On this page" TOC if empty
+  var toc = document.getElementById("toc");
+  var headings = Array.prototype.slice.call(document.querySelectorAll("main h2[id]"));
+  if (toc && toc.querySelectorAll("a").length === 0) {
+    headings.forEach(function(h){
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent.replace(/^\s*\d+[\.\s]+/, "").replace(/\s*(Available|Planned)$/i, "").trim();
+      toc.appendChild(a);
+    });
+  }
+  // Sidebar live filter
+  var filterInput = document.getElementById("nav-filter");
+  if (filterInput && side) {
+    filterInput.addEventListener("input", function(){
+      var q = filterInput.value.trim().toLowerCase();
+      var chs = side.querySelectorAll(".ch");
+      if (chs.length) {
+        chs.forEach(function(ch){
+          var match = !q || ch.textContent.toLowerCase().indexOf(q) !== -1;
+          ch.style.display = match ? "block" : "none";
+          if (q && match) ch.classList.add("open");
+        });
+      }
+    });
+  }
+  // Scrollspy for left sidebar + right TOC
+  var allLinks = Array.prototype.slice.call(document.querySelectorAll("aside.l a[href^='#'], aside.r a[href^='#']"));
+  var chs = Array.prototype.slice.call(document.querySelectorAll("aside.l .ch"));
+  var secs = Array.prototype.slice.call(document.querySelectorAll("main h2[id], main h3[id], main section[id]"));
+  function mark(){
+    var cur = secs[0], ch = headings[0];
+    secs.forEach(function(e){
+      if (e.getBoundingClientRect().top <= 120) {
+        cur = e;
+        if (e.tagName === "H2" || (e.tagName === "SECTION" && e.id)) ch = e;
+      }
+    });
+    if (!cur) return;
+    allLinks.forEach(function(a){
+      var h = a.getAttribute("href");
+      a.classList.toggle("on", h === "#" + cur.id || (ch && h === "#" + ch.id));
+    });
+    if (chs.length && ch && (!filterInput || !filterInput.value.trim())) {
+      chs.forEach(function(c){ c.classList.toggle("open", c.dataset.id === ch.id); });
+    }
+  }
+  window.addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
+</script>
+<script>document.fonts.ready.then(function(){document.querySelectorAll("figure svg").forEach(function(s){var r=[].map.call(s.querySelectorAll("rect"),function(e){return e.getBBox()});s.querySelectorAll("text").forEach(function(t){var a=t.getBBox(),x=a.x+a.width/2,y=a.y+a.height/2,w=0;r.forEach(function(q){if(x>q.x&&x<q.x+q.width&&y>q.y&&y<q.y+q.height&&(!w||q.width<w))w=q.width});if(w&&a.width>w-4){t.setAttribute("textLength",w-6);t.setAttribute("lengthAdjust","spacingAndGlyphs")}})})});</script>
+</body>
+</html>
